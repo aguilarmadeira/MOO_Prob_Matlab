@@ -14,13 +14,14 @@ function varargout = ZDT6(varargin)
 %   x9   ∈ [0           , 924835      ]   (range: 924835      )
 %   x10  ∈ [0           , 311.048     ]   (range: 311.048     )
 %
-% Effective contrast ratio (max range / min range): 21765.41349401332
+% Effective contrast ratio (max scale factor / min scale factor): 21765.41349401332
 %
 % Pareto information:
 %   Pareto front: KNOWN (concave)
 %   PF expression: f2 = 1 - f1^2, f1 in [f1_min, 1]
-%   Nadir point: [1 1]
+%   Nadir point: [1 0.921165]
 %   Pareto set: x1 in [0,1], x_i = 0 for i = 2..n
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = ZDT6(x)            % Evaluate objectives at point x (nD vector)
@@ -60,7 +61,7 @@ if nargin == 0
     info.pareto_set_known = true;
     info.ps_expression = 'x1 in [0,1], x_i = 0 for i = 2..n';
     info.ideal_point = [];
-    info.nadir_point = [1;1];
+    info.nadir_point = [1;0.9211652203441275];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
     info.pareto_note = 'ZDT6: Concave PF, non-uniform density. f1_min ~= 0.2808 (numerically computed), not stored as ideal_point. Ref: Zitzler et al. (2000).';

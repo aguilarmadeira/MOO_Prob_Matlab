@@ -6,14 +6,15 @@ function varargout = Deb213(varargin)
 %   x1   ∈ [14928.9     , 149289      ]   (range: 134360      )
 %   x2   ∈ [0           , 648.789     ]   (range: 648.789     )
 %
-% Effective contrast ratio (max range / min range): 230.1041603949666
+% Effective contrast ratio (max scale factor / min scale factor): 230.1041603949666
 %
 % Pareto information:
 %   Pareto front: KNOWN (convex)
-%   PF expression: f1 = x1, f2 = g*(1-sqrt(f1/g)), on g=1 (x2=0)
-%   Ideal point: [0 0]
+%   PF expression: f2 = 0.1/f1, f1 in [0.1,1]
+%   Ideal point: [0.1 0.1]
 %   Nadir point: [1 1]
-%   Pareto set: x2 = 0
+%   Pareto set: x1 in [0.1,1], x2 = 0.6
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = Deb213(x)            % Evaluate objectives at point x (nD vector)
@@ -49,14 +50,14 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'convex';
-    info.pf_expression = 'f1 = x1, f2 = g*(1-sqrt(f1/g)), on g=1 (x2=0)';
+    info.pf_expression = 'f2 = 0.1/f1, f1 in [0.1,1]';
     info.pareto_set_known = true;
-    info.ps_expression = 'x2 = 0';
-    info.ideal_point = [0;0];
+    info.ps_expression = 'x1 in [0.1,1], x2 = 0.6';
+    info.ideal_point = [0.1;0.1];
     info.nadir_point = [1;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'Deb213: Convex PF. Ref: Deb (1999).';
+    info.pareto_note = 'Deb213: Convex PF, f2 = g(x2)/x1 with global minimum g = 0.1 at x2 = 0.6. Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

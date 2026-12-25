@@ -26,14 +26,15 @@ function varargout = DTLZ6(varargin)
 %   x21  ∈ [0           , 300         ]   (range: 300         )
 %   x22  ∈ [0           , 300         ]   (range: 300         )
 %
-% Effective contrast ratio (max range / min range): 300
+% Effective contrast ratio (max scale factor / min scale factor): 300
 %
 % Pareto information:
-%   Pareto front: KNOWN (degenerate)
-%   PF expression: Same geometry as DTLZ5 PF (degenerate curve)
-%   Ideal point: [0 0 0]
-%   Nadir point: [1 1 1]
-%   Pareto set: x_i = 0 for i = m..n; same angular structure as DTLZ5
+%   Pareto front: KNOWN (disconnected)
+%   PF expression: f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 and f2 each in [0,0.2514] U [0.6316,0.8594] (4 regions)
+%   Ideal point: [0 0 2.61401]
+%   Nadir point: [0.859401 0.859401 6]
+%   Pareto set: x_i = 0 for i = m..n; x_1 and x_2 each in [0,0.2514] U [0.6316,0.8594]
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = DTLZ6(x)            % Evaluate objectives at point x (nD vector)
@@ -68,15 +69,15 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'degenerate';
-    info.pf_expression = 'Same geometry as DTLZ5 PF (degenerate curve)';
+    info.pf_type = 'disconnected';
+    info.pf_expression = 'f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 and f2 each in [0,0.2514] U [0.6316,0.8594] (4 regions)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x_i = 0 for i = m..n; same angular structure as DTLZ5';
-    info.ideal_point = [0;0;0];
-    info.nadir_point = [1;1;1];
+    info.ps_expression = 'x_i = 0 for i = m..n; x_1 and x_2 each in [0,0.2514] U [0.6316,0.8594]';
+    info.ideal_point = [0;0;2.614008731003155];
+    info.nadir_point = [0.8594008566919814;0.8594008566919814;6];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [1.1;1.1;1.1];
-    info.pareto_note = 'DTLZ6 (m=3): Same PF geometry as DTLZ5; biased distance. Ref: Deb et al. (2002).';
+    info.reference_point_default = [0.9453409423611796;0.9453409423611796;6.6];
+    info.pareto_note = 'DTLZ6 (m=3): Disconnected PF (4 regions). Numbering of the CEC 2002 paper; this is DTLZ7 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

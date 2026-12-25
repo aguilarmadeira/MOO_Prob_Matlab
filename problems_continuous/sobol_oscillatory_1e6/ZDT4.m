@@ -14,7 +14,7 @@ function varargout = ZDT4(varargin)
 %   x9   ∈ [-1.05863e+06, 1.05863e+06 ]   (range: 2.11727e+06 )
 %   x10  ∈ [-3556.13    , 3556.13     ]   (range: 7112.27     )
 %
-% Effective contrast ratio (max range / min range): 680.5457476716454
+% Effective contrast ratio (max scale factor / min scale factor): 680.5457476716454
 %
 % Pareto information:
 %   Pareto front: KNOWN (convex)
@@ -22,6 +22,12 @@ function varargout = ZDT4(varargin)
 %   Ideal point: [0 0]
 %   Nadir point: [1 1]
 %   Pareto set: x1 in [0,1], x_i = 0 for i = 2..n
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = - 50/64 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64
 %
 % USAGE:
 %   F = ZDT4(x)            % Evaluate objectives at point x (nD vector)
@@ -41,6 +47,7 @@ lb_work = [0;-3243.9453125;-1995195.3125;-4492.6953125;-434257.8125;-2931.757812
 ub_work = [149289.0625;3243.9453125;1995195.3125;4492.6953125;434257.8125;2931.7578125;1683007.8125;4180.5078125;1058632.8125;3556.1328125];
 scale_factors = [149289.0625;648.7890625;399039.0625;898.5390625;86851.5625;586.3515625;336601.5625;836.1015625;211726.5625;711.2265625];
 contrast_ratio = 680.5457476716454;
+centre_knots = [NaN;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -65,7 +72,8 @@ if nargin == 0
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
     info.pareto_note = 'ZDT4: Same PF as ZDT1; multimodal landscape (21^9 local fronts). Ref: Zitzler et al. (2000).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -92,11 +100,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = ZDT4_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to ZDT4_orig)

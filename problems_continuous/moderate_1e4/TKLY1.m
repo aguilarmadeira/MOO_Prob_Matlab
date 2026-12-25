@@ -8,7 +8,7 @@ function varargout = TKLY1(varargin)
 %   x3   ∈ [0           , 21.5443     ]   (range: 21.5443     )
 %   x4   ∈ [0           , 100         ]   (range: 100         )
 %
-% Effective contrast ratio (max range / min range): 100
+% Effective contrast ratio (max scale factor / min scale factor): 100
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

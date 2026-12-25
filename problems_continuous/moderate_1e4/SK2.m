@@ -8,7 +8,7 @@ function varargout = SK2(varargin)
 %   x3   ∈ [-215.443    , 215.443     ]   (range: 430.887     )
 %   x4   ∈ [-1000       , 1000        ]   (range: 2000        )
 %
-% Effective contrast ratio (max range / min range): 100
+% Effective contrast ratio (max scale factor / min scale factor): 100
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

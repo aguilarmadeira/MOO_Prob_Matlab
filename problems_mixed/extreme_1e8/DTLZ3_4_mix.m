@@ -20,6 +20,11 @@ function varargout = DTLZ3_4_mix(varargin)
 %   x11  D sorted nonuniform grid [0,...,1], 125 values
 %   x12  K labels {k12_1,...,k12_32}, 32 levels, permuted embedding in [0,1]
 %
+% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
+% x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
+% The ranges listed above for D are those of the original grid.
+%
 % Usage:
 %   PB = DTLZ3_4_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
@@ -29,6 +34,7 @@ function varargout = DTLZ3_4_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
+centre_knots = [NaN;NaN;NaN;17/64;46/64;24/64;13/64;41/64;20/64;48/64;26/64;16/64];   % see centre_shift
 lb_orig = [ ...
     0; 0; 0; 0; 0; 0; 0; 0; ...
     0; 0; 0; 0; ...
@@ -79,7 +85,7 @@ D3_vals = [ ...
     0.6495917853772303; 0.6741541945670827; 0.6991209311736148; 0.7244903646583546; 0.7502609031595766; 0.7764309918428208; 0.8029991113517962; 0.8299637763518005; ...
     0.8573235341585366; 0.8850769634458712; 0.9132226730266763; 0.941759300701423; 0.9706855121696678; 1; ...
 ];
-D5_vals = [ ...
+D5_orig = [ ...
     0; 0.0009413817458313353; 0.003278081636440631; 0.006801176275750969; 0.01141494326053629; 0.01705735862839893; 0.02368307135172497; 0.03125663668791422; ...
     0.03974914114181265; 0.04913628178862666; 0.05939717264918677; 0.07051355426275563; 0.08246924442330589; 0.0952497417558725; 0.1088419307016241; 0.1232338563437877; ...
     0.1384145488461686; 0.1543738840683581; 0.1711024711574641; 0.1885915606496696; 0.2068329684317868; 0.2258190121520555; 0.2455424575338149; 0.2659964726608829; ...
@@ -135,7 +141,7 @@ K8_embed  = [ ...
     0.06132535233177686; 4.625599873383785e-05; 0.5529630002423824; 0.05771000736168038; 0.001709535388870696; 0.0009352578646080121; 0; 0.9446699574357947; ...
     0.4180537166215379; ...
 ];
-D9_vals = [ ...
+D9_orig = [ ...
     0; 0.0003161776666746577; 0.00110099458330111; 0.002284280585461082; 0.00383388581871505; 0.005728978572871422; 0.007954327001598184; 0.01049802643810013; ...
     0.01335036583638164; 0.01650318268204444; 0.01994946209489857; 0.02368307135172497; 0.02769857540753147; 0.03199110375051956; 0.03655625131674269; 0.04139000286189932; ...
     0.04648867399628546; 0.05184886437024946; 0.05746741992013051; 0.06334140200274094; 0.06946806185667451; 0.07584481924488623; 0.08246924442330589; 0.08933904278687343; ...
@@ -149,7 +155,7 @@ D9_vals = [ ...
     0.8423511375962451; 0.8613987240192421; 0.8806353697234306; 0.9000606113087078; 0.9196739921076859; 0.9394750620084965; 0.9594633772842984; 0.9796385004291586; ...
     1; ...
 ];
-D11_vals = [ ...
+D11_orig = [ ...
     0; 0.0001705457757011658; 0.0005938748844176973; 0.001232137641041675; 0.002067992460628988; 0.003090202748858567; 0.004290552469868749; 0.005662620263623565; ...
     0.007201168005970814; 0.008901792848460245; 0.01076071097487222; 0.01277461440318021; 0.01494057147798327; 0.01725595505226789; 0.01971838904091817; 0.02232570762697035; ...
     0.02507592345595168; 0.02796720238418246; 0.0309978431142899; 0.03416626054639262; 0.0374709720025672; 0.04091058570668679; 0.04448379105831725; 0.04818935035081086; ...
@@ -178,6 +184,9 @@ K12_embed  = [ ...
     0.3088450016353139; 0.3926975955720345; 0.7832694897002576; 0.3493042939484407; 0.8520932593630007; 0.003679789248167767; 0.7178025036295156; 0.5967438551074368; ...
     0.001390605441260009; 0.4885159424404966; 0; 0.02811688669806416; 0.2712601184413682; 0.05139418191939431; 0.124221274378811; 0.08319062348127819; ...
 ];
+D5_vals = exposed_grid(D5_orig, lb_orig(5), ub_orig(5), centre_knots(5));
+D9_vals = exposed_grid(D9_orig, lb_orig(9), ub_orig(9), centre_knots(9));
+D11_vals = exposed_grid(D11_orig, lb_orig(11), ub_orig(11), centre_knots(11));
 ProblemData = { ...
     [0; 1]; ... % x1 C
     K2_labels; ... % x2 K
@@ -207,6 +216,7 @@ anchors_set = [ ...
     0.5 0 1 0.5 0.5 0.5 0.5; ...
     0.5 0 1 0.5 0.5 0.5 0.5];
 
+[x_anchor, anchors_set] = move_anchors(x_anchor, anchors_set, var_types, ProblemData, {[], K2_embed, [], [], [], K6_embed, [], K8_embed, [], [], [], K12_embed}, lb_orig, ub_orig, centre_knots);
 PB = struct();
 PB.name = 'DTLZ3_4_mix';
 PB.problem = 'DTLZ3_4';
@@ -219,15 +229,15 @@ PB.ProblemData = ProblemData;
 PB.strategy = 'extreme'; PB.kappa = 100000000;
 PB.lb_orig = lb_orig; PB.ub_orig = ub_orig;
 PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
-PB.x_anchor = x_anchor;
+PB.x_anchor = x_anchor; PB.centre_knots = centre_knots;
 PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
 PB.D3_vals = D3_vals;
-PB.D5_vals = D5_vals;
+PB.D5_vals = D5_vals; PB.D5_orig = D5_orig;
 PB.K6_labels = K6_labels; PB.K6_embed = K6_embed;
 PB.K8_labels = K8_labels; PB.K8_embed = K8_embed;
-PB.D9_vals = D9_vals;
-PB.D11_vals = D11_vals;
+PB.D9_vals = D9_vals; PB.D9_orig = D9_orig;
+PB.D11_vals = D11_vals; PB.D11_orig = D11_orig;
 PB.K12_labels = K12_labels; PB.K12_embed = K12_embed;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
@@ -262,6 +272,53 @@ end
 varargout{1} = PB.func_F(arg1);
 end
 
+function [xa, A] = move_anchors(xa, A, vt, PD, E, lb, ub, tk)
+% x_anchor is the centre and anchors_set the reference values (end points, quarters), as the algorithm sees them:
+% C keeps the value, D takes the nearest exposed value, K the level whose hidden position is nearest.
+for j = 1:numel(vt)
+    if vt{j} == 'C' || isnan(tk(j)), continue; end
+    a = lb(j); b = ub(j);
+    if vt{j} == 'D'
+        s = PD{j}{1}; s = s(:); w = s;
+    else
+        w = E{j}(:); s = exposed_grid(w, a, b, tk(j));
+    end
+    [~, i] = min(abs(s - (a + b)/2));
+    if vt{j} == 'D', xa{j} = s(i); else, xa{j} = PD{j}{i}; end
+    for c = 1:size(A, 2)
+        [~, i] = min(abs(s - A(j, c))); A(j, c) = w(i);
+    end
+end
+end
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
+
+function s = exposed_grid(v, a, b, tk)
+% Values shown to the algorithm for the grid v of [a,b]: inverse of centre_shift, end points kept exactly.
+u = (v - a)/(b - a);
+s = a + (2*u*tk)*(b - a);
+i = u > 0.5;
+s(i) = b - (2*(1 - u(i))*(1 - tk))*(b - a);
+s(v == a) = a; s(v == b) = b;
+end
+
+function v = from_grid(val, grid, orig, name)
+v = check_D(val, grid, name);
+v = orig(find(grid == v, 1));
+end
+
 function F = objective(xr, PB)
 xh = decode(xr, PB);
 F = PB.core(xh);
@@ -274,20 +331,20 @@ if ~iscell(xr) || numel(xr) ~= 12
 end
 xh = zeros(12,1);
 tmp = check_C(xr{1}, PB.lb_C_work(1), PB.ub_C_work(1), 'x1');
-xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.ub_orig(1));
+xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.ub_orig(1), PB.centre_knots(1));
 xh(2) = check_K(xr{2}, PB.K2_labels, PB.K2_embed, 'x2');
 xh(3) = check_D(xr{3}, PB.D3_vals, 'x3');
 tmp = check_C(xr{4}, PB.lb_C_work(4), PB.ub_C_work(4), 'x4');
-xh(4) = map_C_to_orig(tmp, PB.lb_C_work(4), PB.ub_C_work(4), PB.lb_orig(4), PB.ub_orig(4));
-xh(5) = check_D(xr{5}, PB.D5_vals, 'x5');
+xh(4) = map_C_to_orig(tmp, PB.lb_C_work(4), PB.ub_C_work(4), PB.lb_orig(4), PB.ub_orig(4), PB.centre_knots(4));
+xh(5) = from_grid(xr{5}, PB.D5_vals, PB.D5_orig, 'x5');
 xh(6) = check_K(xr{6}, PB.K6_labels, PB.K6_embed, 'x6');
 tmp = check_C(xr{7}, PB.lb_C_work(7), PB.ub_C_work(7), 'x7');
-xh(7) = map_C_to_orig(tmp, PB.lb_C_work(7), PB.ub_C_work(7), PB.lb_orig(7), PB.ub_orig(7));
+xh(7) = map_C_to_orig(tmp, PB.lb_C_work(7), PB.ub_C_work(7), PB.lb_orig(7), PB.ub_orig(7), PB.centre_knots(7));
 xh(8) = check_K(xr{8}, PB.K8_labels, PB.K8_embed, 'x8');
-xh(9) = check_D(xr{9}, PB.D9_vals, 'x9');
+xh(9) = from_grid(xr{9}, PB.D9_vals, PB.D9_orig, 'x9');
 tmp = check_C(xr{10}, PB.lb_C_work(10), PB.ub_C_work(10), 'x10');
-xh(10) = map_C_to_orig(tmp, PB.lb_C_work(10), PB.ub_C_work(10), PB.lb_orig(10), PB.ub_orig(10));
-xh(11) = check_D(xr{11}, PB.D11_vals, 'x11');
+xh(10) = map_C_to_orig(tmp, PB.lb_C_work(10), PB.ub_C_work(10), PB.lb_orig(10), PB.ub_orig(10), PB.centre_knots(10));
+xh(11) = from_grid(xr{11}, PB.D11_vals, PB.D11_orig, 'x11');
 xh(12) = check_K(xr{12}, PB.K12_labels, PB.K12_embed, 'x12');
 end
 
@@ -301,13 +358,14 @@ end
 v = double(val);
 end
 
-function xorig = map_C_to_orig(xwork, lbw, ubw, lbo, ubo)
+function xorig = map_C_to_orig(xwork, lbw, ubw, lbo, ubo, tk)
 if abs(ubw - lbw) <= 1e-14
     t = 0;
 else
     t = (xwork - lbw) / (ubw - lbw);
 end
 t = max(0, min(1, t));
+t = centre_shift(t, tk);
 xorig = lbo + t * (ubo - lbo);
 end
 

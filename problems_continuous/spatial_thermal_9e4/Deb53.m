@@ -6,12 +6,15 @@ function varargout = Deb53(varargin)
 %   x1   ∈ [0           , 1           ]   (range: 1           )
 %   x2   ∈ [0           , 300         ]   (range: 300         )
 %
-% Effective contrast ratio (max range / min range): 300
+% Effective contrast ratio (max scale factor / min scale factor): 300
 %
 % Pareto information:
-%   Pareto front: KNOWN (disconnected)
-%   PF expression: Disconnected PF (multiple regions), on g=1 (x2=0)
-%   Pareto set: x2 = 0
+%   Pareto front: KNOWN (concave)
+%   PF expression: f2 = 1 - f1^4, f1 in [0.324228,1], on g=1 (x2=0.2)
+%   Ideal point: [0.324228 0]
+%   Nadir point: [1 0.988949]
+%   Pareto set: x1 in [0,1], x2 = 0.2
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = Deb53(x)            % Evaluate objectives at point x (nD vector)
@@ -46,15 +49,15 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'disconnected';
-    info.pf_expression = 'Disconnected PF (multiple regions), on g=1 (x2=0)';
+    info.pf_type = 'concave';
+    info.pf_expression = 'f2 = 1 - f1^4, f1 in [0.324228,1], on g=1 (x2=0.2)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x2 = 0';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.ps_expression = 'x1 in [0,1], x2 = 0.2';
+    info.ideal_point = [0.324228157931677;0];
+    info.nadir_point = [1;0.9889489659860762];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'Deb53: Disconnected PF. Ideal/nadir not provided. Ref: Deb (1999).';
+    info.reference_point_default = [];  % Not set; let driver define.
+    info.pareto_note = 'Deb53: Concave connected PF with non-uniform density; f1_min ~= 0.324228 (numerically computed). Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

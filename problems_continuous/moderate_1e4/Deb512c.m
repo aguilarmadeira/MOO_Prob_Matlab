@@ -6,14 +6,15 @@ function varargout = Deb512c(varargin)
 %   x1   ∈ [0           , 1           ]   (range: 1           )
 %   x2   ∈ [0           , 4.64159     ]   (range: 4.64159     )
 %
-% Effective contrast ratio (max range / min range): 4.641588833612778
+% Effective contrast ratio (max scale factor / min scale factor): 4.641588833612778
 %
 % Pareto information:
-%   Pareto front: KNOWN (concave)
-%   PF expression: f2 = 1 - f1^2, on g=1 (x2=0)
+%   Pareto front: KNOWN (convex)
+%   PF expression: f2 = 1 - f1^0.25, f1 in [0,1], on g=1 (x2=0.2)
 %   Ideal point: [0 0]
 %   Nadir point: [1 1]
-%   Pareto set: x2 = 0
+%   Pareto set: x1 in [0,0.25], x2 = 0.2
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = Deb512c(x)            % Evaluate objectives at point x (nD vector)
@@ -48,15 +49,15 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'concave';
-    info.pf_expression = 'f2 = 1 - f1^2, on g=1 (x2=0)';
+    info.pf_type = 'convex';
+    info.pf_expression = 'f2 = 1 - f1^0.25, f1 in [0,1], on g=1 (x2=0.2)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x2 = 0';
+    info.ps_expression = 'x1 in [0,0.25], x2 = 0.2';
     info.ideal_point = [0;0];
     info.nadir_point = [1;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'Deb512c: Concave PF. Ref: Deb (1999).';
+    info.pareto_note = 'Deb512c: Convex PF; the exponent depends on g and equals 0.25 on the PF. Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

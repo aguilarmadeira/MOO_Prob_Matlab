@@ -5,7 +5,7 @@ function varargout = MHHM1(varargin)
 %
 %   x1   ∈ [0           , 7.86293     ]   (range: 7.86293     )
 %
-% Effective contrast ratio (max range / min range): 1
+% Effective contrast ratio (max scale factor / min scale factor): 1
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

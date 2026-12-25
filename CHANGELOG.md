@@ -4,6 +4,77 @@ All notable changes to this benchmark repository are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] — 2026-12-25
+
+Function values change with respect to 1.0.0 in the problems listed under
+"Changed" and "Fixed (functions)". Results computed with 1.0.0 on them are not
+comparable. All other problems return the same values as 1.0.0.
+
+### Changed
+- **The centre of the box is no longer Pareto optimal in any problem.** In 33
+  problems (`CENTRE_SHIFT.csv`), continuous and mixed, under every strategy, the
+  working coordinates are now mapped to the original ones by an increasing
+  piecewise-affine bijection per variable. The Pareto front is unchanged. In the
+  mixed files the discrete values shown to the algorithm move with the map and
+  the categorical embeddings do not change, so the reachable original points are
+  the same; `PB.x_anchor` and `PB.anchors_set` are updated. In the DTLZ1-DTLZ4
+  family only the distance variables are shifted, and in ZDT4 and L1ZDT4 all but
+  x1. ZLT1 is included because the centre was optimal in its mixed form.
+
+### Fixed (functions)
+- **WFG2, WFG3, WFG6, WFG9**: the `r_nonsep` reduction compared each element
+  with itself instead of the next one (cyclically).
+- **DTLZ4, DTLZ4n2**: the power alpha = 100 entered the distance function g; it
+  now applies to the position variables only.
+
+### Removed
+- Five stray files that duplicated regular instances:
+  `DPAM1_mix_het`, `DPAM1_mix_progresive`, `DTLZ4_mix_extreme`,
+  `DPAM1_het_progressive` and `DTLZ2_het_progressive`.
+
+### Fixed (descriptions)
+- **Pareto set** (`info.ps_expression`): DTLZ5, DTLZ5n2, DTLZ6,
+  DTLZ6n2, Deb41, Deb213, Deb512a, Deb512b, Deb512c, Deb521a, Deb53, Fonseca,
+  Sch1; added for SSFYY2.
+- **Pareto front** (`pf_type`, `pf_expression`): DTLZ6 and DTLZ6n2 are
+  disconnected (DTLZ7 in Deb et al. 2001/2005), not degenerate or circular; Sch1
+  and SSFYY2 are disconnected; Deb53 is connected and concave; Deb512a/c are
+  convex, Deb512b and Deb521a concave; the quarter circles DTLZ2n2, DTLZ3n2,
+  DTLZ4n2 and DTLZ5n2 are concave. Explicit expressions for DTLZ5, Deb41,
+  Deb213, Fonseca and MOP2.
+- **Fonseca, MOP2**: the front is concave in the middle and convex near its two
+  ends (`pf_type = 'mixed'`), not concave everywhere.
+- **L2ZDT1-4, L2ZDT6, L3ZDT1-4, L3ZDT6** (`info.pareto_note`): the note expected
+  the front of the ZDT problem. Inside the box only its point (0,1) is reached.
+- **CL1** (`info.pareto_note`): the problem has bounds only; it was called
+  constrained.
+- **DPAM1**, continuous `progressive_1e6`: `scale_factors` and `contrast_ratio`
+  now show the factor applied to x7 (0.001667, not 0.001), which is raised to keep
+  a minimum width of 1e-3. The bounds are the same as in 1.0.0.
+- Header line "Effective contrast ratio": it is the ratio of the scale factors,
+  not of the ranges, which also depend on the original bounds.
+- `spatial_thermal`: the READMEs now say that kappa = 9e4 is the square of the
+  scale ratio, which is 300.
+- **Ideal/nadir points**: DTLZ5, DTLZ6, DTLZ6n2, Deb41, Deb213, Sch1, Fonseca,
+  MOP2, ZDT6; added for Deb53 and SSFYY2.
+- **`info.reference_point_default`**: DTLZ6, DTLZ6n2, Deb41 and Sch1 only. The
+  previous points did not bound the front, so hypervolumes computed with them
+  are not valid (zero for DTLZ6 and DTLZ6n2).
+- The mixed files carry the same corrections in `PB.pf_type`, `PB.ideal_point`
+  and `PB.nadir_point`.
+
+- **READMEs**: the base problems only evaluate `F = <problem>(x)` (the `info` and
+  `'bounds'` calls were never available there); discrete variables take numeric
+  values, not labels; `add_strategy` takes the name without the kappa suffix;
+  removed the reference to six flagged pairs in `problems_mixed/INDEX.txt`.
+
+### Added
+- `problems/INDEX.txt`: list of the 108 base problems with n and m.
+- README warning: use the scaled suites, not `problems/`, to compare algorithms.
+- Header note that the Pareto set is given in the original coordinates
+  `x_orig`, not in the scaled working coordinates.
+- README notes on the DTLZ numbering and on the mixed instances.
+
 ## [1.0.0] — 2026-05-29
 
 First publicly citable release, accompanying the DMS-SI-Mix manuscript.

@@ -18,11 +18,26 @@ Each strategy subfolder contains 108 self-contained `<problem>.m` files.
 | `sobol_digit_oscillatory_1e6/`  | 1e6              |
 | `halton_oscillatory_1e6/`       | 1e6              |
 
+In `spatial_thermal` the scale factors are 1 and 300, so the ratio between them
+(`info.contrast_ratio`) is 300 and kappa = 300^2 = 9e4. In the other strategies
+kappa bounds the ratio itself; the ratio of an instance can be smaller, mostly
+when it has few variables.
+
 ## Usage
 
 Add every strategy at once with `run('add_all_strategies.m')`, or a single
-strategy with `add_strategy('extreme_1e8')`. See `INDEX.txt` for the full
+strategy with `add_strategy('extreme')`. See `INDEX.txt` for the full
 problem list.
+
+## Pareto metadata
+
+`info.ps_expression` is given in the **original** coordinates `x_orig`.
+`info.mapping` gives the map from working coordinates `x` to `x_orig`. In the
+33 problems of `CENTRE_SHIFT.csv` it includes the centre shift
+(`info.centre_knots`), also in `baseline_1/`.
+
+DTLZ5 and DTLZ6 follow the numbering of the CEC 2002 paper. They are DTLZ6 and
+DTLZ7, respectively, in Deb et al. (2001, 2005) and in most current libraries.
 
 See the [repository README](../README.md) for the full description,
 citation, and license.

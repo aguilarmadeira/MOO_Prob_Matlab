@@ -6,14 +6,20 @@ function varargout = DTLZ3n2(varargin)
 %   x1   ∈ [0           , 149289      ]   (range: 149289      )
 %   x2   ∈ [0           , 648.789     ]   (range: 648.789     )
 %
-% Effective contrast ratio (max range / min range): 230.1041603949666
+% Effective contrast ratio (max scale factor / min scale factor): 230.1041603949666
 %
 % Pareto information:
-%   Pareto front: KNOWN (convex)
+%   Pareto front: KNOWN (concave)
 %   PF expression: f1^2 + f2^2 = 1, f_i >= 0
 %   Ideal point: [0 0]
 %   Nadir point: [1 1]
 %   Pareto set: x_i = 0.5 for i = m..n
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = - 50/64
 %
 % USAGE:
 %   F = DTLZ3n2(x)            % Evaluate objectives at point x (nD vector)
@@ -33,6 +39,7 @@ lb_work = [0;0];
 ub_work = [149289.0625;648.7890625];
 scale_factors = [149289.0625;648.7890625];
 contrast_ratio = 230.1041603949666;
+centre_knots = [NaN;50/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -48,7 +55,7 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'convex';
+    info.pf_type = 'concave';
     info.pf_expression = 'f1^2 + f2^2 = 1, f_i >= 0';
     info.pareto_set_known = true;
     info.ps_expression = 'x_i = 0.5 for i = m..n';
@@ -57,7 +64,8 @@ if nargin == 0
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
     info.pareto_note = 'DTLZ3n2 (m=2): Quarter-circle PF, multimodal. Ref: Deb et al. (2002).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -84,11 +92,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = DTLZ3n2_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to DTLZ3n2_orig)

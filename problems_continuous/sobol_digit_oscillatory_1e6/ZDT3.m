@@ -34,12 +34,13 @@ function varargout = ZDT3(varargin)
 %   x29  ∈ [0           , 564030      ]   (range: 564030      )
 %   x30  ∈ [0           , 116.695     ]   (range: 116.695     )
 %
-% Effective contrast ratio (max range / min range): 30887.75675935903
+% Effective contrast ratio (max scale factor / min scale factor): 30887.75675935903
 %
 % Pareto information:
 %   Pareto front: KNOWN (disconnected)
 %   PF expression: f2 = 1 - sqrt(f1) - f1*sin(10*pi*f1), f1 in [0,1] (disconnected segments)
 %   Pareto set: x1 in [0,1], x_i = 0 for i = 2..n (multiple segments)
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = ZDT3(x)            % Evaluate objectives at point x (nD vector)

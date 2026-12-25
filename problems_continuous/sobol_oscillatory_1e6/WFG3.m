@@ -12,7 +12,7 @@ function varargout = WFG3(varargin)
 %   x7   ∈ [0           , 4.71242e+06 ]   (range: 4.71242e+06 )
 %   x8   ∈ [0           , 13377.6     ]   (range: 13377.6     )
 %
-% Effective contrast ratio (max range / min range): 680.5457476716454
+% Effective contrast ratio (max scale factor / min scale factor): 680.5457476716454
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
@@ -188,11 +188,7 @@ for i = 1:k+l/2
             for jj = 0:AA-2
                 % Esta parte envolve cálculo de módulo para criar pares cíclicos
                 idx1 = ii;
-                tmp = mod(ii + jj - start_idx + 1, num_items);
-                if tmp == 0
-                    tmp = num_items;
-                end
-                idx2 = start_idx + tmp - 1;
+                idx2 = start_idx + mod(ii + jj - start_idx + 1, num_items);
                 inner_sum = inner_sum + abs(t1(idx1) - t1(idx2));
             end
             sum_val = sum_val + (t1(ii) + inner_sum);

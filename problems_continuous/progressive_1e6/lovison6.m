@@ -7,7 +7,7 @@ function varargout = lovison6(varargin)
 %   x2   ∈ [-10         , 40          ]   (range: 50          )
 %   x3   ∈ [-100        , 400         ]   (range: 500         )
 %
-% Effective contrast ratio (max range / min range): 100
+% Effective contrast ratio (max scale factor / min scale factor): 100
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

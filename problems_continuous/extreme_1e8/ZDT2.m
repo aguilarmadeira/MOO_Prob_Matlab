@@ -34,7 +34,7 @@ function varargout = ZDT2(varargin)
 %   x29  ∈ [0           , 1e+08       ]   (range: 1e+08       )
 %   x30  ∈ [0           , 1e+08       ]   (range: 1e+08       )
 %
-% Effective contrast ratio (max range / min range): 100000000
+% Effective contrast ratio (max scale factor / min scale factor): 100000000
 %
 % Pareto information:
 %   Pareto front: KNOWN (concave)
@@ -42,6 +42,7 @@ function varargout = ZDT2(varargin)
 %   Ideal point: [0 0]
 %   Nadir point: [1 1]
 %   Pareto set: x1 in [0,1], x_i = 0 for i = 2..n
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = ZDT2(x)            % Evaluate objectives at point x (nD vector)

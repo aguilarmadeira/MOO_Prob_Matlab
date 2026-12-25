@@ -23,12 +23,17 @@ parallel collections of self-contained MATLAB test problems, each comprising
   applied across coordinates.
 - **`problems_mixed/`** — heterogeneous mixed-variable problems. A subset
   of coordinates is converted to ordered discrete or categorical variables;
-  scale heterogeneity is applied to the continuous block. The six mixed pairs reported in the DMS-SI-Mix study are flagged in `problems_mixed/INDEX.txt`.
+  scale heterogeneity is applied to the continuous block.
 
 Both scaled collections are derived from the same 108 base multiobjective
 functions drawn from the ZDT, DTLZ, WFG, MOP, Lovison, Jin, Deb, and related
 families, with dimensions n in {1, 2, 3, 4, 7, 8, 10, 12, 22, 30} and
 objective counts m in {2, 3, 4, 5}.
+
+> **For experiments, use `problems_continuous/` or `problems_mixed/`.** The files
+> in `problems/` are the base problems, kept for provenance. They are not shifted,
+> so in 32 of them (DTLZ2, for example) the centre of the box is Pareto optimal
+> and an algorithm that starts there has an advantage.
 
 Each generated problem is **self-contained**: it embeds the original problem
 code and exposes a uniform runtime interface. The base problems are provided
@@ -43,6 +48,7 @@ MOO_Prob_Matlab/
 ├── LICENSE.md                       # dual license: MIT (.m) + CC-BY 4.0 (.md)
 ├── CITATION.cff
 ├── CHANGELOG.md
+├── CENTRE_SHIFT.csv                # problems whose optimum was moved off the centre
 ├── problems/                        # 108 base problems (original DMS, MATLAB)
 │   ├── README.md
 │   └── INDEX.txt
@@ -91,6 +97,11 @@ mixed-variable problem files are named `<problem>_mix.m`.
 | `sobol_digit_oscillatory`     | 1e6              | Binary quasi-random           |
 | `halton_oscillatory`          | 1e6              | Alternative QMC sequence      |
 
+In `spatial_thermal` the scale factors are 1 and 300, so the ratio between them
+(`info.contrast_ratio`) is 300 and kappa = 300^2 = 9e4. In the other strategies
+kappa bounds the ratio itself; the ratio of an instance can be smaller, mostly
+when it has few variables.
+
 > **Note on `sobol_digit_oscillatory`.** In this multiobjective suite the
 > digit-oscillatory contrast is **κ = 1e6**, matching the configuration used in
 > the DMS-SI-Mix study. The single-objective companion suite
@@ -135,12 +146,13 @@ PD = ZDT1_mix('ProblemData');
 vt = ZDT1_mix('var_types');     % per-coordinate type: 'C' / 'D' / 'K'
 
 % Evaluate at a mixed point: xcell is a 1-by-n cell, one entry per variable.
-% Continuous entries are scalars; discrete/categorical entries are labels.
+% C: scalar in the interval PD{i}; D: one of the numbers in PD{i}{1}; K: one of the labels in PD{i}.
+xcell = PB.x_anchor;            % for example, the centre
 F = ZDT1_mix(xcell);
 ```
 
-The mixed wrapper exposes the algorithm only to labels for discrete and
-categorical variables; the numeric embedding is used internally during
+Discrete variables take ordered numeric values. Categorical variables are seen by
+the algorithm only as labels; their numeric embedding is used internally during
 decoding and evaluation.
 
 ### Base problems
@@ -149,10 +161,19 @@ decoding and evaluation.
 % Add the base problems to the path
 addpath('problems');
 
-info     = CAM1();              % metadata
-[lb, ub] = CAM1('bounds');      % original (native) bounds
-F        = CAM1(lb + rand(info.n,1).*(ub-lb));
+F = CAM1([1; 1]);               % objective vector at x
 ```
+
+These files only evaluate the objectives. The bounds are in the `Bounds:` line of
+each header, and n and m in `problems/INDEX.txt`.
+
+## Centre of the box
+
+Since 1.1.0 the centre of the box is not Pareto optimal in any instance of the
+scaled suites, so an algorithm that starts from it has no advantage. See
+`CENTRE_SHIFT.csv` and the CHANGELOG. The base problems in `problems/` keep their
+original position, so use the scaled suites (also for kappa = 1, in `baseline_1/`)
+to compare algorithms.
 
 ## Citation
 
@@ -164,10 +185,10 @@ If you use these benchmark suites, please cite:
   title     = {{MOO\_Prob\_Matlab}: Continuous and mixed-variable {MATLAB}
                benchmark suites for multiobjective optimization},
   year      = {2026},
-  version   = {1.0.0},
+  version   = {1.1.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.20783714},
-  url       = {https://doi.org/10.5281/zenodo.20783714}
+  doi       = {10.5281/zenodo.20783713},
+  url       = {https://doi.org/10.5281/zenodo.20783713}
 }
 ```
 

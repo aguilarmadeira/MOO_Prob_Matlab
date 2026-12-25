@@ -6,7 +6,7 @@ function varargout = MLF2(varargin)
 %   x1   ∈ [-2          , 2           ]   (range: 4           )
 %   x2   ∈ [-600        , 600         ]   (range: 1200        )
 %
-% Effective contrast ratio (max range / min range): 300
+% Effective contrast ratio (max scale factor / min scale factor): 300
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

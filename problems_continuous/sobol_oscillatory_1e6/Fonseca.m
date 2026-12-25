@@ -6,14 +6,20 @@ function varargout = Fonseca(varargin)
 %   x1   ∈ [-597156     , 597156      ]   (range: 1.19431e+06 )
 %   x2   ∈ [-2595.16    , 2595.16     ]   (range: 5190.31     )
 %
-% Effective contrast ratio (max range / min range): 230.1041603949666
+% Effective contrast ratio (max scale factor / min scale factor): 230.1041603949666
 %
 % Pareto information:
-%   Pareto front: KNOWN (concave)
-%   PF expression: Concave PF in [0,1]^2, parametric via x_1=...=x_n in [-1/sqrt(n), 1/sqrt(n)]
+%   Pareto front: KNOWN (mixed)
+%   PF expression: sqrt(-log(1-f1)) + sqrt(-log(1-f2)) = 2*sqrt(2), f_i in [0, 1-exp(-8)]
 %   Ideal point: [0 0]
-%   Nadir point: [1 1]
-%   Pareto set: x_1 = x_2 = ... = x_n in [-1/sqrt(n), 1/sqrt(n)]
+%   Nadir point: [0.999665 0.999665]
+%   Pareto set: x2 = -x1, x1 in [-1,1]
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = 24/64 13/64
 %
 % USAGE:
 %   F = Fonseca(x)            % Evaluate objectives at point x (nD vector)
@@ -33,6 +39,7 @@ lb_work = [-597156.25;-2595.15625];
 ub_work = [597156.25;2595.15625];
 scale_factors = [149289.0625;648.7890625];
 contrast_ratio = 230.1041603949666;
+centre_knots = [24/64;13/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -48,16 +55,17 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'concave';
-    info.pf_expression = 'Concave PF in [0,1]^2, parametric via x_1=...=x_n in [-1/sqrt(n), 1/sqrt(n)]';
+    info.pf_type = 'mixed';
+    info.pf_expression = 'sqrt(-log(1-f1)) + sqrt(-log(1-f2)) = 2*sqrt(2), f_i in [0, 1-exp(-8)]';
     info.pareto_set_known = true;
-    info.ps_expression = 'x_1 = x_2 = ... = x_n in [-1/sqrt(n), 1/sqrt(n)]';
+    info.ps_expression = 'x2 = -x1, x1 in [-1,1]';
     info.ideal_point = [0;0];
-    info.nadir_point = [1;1];
+    info.nadir_point = [0.9996645373720975;0.9996645373720975];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'Fonseca: Concave PF. Ref: Fonseca & Fleming (1998).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.pareto_note = 'Fonseca: PF concave in the middle and convex near its two ends. Ref: Fonseca & Fleming (1998).';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -84,11 +92,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = Fonseca_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to Fonseca_orig)

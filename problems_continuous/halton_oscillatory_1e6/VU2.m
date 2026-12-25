@@ -6,7 +6,7 @@ function varargout = VU2(varargin)
 %   x1   ∈ [-1.5015e+06 , 1.5015e+06  ]   (range: 3.003e+06   )
 %   x2   ∈ [-752.25     , 752.25      ]   (range: 1504.5      )
 %
-% Effective contrast ratio (max range / min range): 1996.011964107677
+% Effective contrast ratio (max scale factor / min scale factor): 1996.011964107677
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

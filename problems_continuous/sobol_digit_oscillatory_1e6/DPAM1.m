@@ -14,11 +14,16 @@ function varargout = DPAM1(varargin)
 %   x9   ∈ [-183497     , 183497      ]   (range: 366994      )
 %   x10  ∈ [-8.12366    , 8.12366     ]   (range: 16.2473     )
 %
-% Effective contrast ratio (max range / min range): 34739.01742911326
+% Effective contrast ratio (max scale factor / min scale factor): 34739.01742911326
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = 21/64 50/64 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64
 %
 % USAGE:
 %   F = DPAM1(x)            % Evaluate objectives at point x (nD vector)
@@ -38,6 +43,7 @@ lb_work = [-162933.6769390928;-19.294951038847;-282208.0602775167;-124539.186169
 ub_work = [162933.6769390928;19.294951038847;282208.0602775167;124539.1861697211;222352.2116482971;46.53529539221189;233.9036121103202;109579.3443146156;183497.170062012;8.123662704432464];
 scale_factors = [543112.2564636428;64.31650346282333;940693.534258389;415130.6205657371;741174.038827657;155.117651307373;779.6787070344008;365264.4810487186;611657.2335400401;27.07887568144154];
 contrast_ratio = 34739.01742911326;
+centre_knots = [21/64;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -62,7 +68,8 @@ if nargin == 0
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [];  % No nadir known; let driver define.
     info.pareto_note = 'DPAM1: No analytical PF known. Ref: Huband et al. (2006).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -89,11 +96,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = DPAM1_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to DPAM1_orig)

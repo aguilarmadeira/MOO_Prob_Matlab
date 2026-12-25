@@ -16,7 +16,7 @@ function varargout = DTLZ4(varargin)
 %   x11  ∈ [0           , 834276      ]   (range: 834276      )
 %   x12  ∈ [0           , 370415      ]   (range: 370415      )
 %
-% Effective contrast ratio (max range / min range): 15353.08678161245
+% Effective contrast ratio (max scale factor / min scale factor): 15353.08678161245
 %
 % Pareto information:
 %   Pareto front: KNOWN (sphere)
@@ -24,6 +24,12 @@ function varargout = DTLZ4(varargin)
 %   Ideal point: [0 0 0]
 %   Nadir point: [1 1 1]
 %   Pareto set: x_i = 0.5 for i = m..n
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = - - 22/64 50/64 39/64 18/64 46/64 24/64 14/64 42/64 20/64 49/64
 %
 % USAGE:
 %   F = DTLZ4(x)            % Evaluate objectives at point x (nD vector)
@@ -43,6 +49,7 @@ lb_work = [0;0;0;0;0;0;0;0;0;0;0;0];
 ub_work = [519.7965240477241;62.76517958264345;761559.2797950908;288.9187967665956;690657.7415539346;233564.8278962389;963639.2489958145;490937.1932839199;577.0254011309838;97555.81563730165;834275.8200718106;370415.3731433601];
 scale_factors = [519.7965240477241;62.76517958264345;761559.2797950908;288.9187967665956;690657.7415539346;233564.8278962389;963639.2489958145;490937.1932839199;577.0254011309838;97555.81563730165;834275.8200718106;370415.3731433601];
 contrast_ratio = 15353.08678161245;
+centre_knots = [NaN;NaN;22/64;50/64;39/64;18/64;46/64;24/64;14/64;42/64;20/64;49/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -66,8 +73,9 @@ if nargin == 0
     info.nadir_point = [1;1;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1;1.1];
-    info.pareto_note = 'DTLZ4 (m=3): Same PF as DTLZ2; biased search. Ref: Deb et al. (2002).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.pareto_note = 'DTLZ4 (m=3): Same PF as DTLZ2; biased search. The power alpha=100 applies to the position variables only; g is that of DTLZ2 (since 1.1.0). Ref: Deb et al. (2002).';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -94,11 +102,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = DTLZ4_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to DTLZ4_orig)
@@ -159,7 +182,7 @@ y = x.^alpha;
 % Calculate g(x)
 gx = 0;
 for i = M:n
-    gx = gx + (y(i) - 0.5)^2;
+    gx = gx + (x(i) - 0.5)^2;
 end
 
 % Calculate objectives

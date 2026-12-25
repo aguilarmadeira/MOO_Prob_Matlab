@@ -16,14 +16,15 @@ function varargout = DTLZ5(varargin)
 %   x11  ∈ [0           , 461477      ]   (range: 461477      )
 %   x12  ∈ [0           , 960.977     ]   (range: 960.977     )
 %
-% Effective contrast ratio (max range / min range): 787.0304984477635
+% Effective contrast ratio (max scale factor / min scale factor): 787.0304984477635
 %
 % Pareto information:
 %   Pareto front: KNOWN (degenerate)
-%   PF expression: Degenerate curve on unit sphere (1D manifold in 3D obj space)
+%   PF expression: f1 = f2, 2*f1^2 + f3^2 = 1, f_i >= 0 (degenerate curve on the unit sphere)
 %   Ideal point: [0 0 0]
-%   Nadir point: [1 1 1]
-%   Pareto set: x_i = 0.5 for i = m..n; theta_i = pi/4 for i = 2..m-1
+%   Nadir point: [0.707107 0.707107 1]
+%   Pareto set: x_i = 0 for i = m..n, x_1 in [0,1], x_2 arbitrary (theta_2 = pi/4 when g = 0)
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = DTLZ5(x)            % Evaluate objectives at point x (nD vector)
@@ -59,14 +60,14 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'degenerate';
-    info.pf_expression = 'Degenerate curve on unit sphere (1D manifold in 3D obj space)';
+    info.pf_expression = 'f1 = f2, 2*f1^2 + f3^2 = 1, f_i >= 0 (degenerate curve on the unit sphere)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x_i = 0.5 for i = m..n; theta_i = pi/4 for i = 2..m-1';
+    info.ps_expression = 'x_i = 0 for i = m..n, x_1 in [0,1], x_2 arbitrary (theta_2 = pi/4 when g = 0)';
     info.ideal_point = [0;0;0];
-    info.nadir_point = [1;1;1];
+    info.nadir_point = [0.7071067811865476;0.7071067811865476;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1;1.1];
-    info.pareto_note = 'DTLZ5 (m=3): Degenerate PF (curve on sphere). Ref: Deb et al. (2002).';
+    info.pareto_note = 'DTLZ5 (m=3): Degenerate PF (curve on sphere). g = sum(x_i^0.1), so the optimum is at x_i = 0, not 0.5. Numbering of the CEC 2002 paper; this is DTLZ6 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

@@ -14,7 +14,7 @@ function varargout = FES1(varargin)
 %   x9   ∈ [0           , 1e+08       ]   (range: 1e+08       )
 %   x10  ∈ [0           , 1e+08       ]   (range: 1e+08       )
 %
-% Effective contrast ratio (max range / min range): 100000000
+% Effective contrast ratio (max scale factor / min scale factor): 100000000
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

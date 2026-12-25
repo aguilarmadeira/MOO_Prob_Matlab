@@ -6,14 +6,15 @@ function varargout = DTLZ6n2(varargin)
 %   x1   ∈ [0           , 1           ]   (range: 1           )
 %   x2   ∈ [0           , 4.64159     ]   (range: 4.64159     )
 %
-% Effective contrast ratio (max range / min range): 4.641588833612778
+% Effective contrast ratio (max scale factor / min scale factor): 4.641588833612778
 %
 % Pareto information:
-%   Pareto front: KNOWN (convex)
-%   PF expression: f1^2 + f2^2 = 1, f_i >= 0 (reduces to quarter circle for m=2)
-%   Ideal point: [0 0]
-%   Nadir point: [1 1]
-%   Pareto set: x_i = 0 for i = m..n
+%   Pareto front: KNOWN (disconnected)
+%   PF expression: f2 = 4 - f1*(1 + sin(3*pi*f1)), f1 in [0,0.2514] U [0.6316,0.8594] (2 segments)
+%   Ideal point: [0 2.307]
+%   Nadir point: [0.859401 4]
+%   Pareto set: x_i = 0 for i = m..n; x_1 in [0,0.2514] U [0.6316,0.8594]
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = DTLZ6n2(x)            % Evaluate objectives at point x (nD vector)
@@ -48,15 +49,15 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'convex';
-    info.pf_expression = 'f1^2 + f2^2 = 1, f_i >= 0 (reduces to quarter circle for m=2)';
+    info.pf_type = 'disconnected';
+    info.pf_expression = 'f2 = 4 - f1*(1 + sin(3*pi*f1)), f1 in [0,0.2514] U [0.6316,0.8594] (2 segments)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x_i = 0 for i = m..n';
-    info.ideal_point = [0;0];
-    info.nadir_point = [1;1];
+    info.ps_expression = 'x_i = 0 for i = m..n; x_1 in [0,0.2514] U [0.6316,0.8594]';
+    info.ideal_point = [0;2.3070043655015775];
+    info.nadir_point = [0.8594008566919814;4];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'DTLZ6n2 (m=2): Quarter-circle PF. Ref: Deb et al. (2002).';
+    info.reference_point_default = [0.9453409423611796;4.4];
+    info.pareto_note = 'DTLZ6n2 (m=2): Disconnected PF (2 segments). Numbering of the CEC 2002 paper; this is DTLZ7 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

@@ -1,5 +1,10 @@
 # Base problems (original DMS formulations)
 
+> **For experiments, use `problems_continuous/` or `problems_mixed/`.** The files
+> in this folder are the base problems, kept for provenance. They are not shifted,
+> so in 32 of them (DTLZ2, for example) the centre of the box is Pareto optimal
+> and an algorithm that starts there has an advantage.
+
 The 108 base multiobjective test problems, in MATLAB, from which both
 `problems_continuous/` and `problems_mixed/` are derived.
 
@@ -12,20 +17,30 @@ for provenance and traceability: every scaled instance under
 by applying a scaling strategy (and, for the mixed suite, a type conversion)
 to the corresponding base problem here. In particular, the `baseline_1/`
 folders reproduce these base problems at contrast kappa = 1 (original bounds,
-no scale heterogeneity).
+no scale heterogeneity), except in the 33 problems of `CENTRE_SHIFT.csv`, where
+the scaled suites also move the optimum away from the centre of the box. The base
+problems are not shifted: in 32 of these 33 the centre is Pareto optimal here.
 
 ## Interface
 
-Each base problem is a self-contained MATLAB file `<problem>.m`:
+Each base problem is a self-contained MATLAB file `<problem>.m` that evaluates the
+objectives:
 
 ```matlab
-info     = <problem>();          % metadata: name, n, m, source family
-[lb, ub] = <problem>('bounds');  % original (native) bounds
-F        = <problem>(x);         % objective vector at x
+F = <problem>(x);         % objective vector at x
 ```
+
+The bounds are in the `Bounds:` line of the header of each file, and n and m in
+`INDEX.txt`. The scaled files also give them (`info.lb_orig`, `info.ub_orig`).
 
 Problems span the ZDT, DTLZ, WFG, MOP, Lovison, Jin, Deb, and related
 families, with n in {1, 2, 3, 4, 7, 8, 10, 12, 22, 30} and m in {2, 3, 4, 5}.
+
+## Differences from the DMS formulations
+
+- **DTLZ4, DTLZ4n2**: the DMS formulation also applies the power alpha = 100 in the
+  distance function g. Since 1.1.0 it applies to the position variables only, as
+  in Deb et al. (2002).
 
 ## Provenance and attribution
 

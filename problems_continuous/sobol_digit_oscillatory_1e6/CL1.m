@@ -8,7 +8,7 @@ function varargout = CL1(varargin)
 %   x3   ∈ [1.20327e+06 , 2.55252e+06 ]   (range: 1.34925e+06 )
 %   x4   ∈ [2.18202     , 6.54605     ]   (range: 4.36404     )
 %
-% Effective contrast ratio (max range / min range): 389932.5366152884
+% Effective contrast ratio (max scale factor / min scale factor): 389932.5366152884
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
@@ -55,7 +55,7 @@ if nargin == 0
     info.nadir_point = [];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'CL1: Constrained problem, no analytical PF. Ref: Cheng & Li (1999).';
+    info.pareto_note = 'CL1: Four-bar truss, bound constraints only, no analytical PF. Ref: Cheng & Li (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

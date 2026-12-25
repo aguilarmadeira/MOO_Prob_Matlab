@@ -6,14 +6,15 @@ function varargout = DTLZ5n2(varargin)
 %   x1   ∈ [0           , 933.592     ]   (range: 933.592     )
 %   x2   ∈ [0           , 77419.6     ]   (range: 77419.6     )
 %
-% Effective contrast ratio (max range / min range): 82.92660485021327
+% Effective contrast ratio (max scale factor / min scale factor): 82.92660485021327
 %
 % Pareto information:
-%   Pareto front: KNOWN (convex)
-%   PF expression: f1^2 + f2^2 = 1, f_i >= 0 (reduces to DTLZ2n2 for m=2)
+%   Pareto front: KNOWN (concave)
+%   PF expression: f1^2 + f2^2 = 1, f_i >= 0 (same PF as DTLZ2n2)
 %   Ideal point: [0 0]
 %   Nadir point: [1 1]
-%   Pareto set: x_i = 0.5 for i = m..n
+%   Pareto set: x_i = 0 for i = m..n
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = DTLZ5n2(x)            % Evaluate objectives at point x (nD vector)
@@ -48,15 +49,15 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'convex';
-    info.pf_expression = 'f1^2 + f2^2 = 1, f_i >= 0 (reduces to DTLZ2n2 for m=2)';
+    info.pf_type = 'concave';
+    info.pf_expression = 'f1^2 + f2^2 = 1, f_i >= 0 (same PF as DTLZ2n2)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x_i = 0.5 for i = m..n';
+    info.ps_expression = 'x_i = 0 for i = m..n';
     info.ideal_point = [0;0];
     info.nadir_point = [1;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'DTLZ5n2 (m=2): Same as DTLZ2n2 for m=2. Ref: Deb et al. (2002).';
+    info.pareto_note = 'DTLZ5n2 (m=2): Same PF as DTLZ2n2, but g = sum(x_i^0.1), so the optimum is at x_i = 0, not 0.5. Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

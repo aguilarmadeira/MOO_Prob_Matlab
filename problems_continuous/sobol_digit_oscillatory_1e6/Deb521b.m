@@ -6,7 +6,7 @@ function varargout = Deb521b(varargin)
 %   x1   ∈ [0           , 255068      ]   (range: 255068      )
 %   x2   ∈ [0           , 793.15      ]   (range: 793.15      )
 %
-% Effective contrast ratio (max range / min range): 321.5886666313793
+% Effective contrast ratio (max scale factor / min scale factor): 321.5886666313793
 %
 % Pareto information:
 %   Pareto front: KNOWN (concave)
@@ -14,6 +14,7 @@ function varargout = Deb521b(varargin)
 %   Ideal point: [0 0]
 %   Nadir point: [1 1]
 %   Pareto set: x2 = 0
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = Deb521b(x)            % Evaluate objectives at point x (nD vector)

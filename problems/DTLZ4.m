@@ -54,7 +54,7 @@ y = x.^alpha;
 % Calculate g(x)
 gx = 0;
 for i = M:n
-    gx = gx + (y(i) - 0.5)^2;
+    gx = gx + (x(i) - 0.5)^2;
 end
 
 % Calculate objectives

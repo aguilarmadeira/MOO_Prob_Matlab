@@ -18,11 +18,32 @@ Each strategy subfolder contains 108 self-contained `<problem>_mix.m` files.
 | `sobol_digit_oscillatory_1e6/`  | 1e6              |
 | `halton_oscillatory_1e6/`       | 1e6              |
 
+In `spatial_thermal` the scale factors are 1 and 300, so the ratio between them
+(over the continuous variables) is 300 and kappa = 300^2 = 9e4. In the other strategies
+kappa bounds the ratio itself; the ratio of an instance can be smaller, mostly
+when it has few variables.
+
 ## Usage
 
 Add every strategy at once with `run('add_all_strategies.m')`, or a single
-strategy with `add_strategy('extreme_1e8')`. See `INDEX.txt` for the full
+strategy with `add_strategy('extreme')`. See `INDEX.txt` for the full
 problem list.
+
+## Pareto metadata
+
+`PB.pf_type`, `PB.ideal_point`, `PB.nadir_point` and the `*_known` flags
+describe the **continuous parent problem**. The discrete and categorical grids
+do not always contain the continuous optimum. In particular, no point of
+Deb213, Deb41, Deb512a, Deb512b, Deb512c or Deb53 in mixed form
+lies on the continuous front, so use a reference front computed for the mixed
+instance for these problems.
+
+## Centre shift
+
+In the 33 problems of `CENTRE_SHIFT.csv`, `PB.Dj_vals` are the values shown to
+the algorithm and `PB.Dj_orig` the original ones. `PB.x_anchor` is the centre: the
+midpoint for C, the nearest grid value for D, and for K the level whose hidden
+position is nearest to the midpoint. It is not Pareto optimal in any problem.
 
 See the [repository README](../README.md) for the full description,
 citation, and license.

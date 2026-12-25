@@ -6,7 +6,7 @@ function varargout = Jin3(varargin)
 %   x1   ∈ [0           , 394.623     ]   (range: 394.623     )
 %   x2   ∈ [0           , 679142      ]   (range: 679142      )
 %
-% Effective contrast ratio (max range / min range): 1720.989716725245
+% Effective contrast ratio (max scale factor / min scale factor): 1720.989716725245
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

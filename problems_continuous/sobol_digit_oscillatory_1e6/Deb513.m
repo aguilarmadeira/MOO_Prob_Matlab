@@ -6,12 +6,13 @@ function varargout = Deb513(varargin)
 %   x1   ∈ [0           , 366665      ]   (range: 366665      )
 %   x2   ∈ [0           , 530038      ]   (range: 530038      )
 %
-% Effective contrast ratio (max range / min range): 1.445564154080973
+% Effective contrast ratio (max scale factor / min scale factor): 1.445564154080973
 %
 % Pareto information:
 %   Pareto front: KNOWN (disconnected)
 %   PF expression: Disconnected PF (multiple segments), on g=1 (x2=0)
 %   Pareto set: x2 = 0
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = Deb513(x)            % Evaluate objectives at point x (nD vector)

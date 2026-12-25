@@ -69,7 +69,7 @@ PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
 PB.pf_type = 'convex';
-PB.ideal_point = [0;0];
+PB.ideal_point = [0.1;0.1];
 PB.nadir_point = [1;1];
 PB.core = @(xh) Deb213_orig(xh);
 PB.decode = @(xr) decode(xr, PB);

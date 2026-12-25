@@ -6,7 +6,7 @@ function varargout = OKA1(varargin)
 %   x1   ∈ [1.55291     , 7.62201     ]   (range: 6.06909     )
 %   x2   ∈ [-1.62621e+08, 5.79555e+08 ]   (range: 7.42176e+08 )
 %
-% Effective contrast ratio (max range / min range): 100000000
+% Effective contrast ratio (max scale factor / min scale factor): 100000000
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

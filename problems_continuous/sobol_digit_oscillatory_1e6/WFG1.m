@@ -12,7 +12,7 @@ function varargout = WFG1(varargin)
 %   x7   ∈ [0           , 1.31636e+07 ]   (range: 1.31636e+07 )
 %   x8   ∈ [0           , 5353.88     ]   (range: 5353.88     )
 %
-% Effective contrast ratio (max range / min range): 8323.137189678515
+% Effective contrast ratio (max scale factor / min scale factor): 8323.137189678515
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

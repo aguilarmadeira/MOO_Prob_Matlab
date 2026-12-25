@@ -7,7 +7,7 @@ function varargout = OKA2(varargin)
 %   x2   ∈ [-1500       , 1500        ]   (range: 3000        )
 %   x3   ∈ [-1500       , 1500        ]   (range: 3000        )
 %
-% Effective contrast ratio (max range / min range): 300
+% Effective contrast ratio (max scale factor / min scale factor): 300
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.

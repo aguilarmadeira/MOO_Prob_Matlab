@@ -64,7 +64,7 @@ PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
-PB.pf_type = 'concave';
+PB.pf_type = 'convex';
 PB.ideal_point = [0;0];
 PB.nadir_point = [1;1];
 PB.core = @(xh) Deb512a_orig(xh);

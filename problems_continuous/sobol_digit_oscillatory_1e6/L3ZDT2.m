@@ -34,7 +34,7 @@ function varargout = L3ZDT2(varargin)
 %   x29  ∈ [0           , 930.193     ]   (range: 930.193     )
 %   x30  ∈ [0           , 498541      ]   (range: 498541      )
 %
-% Effective contrast ratio (max range / min range): 36431.73667214621
+% Effective contrast ratio (max scale factor / min scale factor): 36431.73667214621
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
@@ -81,7 +81,7 @@ if nargin == 0
     info.nadir_point = [];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'L3ZDT2: Expected PF same as ZDT2 (f2=1-f1^2); landscape-modified. Ref: Deb et al. (2006).';
+    info.pareto_note = 'L3ZDT2: ZDT2 functions of the linked variables y = M*x.^2, f1 = y1^2. PF not documented; it is not that of ZDT2, whose only point reached inside the box is (0,1). Ref: Deb et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

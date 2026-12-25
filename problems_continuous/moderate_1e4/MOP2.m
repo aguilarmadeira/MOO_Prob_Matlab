@@ -8,14 +8,20 @@ function varargout = MOP2(varargin)
 %   x3   ∈ [-86.1774    , 86.1774     ]   (range: 172.355     )
 %   x4   ∈ [-400        , 400         ]   (range: 800         )
 %
-% Effective contrast ratio (max range / min range): 100
+% Effective contrast ratio (max scale factor / min scale factor): 100
 %
 % Pareto information:
-%   Pareto front: KNOWN (concave)
-%   PF expression: Same structure as Fonseca (n=4)
+%   Pareto front: KNOWN (mixed)
+%   PF expression: sqrt(-log(1-f1)) + sqrt(-log(1-f2)) = 2, f_i in [0, 1-exp(-4)]
 %   Ideal point: [0 0]
-%   Nadir point: [1 1]
+%   Nadir point: [0.981684 0.981684]
 %   Pareto set: x_i equal, in [-1/sqrt(n), 1/sqrt(n)]
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = 21/64 50/64 39/64 17/64
 %
 % USAGE:
 %   F = MOP2(x)            % Evaluate objectives at point x (nD vector)
@@ -35,6 +41,7 @@ lb_work = [-4;-18.56635533445111;-86.17738760127534;-400];
 ub_work = [4;18.56635533445111;86.17738760127534;400];
 scale_factors = [1;4.641588833612778;21.54434690031884;100];
 contrast_ratio = 100;
+centre_knots = [21/64;50/64;39/64;17/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -50,16 +57,17 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'concave';
-    info.pf_expression = 'Same structure as Fonseca (n=4)';
+    info.pf_type = 'mixed';
+    info.pf_expression = 'sqrt(-log(1-f1)) + sqrt(-log(1-f2)) = 2, f_i in [0, 1-exp(-4)]';
     info.pareto_set_known = true;
     info.ps_expression = 'x_i equal, in [-1/sqrt(n), 1/sqrt(n)]';
     info.ideal_point = [0;0];
-    info.nadir_point = [1;1];
+    info.nadir_point = [0.9816843611112658;0.9816843611112658];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'MOP2: Same structure as Fonseca (n=4). Ref: Huband et al. (2006).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.pareto_note = 'MOP2: PF concave in the middle and convex near its two ends, n=4. Ref: Huband et al. (2006).';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -86,11 +94,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = MOP2_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to MOP2_orig)

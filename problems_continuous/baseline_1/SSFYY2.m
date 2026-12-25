@@ -5,11 +5,20 @@ function varargout = SSFYY2(varargin)
 %
 %   x1   ∈ [-100        , 100         ]   (range: 200         )
 %
-% Effective contrast ratio (max range / min range): 1
+% Effective contrast ratio (max scale factor / min scale factor): 1
 %
 % Pareto information:
-%   Pareto front: KNOWN (convex)
-%   PF expression: f1 = x + 10, f2 = 1/x + 10 for x > 0
+%   Pareto front: KNOWN (disconnected)
+%   PF expression: f1 = 10 + x^2 - 10*cos(pi*x/2), f2 = (x-4)^2; PF parametric via the Pareto set (2 segments)
+%   Ideal point: [0 0]
+%   Nadir point: [16 16]
+%   Pareto set: x in [0,1.214352) U [3.688749,4]
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%
+% Centre shift (since 1.1.0):
+%   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
+%   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
+%   unchanged. tk = 21/64
 %
 % USAGE:
 %   F = SSFYY2(x)            % Evaluate objectives at point x (nD vector)
@@ -29,6 +38,7 @@ lb_work = -100;
 ub_work = 100;
 scale_factors = 1;
 contrast_ratio = 1;
+centre_knots = [21/64];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;
@@ -44,16 +54,17 @@ if nargin == 0
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
-    info.pf_type = 'convex';
-    info.pf_expression = 'f1 = x + 10, f2 = 1/x + 10 for x > 0';
+    info.pf_type = 'disconnected';
+    info.pf_expression = 'f1 = 10 + x^2 - 10*cos(pi*x/2), f2 = (x-4)^2; PF parametric via the Pareto set (2 segments)';
     info.pareto_set_known = true;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.ps_expression = 'x in [0,1.214352) U [3.688749,4]';
+    info.ideal_point = [0;0];
+    info.nadir_point = [16;16];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'SSFYY2: Simple hyperbolic PF. Ideal/nadir depend on domain bounds. Ref: Huband et al. (2006).';
-    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.reference_point_default = [];  % Not set; let driver define.
+    info.pareto_note = 'SSFYY2: Disconnected PF (2 segments); segment limits computed numerically. Ref: Huband et al. (2006).';
+    info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.centre_knots = centre_knots;
     varargout{1} = info;
     return
 end
@@ -80,11 +91,26 @@ range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
 t = max(0, min(1, t));
+t = centre_shift(t, centre_knots);
 x_orig = lb_orig + t.*(ub_orig - lb_orig);
 F = SSFYY2_orig(x_orig);
 varargout{1} = F(:);
 return
 end  % main wrapper function
+
+function u = centre_shift(t, tk)
+% Coordinate-wise increasing piecewise-affine bijection of [0,1] with T(0) = 0, T(tk) = 1/2, T(1) = 1
+% (identity where tk is NaN). It moves the optimum away from the centre and keeps the Pareto front.
+u = t;
+for i = 1:numel(t)
+    if isnan(tk(i)), continue; end
+    if t(i) <= tk(i)
+        u(i) = 0.5*(t(i)/tk(i));
+    else
+        u(i) = 1 - 0.5*((1 - t(i))/(1 - tk(i)));
+    end
+end
+end
 
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to SSFYY2_orig)
