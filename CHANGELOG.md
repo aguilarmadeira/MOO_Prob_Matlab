@@ -4,6 +4,24 @@ All notable changes to this benchmark repository are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] — 2026-12-25
+
+Only WFG1 changes: the base problem and its eight continuous and eight mixed
+files. Every other file returns the same values as 1.1.0.
+
+### Fixed (functions)
+- **WFG1**: the exact front could not be reached. The distance variables are at
+  their optimum at 0.35 of their interval, a value that rounding misses by about
+  1e-16, and the following power of 0.02 turned that error into an excess of 0.1
+  to 0.24 in the three objectives: (0.11, 0.11, 6.11), for example, instead of
+  (0, 0, 6). A distance variable within 4 eps of its optimum is now taken to be at
+  the optimum. Elsewhere the values are the same as in 1.1.0.
+
+### Fixed (descriptions)
+- `problems_mixed/README.md`: WFG1 to WFG9 added to the list of mixed problems
+  whose discrete values do not contain the continuous optimum, so that the
+  continuous front cannot be reached. The files are unchanged in this respect.
+
 ## [1.1.0] — 2026-12-25
 
 Function values change with respect to 1.0.0 in the problems listed under

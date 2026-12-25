@@ -35,9 +35,9 @@ call `add_strategy` again. After `add_all_strategies` only the last folder
 `PB.pf_type`, `PB.ideal_point`, `PB.nadir_point` and the `*_known` flags
 describe the **continuous parent problem**. The discrete and categorical grids
 do not always contain the continuous optimum. In particular, no point of
-CAM1, Deb213, Deb41, Deb512a, Deb512b, Deb512c or Deb53 in mixed form
-lies on the continuous front, so use a reference front computed for the mixed
-instance for these problems.
+CAM1, Deb213, Deb41, Deb512a, Deb512b, Deb512c, Deb53 or WFG1 to WFG9 in mixed
+form lies on the continuous front, so use a reference front computed for the
+mixed instance for these 16 problems.
 
 ## Centre shift
 

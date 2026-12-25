@@ -159,6 +159,12 @@ for i = 1:n
         t1(i) = y(i);
     else
         t1(i) = abs(y(i)-0.35)/abs(floor(0.35-y(i))+0.35);
+        % 0.35*zmax is not always a floating-point number, and the scaling also rounds:
+        % within rounding error the variable is at its optimum. Without this, the
+        % power 0.02 below turns an error of 1e-16 into 0.48.
+        if abs(y(i)-0.35) <= 4*eps
+            t1(i) = 0;
+        end
     end
 end
 

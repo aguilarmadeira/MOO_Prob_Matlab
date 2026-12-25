@@ -44,9 +44,10 @@ families, with n in {1, 2, 3, 4, 7, 8, 10, 12, 22, 30} and m in {2, 3, 4, 5}.
 - **WFG1**: `b_flat` is evaluated by intervals and limited to [0,1], as in the WFG
   toolkit. The formula is the same, but the single expression of the DMS
   formulation rounds to a negative number at the optimum, and the following power
-  of 0.02 then gives complex values. The same power makes WFG1 very sensitive near
-  the optimum: an error of 1e-16 in a distance variable, unavoidable in floating
-  point, moves the objectives by some tenths.
+  of 0.02 then gives complex values. Since 1.1.1, a distance variable within
+  4 eps of its optimum (0.35 of the interval) is taken to be at the optimum:
+  without this, rounding errors of 1e-16 become 0.48 after the power of 0.02 and
+  the exact front cannot be reached.
 
 ## Provenance and attribution
 

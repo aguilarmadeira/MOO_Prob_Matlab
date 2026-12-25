@@ -196,7 +196,7 @@ If you use these benchmark suites, please cite:
   title     = {{MOO\_Prob\_Matlab}: Continuous and mixed-variable {MATLAB}
                benchmark suites for multiobjective optimization},
   year      = {2026},
-  version   = {1.1.0},
+  version   = {1.1.1},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20783713},
   url       = {https://doi.org/10.5281/zenodo.20783713}
