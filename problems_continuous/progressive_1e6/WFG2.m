@@ -101,7 +101,7 @@ function f = WFG2_orig(z)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example WFG2.
 %
@@ -121,28 +121,26 @@ function f = WFG2_orig(z)
 %
 %   Input: z is a n-dimensional vector where n = k+l (k=4, l=4)
 %   Output: f is a M-dimensional vector (M=3) with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
-M = 3;      % número de objetivos
-k = 4;      % número de variáveis relacionadas à posição
-l = 4;      % número de variáveis relacionadas à distância
-n = k + l;  % número total de variáveis
+% Parameters
+M = 3;      % number of objectives
+k = 4;      % number of position-related variables
+l = 4;      % number of distance-related variables
+n = k + l;  % total number of variables
 
 pi = 4*atan(1);
 pi2 = 2*atan(1);
 
-% Parâmetros S
+% Parameters S
 S = zeros(M, 1);
 for m = 1:M
     S(m) = 2*m;
 end
 
-% Parâmetros A
+% Parameters A
 A = ones(M-1, 1);  % neq WFG3
 
-% Parâmetros zmax
+% Parameters zmax
 zmax = zeros(n, 1);
 for i = 1:n
     zmax(i) = 2*i;
@@ -171,7 +169,7 @@ for i = 1:k+l/2
     if i <= k
         t2(i) = t1(i);
     else
-        % Este nível de mapeamento é diferente do WFG1
+        % This mapping level is different from WFG1
         sum_val = 0;
         start_idx = k + 2*(i-k) - 1;
         end_idx = k + 2*(i-k);
@@ -180,7 +178,7 @@ for i = 1:k+l/2
         for ii = start_idx:end_idx
             inner_sum = 0;
             for jj = 0:AA-2
-                % Esta parte envolve cálculo de módulo para criar pares cíclicos
+                % This part uses the modulo to build cyclic pairs
                 idx1 = ii;
                 idx2 = start_idx + mod(ii + jj - start_idx + 1, num_items);
                 inner_sum = inner_sum + abs(t1(idx1) - t1(idx2));
@@ -194,7 +192,7 @@ for i = 1:k+l/2
 end
 
 % Third level mapping
-w = ones(n, 1);  % Note a diferença para WFG1, onde w(i) = 2*i
+w = ones(n, 1);  % Note the difference from WFG1, where w(i) = 2*i
 t3 = zeros(M, 1);
 
 for i = 1:M
@@ -209,7 +207,7 @@ for i = 1:M
     else
         numerator = 0;
         denominator = 0;
-        for j = k+1 : k+l/2  % Diferente do WFG1: aqui vai até k+l/2
+        for j = k+1 : k+l/2  % Different from WFG1: here it goes up to k+l/2
             numerator = numerator + w(j)*t2(j);
             denominator = denominator + w(j);
         end
@@ -227,7 +225,7 @@ for i = 1:M
     end
 end
 
-% Define objective function function h - diferente do WFG1 no último caso
+% Define objective function function h - Different from WFG1 in the last case
 alpha = 1;
 beta = 1;
 AAAA = 5;
@@ -248,7 +246,7 @@ for m = 2:M-1
     h(m) = h(m) * (1-sin(x(M-m+1)*pi2));
 end
 
-% Compute h[M] - diferente do WFG1
+% Compute h[M] - Different from WFG1
 h(M) = 1 - (x(1))^alpha * cos(AAAA*(x(1))^beta*pi)^2;
 
 % The objective functions
@@ -257,7 +255,7 @@ for m = 1:M
     f(m) = x(M) + S(m)*h(m);
 end
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end
 

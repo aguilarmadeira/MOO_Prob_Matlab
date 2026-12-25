@@ -41,6 +41,12 @@ families, with n in {1, 2, 3, 4, 7, 8, 10, 12, 22, 30} and m in {2, 3, 4, 5}.
 - **DTLZ4, DTLZ4n2**: the DMS formulation also applies the power alpha = 100 in the
   distance function g. Since 1.1.0 it applies to the position variables only, as
   in Deb et al. (2002).
+- **WFG1**: `b_flat` is evaluated by intervals and limited to [0,1], as in the WFG
+  toolkit. The formula is the same, but the single expression of the DMS
+  formulation rounds to a negative number at the optimum, and the following power
+  of 0.02 then gives complex values. The same power makes WFG1 very sensitive near
+  the optimum: an error of 1e-16 in a distance variable, unavoidable in floating
+  point, moves the objectives by some tenths.
 
 ## Provenance and attribution
 

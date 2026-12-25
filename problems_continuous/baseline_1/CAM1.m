@@ -9,8 +9,12 @@ function varargout = CAM1(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 1
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (convex)
+%   PF expression: f2 = 0.1/f1, f1 in [0.1,1]
+%   Ideal point: [0.1 0.1]
+%   Nadir point: [1 1]
+%   Pareto set: x1 in [0.1,1], x2 = 0.6
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = CAM1(x)            % Evaluate objectives at point x (nD vector)
@@ -44,16 +48,16 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'convex';
+    info.pf_expression = 'f2 = 0.1/f1, f1 in [0.1,1]';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x1 in [0.1,1], x2 = 0.6';
+    info.ideal_point = [0.1;0.1];
+    info.nadir_point = [1;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'CAM1: No analytical PF documented. Ref: Deb (1999).';
+    info.reference_point_default = [1.1;1.1];
+    info.pareto_note = 'CAM1: Same function and box as Deb213. Convex PF, f2 = g(x2)/x1 with global minimum g = 0.1 at x2 = 0.6. Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return

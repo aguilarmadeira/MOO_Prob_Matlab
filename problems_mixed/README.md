@@ -25,16 +25,17 @@ when it has few variables.
 
 ## Usage
 
-Add every strategy at once with `run('add_all_strategies.m')`, or a single
-strategy with `add_strategy('extreme')`. See `INDEX.txt` for the full
-problem list.
+Add one strategy with `add_strategy('extreme')`. The eight folders have files with
+the same names, so MATLAB runs those of the folder added last. To change strategy,
+call `add_strategy` again. After `add_all_strategies` only the last folder
+(`halton_oscillatory_1e6/`) is visible. See `INDEX.txt` for the full problem list.
 
 ## Pareto metadata
 
 `PB.pf_type`, `PB.ideal_point`, `PB.nadir_point` and the `*_known` flags
 describe the **continuous parent problem**. The discrete and categorical grids
 do not always contain the continuous optimum. In particular, no point of
-Deb213, Deb41, Deb512a, Deb512b, Deb512c or Deb53 in mixed form
+CAM1, Deb213, Deb41, Deb512a, Deb512b, Deb512c or Deb53 in mixed form
 lies on the continuous front, so use a reference front computed for the mixed
 instance for these problems.
 

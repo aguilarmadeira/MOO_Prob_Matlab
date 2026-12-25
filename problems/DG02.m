@@ -3,7 +3,7 @@ function f = DG02(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example DG02, see the previous cited paper for the original reference.
 %

@@ -26,11 +26,16 @@ comparable. All other problems return the same values as 1.0.0.
   with itself instead of the next one (cyclically).
 - **DTLZ4, DTLZ4n2**: the power alpha = 100 entered the distance function g; it
   now applies to the position variables only.
+- **WFG1**: complex values were returned when a distance variable was at its
+  optimum (0.35 of its interval), because `b_flat` rounded to -1.1e-16 before a
+  power of 0.02. `b_flat` is now evaluated by intervals and limited to [0,1].
+  Away from the optimum the values change only by rounding.
 
 ### Removed
 - Five stray files that duplicated regular instances:
   `DPAM1_mix_het`, `DPAM1_mix_progresive`, `DTLZ4_mix_extreme`,
   `DPAM1_het_progressive` and `DTLZ2_het_progressive`.
+- Empty `.gitkeep` files.
 
 ### Fixed (descriptions)
 - **Pareto set** (`info.ps_expression`): DTLZ5, DTLZ5n2, DTLZ6,
@@ -68,7 +73,18 @@ comparable. All other problems return the same values as 1.0.0.
   values, not labels; `add_strategy` takes the name without the kappa suffix;
   removed the reference to six flagged pairs in `problems_mixed/INDEX.txt`.
 
+- **CAM1, MOP6**: same function and box as Deb213 and Deb513, but the front was
+  given as unknown. They now carry the same Pareto information.
+- **Header comments**: journal name (*IEEE Transactions on Evolutionary
+  Computation*), "Van Veldhuizen's test suite", year of Kursawe (1991), and a line
+  about an output `c` that does not exist.
+- Comments that were in Portuguese are now in English.
+- **Path helpers and READMEs**: the strategy folders have files with the same
+  names, so after `add_all_strategies` only the last one is visible. The texts now
+  say so and recommend one strategy at a time.
+
 ### Added
+- README section on the two repeated pairs, CAM1 = Deb213 and MOP6 = Deb513.
 - `problems/INDEX.txt`: list of the 108 base problems with n and m.
 - README warning: use the scaled suites, not `problems/`, to compare algorithms.
 - Header note that the Pareto set is given in the original coordinates

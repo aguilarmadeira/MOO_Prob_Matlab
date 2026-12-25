@@ -1,5 +1,7 @@
 function add_all_strategies()
-%ADD_ALL_STRATEGIES Add all mixed MOO strategy folders to the MATLAB path.
+%ADD_ALL_STRATEGIES Add the eight strategy folders to the MATLAB path.
+%WARNING: the folders have files with the same names, so only the last one added
+%(halton_oscillatory) is visible. Use add_strategy to choose the strategy to run.
 root = fileparts(mfilename('fullpath'));
 addpath(fullfile(root, 'baseline_1'));
 addpath(fullfile(root, 'moderate_1e4'));

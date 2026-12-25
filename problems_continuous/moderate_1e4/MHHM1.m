@@ -94,7 +94,7 @@ function f = MHHM1_orig(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example MHHM1, see the previous cited paper for the original reference.
 %
@@ -114,23 +114,21 @@ function f = MHHM1_orig(x)
 %
 %   Input: x is a scalar variable
 %   Output: f is a 3-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Função objetivo 1
+% Objective function 1
 f1 = (x-0.8)^2;
 
-% Função objetivo 2
+% Objective function 2
 f2 = (x-0.85)^2;
 
-% Função objetivo 3
+% Objective function 3
 f3 = (x-0.9)^2;
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2; f3];
 
-% Não há restrições de desigualdade para este problema
-% As restrições de limites são tratadas pelo algoritmo de otimização
+% This problem has no inequality constraints
+% The bound constraints are handled by the optimization algorithm
 
 end
 

@@ -60,7 +60,7 @@ if nargin == 0
     info.nadir_point = [];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'Kursawe: Disconnected PF, no closed-form known. Ref: Kursawe (1990).';
+    info.pareto_note = 'Kursawe: Disconnected PF, no closed-form known. Ref: Kursawe (1991).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
     varargout{1} = info;

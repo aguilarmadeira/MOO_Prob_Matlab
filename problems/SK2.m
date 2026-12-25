@@ -3,7 +3,7 @@ function f = SK2(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example SK2, see the previous cited paper for the original reference.
 %
@@ -26,17 +26,15 @@ function f = SK2(x)
 %
 %   Input: x is a 4-dimensional vector
 %   Output: f is a 2-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Nota: Este problema é originalmente de maximização, 
-% mas para manter a consistência com a interface da coleção DMS,
-% convertemos para minimização multiplicando por -1.
+% Note: this is originally a maximization problem, 
+% but to stay consistent with the interface of the DMS collection
+% it is converted to minimization by multiplying by -1.
 
-% Função objetivo 1
+% Objective function 1
 f1 = -(-(x(1)-2)^2 - (x(2)+3)^2 - (x(3)-5)^2 - (x(4)-4)^2 + 5);
 
-% Função objetivo 2
+% Objective function 2
 sum_sin = 0;
 sum_square = 0;
 for i = 1:4
@@ -45,9 +43,9 @@ for i = 1:4
 end
 f2 = -(sum_sin / (1 + sum_square/100));
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end

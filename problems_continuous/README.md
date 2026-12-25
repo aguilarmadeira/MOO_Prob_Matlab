@@ -25,9 +25,10 @@ when it has few variables.
 
 ## Usage
 
-Add every strategy at once with `run('add_all_strategies.m')`, or a single
-strategy with `add_strategy('extreme')`. See `INDEX.txt` for the full
-problem list.
+Add one strategy with `add_strategy('extreme')`. The eight folders have files with
+the same names, so MATLAB runs those of the folder added last. To change strategy,
+call `add_strategy` again. After `add_all_strategies` only the last folder
+(`halton_oscillatory_1e6/`) is visible. See `INDEX.txt` for the full problem list.
 
 ## Pareto metadata
 

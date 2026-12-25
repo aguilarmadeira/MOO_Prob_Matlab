@@ -101,7 +101,7 @@ function f = WFG5_orig(z)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example WFG5.
 %
@@ -121,28 +121,26 @@ function f = WFG5_orig(z)
 %
 %   Input: z is a n-dimensional vector where n = k+l (k=4, l=4)
 %   Output: f is a M-dimensional vector (M=3) with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
-M = 3;      % número de objetivos
-k = 4;      % número de variáveis relacionadas à posição
-l = 4;      % número de variáveis relacionadas à distância
-n = k + l;  % número total de variáveis
+% Parameters
+M = 3;      % number of objectives
+k = 4;      % number of position-related variables
+l = 4;      % number of distance-related variables
+n = k + l;  % total number of variables
 
 pi = 4*atan(1);
 pi2 = 2*atan(1);
 
-% Parâmetros S
+% Parameters S
 S = zeros(M, 1);
 for m = 1:M
     S(m) = 2*m;
 end
 
-% Parâmetros A
+% Parameters A
 A = ones(M-1, 1);  % neq WFG3
 
-% Parâmetros zmax
+% Parameters zmax
 zmax = zeros(n, 1);
 for i = 1:n
     zmax(i) = 2*i;
@@ -154,7 +152,7 @@ for i = 1:n
     y(i) = z(i)/zmax(i);
 end
 
-% First level mapping - Diferente de WFG4, função de decepção
+% First level mapping - Different from WFG4, deceptive function
 AA = 0.35;
 BB = 0.001;
 CC = 0.05;
@@ -163,7 +161,7 @@ for i = 1:n
     t1(i) = 1 + (abs(y(i)-AA)-BB) * ((floor(y(i)-AA+BB)*(1-CC+(AA-BB)/BB))/(AA-BB) + (floor(AA+BB-y(i))*(1-CC+(1-AA-BB)/BB))/(1-AA-BB) + 1/BB);
 end
 
-% Second level mapping - Idêntico ao WFG4
+% Second level mapping - Identical to WFG4
 w = ones(n, 1);
 t2 = zeros(M, 1);
 
@@ -187,7 +185,7 @@ for i = 1:M
     end
 end
 
-% Define objective function variables - Idêntico ao WFG4
+% Define objective function variables - Identical to WFG4
 x = zeros(M, 1);
 for i = 1:M
     if i <= M-1
@@ -197,7 +195,7 @@ for i = 1:M
     end
 end
 
-% Define objective function function h - Idêntico ao WFG4
+% Define objective function function h - Identical to WFG4
 h = zeros(M, 1);
 
 % Compute h[1]
@@ -218,13 +216,13 @@ end
 % Compute h[M]
 h(M) = cos(x(1)*pi2);
 
-% The objective functions - Idêntico ao WFG4
+% The objective functions - Identical to WFG4
 f = zeros(M, 1);
 for m = 1:M
     f(m) = x(M) + S(m)*h(m);
 end
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end
 

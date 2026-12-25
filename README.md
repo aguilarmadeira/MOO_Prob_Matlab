@@ -128,10 +128,14 @@ x = lb + rand(info.n, 1) .* (ub - lb);
 F = CAM1(x);
 ```
 
-To add every continuous strategy at once:
+The eight strategy folders have files with the same names, and so does `problems/`.
+MATLAB runs the file of the folder added last, so keep only one of them on the path
+at a time:
 
 ```matlab
-run('problems_continuous/add_all_strategies.m');
+rmpath('problems_continuous/extreme_1e8');
+addpath('problems_continuous/baseline_1');
+which CAM1                      % shows the file in use
 ```
 
 ### Mixed-variable problems
@@ -166,6 +170,13 @@ F = CAM1([1; 1]);               % objective vector at x
 
 These files only evaluate the objectives. The bounds are in the `Bounds:` line of
 each header, and n and m in `problems/INDEX.txt`.
+
+## Repeated problems
+
+Two pairs of the 108 problems are the same function on the same box, as in the
+original DMS collection: **CAM1 = Deb213** and **MOP6 = Deb513**. Keep only one of
+each pair in averages or performance profiles. In the mixed suite the two problems
+of a pair have different discrete or categorical values.
 
 ## Centre of the box
 

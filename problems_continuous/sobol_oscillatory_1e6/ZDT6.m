@@ -128,23 +128,23 @@ function f = ZDT6_orig(x)
 %   Output: f is a 2-dimensional vector with the function values
 %          handled by the optimization algorithm)
 
-% Parâmetros
+% Parameters
 m = 10;
 pi = 4*atan(1);
 
-% Função objetivo 1 - Função não-uniforme
+% Objective function 1 - Non-uniform function
 f1 = 1 - exp(-4*x(1)) * (sin(6*pi*x(1)))^6;
 
-% Cálculo de g(x) - Usa potência de 1/4
+% Calculate g(x) - Uses a power of 1/4
 gx = 1 + 9 * ((sum(x(2:m)))/(m-1))^0.25;
 
-% Cálculo de h - Similar ao ZDT2: usa (f1/gx)^2
+% Calculate h - Similar to ZDT2: uses (f1/gx)^2
 h = 1 - (f1/gx)^2;
 
-% Função objetivo 2
+% Objective function 2
 f2 = gx * h;
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
 

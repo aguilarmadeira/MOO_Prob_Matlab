@@ -24,25 +24,23 @@ function f = OKA2(x)
 %
 %   Input: x is a 3-dimensional vector
 %   Output: f is a 2-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
+% Parameters
 pi = 4*atan(1);
 
-% Função objetivo 1
+% Objective function 1
 f1 = x(1);
 
-% Função objetivo 2
+% Objective function 2
 f2 = 1 - (x(1) + pi)^2 / (4 * pi^2) + abs(x(2) - 5*cos(x(1)))^(1/3) + abs(x(3) - 5*sin(x(1)))^(1/3);
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
-% Não há restrições de desigualdade para este problema
-% As restrições de limites são tratadas pelo algoritmo de otimização
+% This problem has no inequality constraints
+% The bound constraints are handled by the optimization algorithm
 
-% Note: As restrições são
+% Note: the constraints are
 % -pi <= x(1) <= pi
 % -5 <= x(2) <= 5
 % -5 <= x(3) <= 5

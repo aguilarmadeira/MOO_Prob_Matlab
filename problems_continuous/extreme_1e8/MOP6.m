@@ -9,8 +9,10 @@ function varargout = MOP6(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 100000000
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (disconnected)
+%   PF expression: Disconnected PF (multiple segments), on g=1 (x2=0)
+%   Pareto set: x2 = 0
+%   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
 % USAGE:
 %   F = MOP6(x)            % Evaluate objectives at point x (nD vector)
@@ -44,16 +46,16 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
+    info.pareto_front_known = true;
+    info.pf_type = 'disconnected';
+    info.pf_expression = 'Disconnected PF (multiple segments), on g=1 (x2=0)';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x2 = 0';
     info.ideal_point = [];
     info.nadir_point = [];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'MOP6: No analytical PF documented. Ref: Huband et al. (2006).';
+    info.pareto_note = 'MOP6: Same function and box as Deb513. Disconnected PF. Ideal/nadir not provided. Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     varargout{1} = info;
     return
@@ -95,9 +97,9 @@ function f = MOP6_orig(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
-%   Example MOP6, Van Valedhuizen's test suit.
+%   Example MOP6, Van Veldhuizen's test suite.
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
@@ -115,22 +117,20 @@ function f = MOP6_orig(x)
 %
 %   Input: x is a 2-dimensional vector
 %   Output: f is a 2-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
+% Parameters
 pi = 4*atan(1);
 
-% Função objetivo 1
+% Objective function 1
 f1 = x(1);
 
-% Função objetivo 2
+% Objective function 2
 f2 = (1 + 10*x(2)) * (1 - (x(1)/(1 + 10*x(2)))^2 - (x(1)/(1 + 10*x(2))) * sin(8*pi*x(1)));
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end
 

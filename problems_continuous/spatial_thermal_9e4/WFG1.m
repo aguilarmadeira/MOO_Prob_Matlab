@@ -101,7 +101,7 @@ function f = WFG1_orig(z)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example WFG1.
 %
@@ -121,28 +121,26 @@ function f = WFG1_orig(z)
 %
 %   Input: z is a n-dimensional vector where n = k+l (k=4, l=4)
 %   Output: f is a M-dimensional vector (M=3) with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
-M = 3;      % número de objetivos
-k = 4;      % número de variáveis relacionadas à posição
-l = 4;      % número de variáveis relacionadas à distância
-n = k + l;  % número total de variáveis
+% Parameters
+M = 3;      % number of objectives
+k = 4;      % number of position-related variables
+l = 4;      % number of distance-related variables
+n = k + l;  % total number of variables
 
 pi = 4*atan(1);
 pi2 = 2*atan(1);
 
-% Parâmetros S
+% Parameters S
 S = zeros(M, 1);
 for m = 1:M
     S(m) = 2*m;
 end
 
-% Parâmetros A
+% Parameters A
 A = ones(M-1, 1);  % neq WFG3
 
-% Parâmetros zmax
+% Parameters zmax
 zmax = zeros(n, 1);
 for i = 1:n
     zmax(i) = 2*i;
@@ -173,7 +171,16 @@ for i = 1:n
     if i <= k
         t2(i) = t1(i);
     else
-        t2(i) = AA + min(0,floor(t1(i)-BB))*(AA*(BB-t1(i)))/BB - min(0,floor(CC-t1(i)))*(1-AA)*(t1(i)-CC)/(1-CC);
+        % b_flat of the WFG toolkit, one branch per interval. The single formula gives
+        % -1.1e-16 at t1 = 0, and the power 0.02 below then returns complex values.
+        if t1(i) < BB
+            t2(i) = AA*t1(i)/BB;
+        elseif t1(i) <= CC
+            t2(i) = AA;
+        else
+            t2(i) = AA + (1-AA)*(t1(i)-CC)/(1-CC);
+        end
+        t2(i) = min(max(t2(i), 0), 1);
     end
 end
 
@@ -250,7 +257,7 @@ for m = 1:M
     f(m) = x(M) + S(m)*h(m);
 end
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end
 

@@ -101,7 +101,7 @@ function f = WFG4_orig(z)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example WFG4.
 %
@@ -121,28 +121,26 @@ function f = WFG4_orig(z)
 %
 %   Input: z is a n-dimensional vector where n = k+l (k=4, l=4)
 %   Output: f is a M-dimensional vector (M=3) with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
-M = 3;      % número de objetivos
-k = 4;      % número de variáveis relacionadas à posição
-l = 4;      % número de variáveis relacionadas à distância
-n = k + l;  % número total de variáveis
+% Parameters
+M = 3;      % number of objectives
+k = 4;      % number of position-related variables
+l = 4;      % number of distance-related variables
+n = k + l;  % total number of variables
 
 pi = 4*atan(1);
 pi2 = 2*atan(1);
 
-% Parâmetros S
+% Parameters S
 S = zeros(M, 1);
 for m = 1:M
     S(m) = 2*m;
 end
 
-% Parâmetros A
+% Parameters A
 A = ones(M-1, 1);  % neq WFG3
 
-% Parâmetros zmax
+% Parameters zmax
 zmax = zeros(n, 1);
 for i = 1:n
     zmax(i) = 2*i;
@@ -154,17 +152,17 @@ for i = 1:n
     y(i) = z(i)/zmax(i);
 end
 
-% First level mapping - Completamente diferente dos anteriores
+% First level mapping - Completely different from the previous problems
 AA = 30;
 BB = 10;
 CC = 0.35;
 t1 = zeros(n, 1);
 for i = 1:n
-    % Função de mapeamento multimodal
+    % Multimodal mapping function
     t1(i) = (1 + cos((4*AA+2)*pi*(0.5-abs(y(i)-CC)/(2*(floor(CC-y(i))+CC)))) + 4*BB*(abs(y(i)-CC)/(2*(floor(CC-y(i))+CC)))^2) / (BB+2);
 end
 
-% Second level mapping - Similar ao WFG3 mas com todas as variáveis l
+% Second level mapping - Similar to WFG3 but with all the l variables
 w = ones(n, 1);
 t2 = zeros(M, 1);
 
@@ -180,7 +178,7 @@ for i = 1:M
     else
         numerator = 0;
         denominator = 0;
-        for j = k+1 : n  % Diferente do WFG2/WFG3: aqui usa todas as variáveis l
+        for j = k+1 : n  % Different from WFG2/WFG3: all the l variables are used here
             numerator = numerator + w(j)*t1(j);
             denominator = denominator + w(j);
         end
@@ -198,7 +196,7 @@ for i = 1:M
     end
 end
 
-% Define objective function function h - Diferente de WFG3, igual a forma do WFG1
+% Define objective function function h - Different from WFG3, same form as WFG1
 h = zeros(M, 1);
 
 % Compute h[1]
@@ -225,7 +223,7 @@ for m = 1:M
     f(m) = x(M) + S(m)*h(m);
 end
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end
 

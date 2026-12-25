@@ -1,5 +1,6 @@
 function add_strategy(strategy_name)
-%ADD_STRATEGY Add one mixed MOO strategy folder to the MATLAB path.
+%ADD_STRATEGY Add one strategy folder to the MATLAB path, for example add_strategy('extreme').
+%The eight folders have files with the same names: the last one added is the one MATLAB runs.
 root = fileparts(mfilename('fullpath'));
 s = lower(strategy_name);
 switch s

@@ -3,7 +3,7 @@ function f = SSFYY2(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example SSFYY2, see the previous cited paper for the original reference.
 %
@@ -23,21 +23,19 @@ function f = SSFYY2(x)
 %
 %   Input: x is a scalar variable
 %   Output: f is a 2-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
+% Parameters
 pi = 4*atan(1);
 
-% Função objetivo 1
+% Objective function 1
 f1 = 10 + x^2 - 10*cos(x*pi/2);
 
-% Função objetivo 2
+% Objective function 2
 f2 = (x-4)^2;
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end

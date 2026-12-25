@@ -3,9 +3,9 @@ function f = MOP7(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
-%   Example MOP7, Van Valedhuizen's test suit.
+%   Example MOP7, Van Veldhuizen's test suite.
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
@@ -23,21 +23,19 @@ function f = MOP7(x)
 %
 %   Input: x is a 2-dimensional vector
 %   Output: f is a 3-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Função objetivo 1
+% Objective function 1
 f1 = (x(1)-2)^2 / 2 + (x(2)+1)^2 / 13 + 3;
 
-% Função objetivo 2
+% Objective function 2
 f2 = (x(1)+x(2)-3)^2 / 36 + (-x(1)+x(2)+2)^2 / 8 - 17;
 
-% Função objetivo 3
+% Objective function 3
 f3 = (x(1)+2*x(2)-1)^2 / 175 + (-x(1)+2*x(2))^2 / 17 - 13;
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2; f3];
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end

@@ -151,29 +151,29 @@ function f = ZDT4_orig(x)
 %   Output: f is a 2-dimensional vector with the function values
 %          handled by the optimization algorithm)
 
-% Parâmetros
+% Parameters
 m = 10;
 pi = 4*atan(1);
 
-% Função objetivo 1
+% Objective function 1
 f1 = x(1);
 
-% Cálculo de g(x) - Multimodal com muitos ótimos locais
+% Calculate g(x) - Multimodal with many local optima
 gx = 1 + 10*(m-1) + sum(x(2:m).^2 - 10*cos(4*pi*x(2:m)));
 
-% Cálculo de h - Similar ao ZDT1
+% Calculate h - Similar to ZDT1
 h = 1 - sqrt(f1/gx);
 
-% Função objetivo 2
+% Objective function 2
 f2 = gx * h;
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
 
-% Note que este problema tem limites diferentes:
+% Note that this problem has different bounds:
 % 0 <= x(1) <= 1
-% -5 <= x(i) <= 5 para i=2,...,m
+% -5 <= x(i) <= 5 for i=2,...,m
 
 end
 

@@ -95,7 +95,7 @@ function f = MLF2_orig(x)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example MLF2, see the previous cited paper for the original reference.
 %
@@ -115,26 +115,24 @@ function f = MLF2_orig(x)
 %
 %   Input: x is a 2-dimensional vector
 %   Output: f is a 2-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Nota: Este problema é originalmente de maximização, 
-% mas para manter a consistência com a interface da coleção DMS,
-% convertemos para minimização multiplicando por -1.
+% Note: this is originally a maximization problem, 
+% but to stay consistent with the interface of the DMS collection
+% it is converted to minimization by multiplying by -1.
 
-% Cálculo da variável y
+% Calculate variable y
 y = 2 * x;
 
-% Função objetivo 1
+% Objective function 1
 f1 = -(5 - ((x(1)^2 + x(2) - 11)^2 + (x(1) + x(2)^2 - 7)^2) / 200);
 
-% Função objetivo 2
+% Objective function 2
 f2 = -(5 - ((y(1)^2 + y(2) - 11)^2 + (y(1) + y(2)^2 - 7)^2) / 200);
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end
 

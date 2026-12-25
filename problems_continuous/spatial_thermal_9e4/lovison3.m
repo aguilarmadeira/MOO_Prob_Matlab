@@ -111,27 +111,25 @@ function f = lovison3_orig(x)
 %
 %   Input: x is a 2-dimensional vector
 %   Output: f is a 2-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Nota: Este problema é originalmente de maximização, 
-% mas para manter a consistência com a interface da coleção DMS,
-% convertemos para minimização multiplicando por -1.
+% Note: this is originally a maximization problem, 
+% but to stay consistent with the interface of the DMS collection
+% it is converted to minimization by multiplying by -1.
 
-% Função objetivo 1
+% Objective function 1
 %
 %   Bounds: x1 in [0,6], x2 in [-4,4]
 %
 f1 = -(-x(1)^2-x(2)^2);
 
-% Função objetivo 2
+% Objective function 2
 f2 = -(-(x(1)-6)^2+(x(2)+0.3)^2);
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
-% Não há restrições de desigualdade para este problema
-% As restrições de limites são tratadas pelo algoritmo de otimização
+% This problem has no inequality constraints
+% The bound constraints are handled by the optimization algorithm
 
 end
 

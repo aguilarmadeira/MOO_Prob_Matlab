@@ -112,42 +112,40 @@ function f = lovison5_orig(x)
 %
 %   Input: x is a 3-dimensional vector
 %   Output: f is a 3-dimensional vector with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Nota: Este problema é originalmente de maximização, 
-% mas para manter a consistência com a interface da coleção DMS,
-% convertemos para minimização multiplicando por -1.
+% Note: this is originally a maximization problem, 
+% but to stay consistent with the interface of the DMS collection
+% it is converted to minimization by multiplying by -1.
 
-% Parâmetros do problema
+% Problem parameters
 %
 %   Bounds: x1 in [-1,4], x2 in [-1,4], x3 in [-1,4]
 %
-n = 3;   % número de variáveis
-m = 3;   % número de funções usadas nos objetivos
+n = 3;   % number of variables
+m = 3;   % number of functions used in the objectives
 pi = 4*atan(1);
 
-% Matriz C (pontos distintos não colineares)
+% Matrix C (distinct non-collinear points)
 C = [
     0.218418, -0.620254, 0.843784;
     0.914311, -0.788548, 0.428212;
     0.103064, -0.47373, -0.300792
 ];
 
-% Matriz alpha (diagonal definida negativa)
+% Matrix alpha (negative definite diagonal)
 alpha = [
     0.407247, 0.665212, 0.575807;
     0.942022, 0.363525, 0.00308876;
     0.755598, 0.450103, 0.170122
 ];
 
-% Vetor beta
+% Vector beta
 beta = [0.575496; 0.675617; 0.180332];
 
-% Vetor gamma
+% Vector gamma
 gamma = [-0.593814; -0.492722; 0.0646786];
 
-% Cálculo das funções f(j)
+% Calculate the functions f(j)
 f_aux = zeros(m,1);
 for j = 1:m
     f_aux(j) = 0;
@@ -156,20 +154,20 @@ for j = 1:m
     end
 end
 
-% Função objetivo 1
+% Objective function 1
 f1 = -(f_aux(1));
 
-% Função objetivo 2
+% Objective function 2
 f2 = -(f_aux(2) + beta(2)*sin(pi*(x(1)+x(2))/gamma(2)));
 
-% Função objetivo 3
+% Objective function 3
 f3 = -(f_aux(3) + beta(3)*cos(pi*(x(1)-x(2))/gamma(3)));
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2; f3];
 
-% Não há restrições de desigualdade para este problema
-% As restrições de limites são tratadas pelo algoritmo de otimização
+% This problem has no inequality constraints
+% The bound constraints are handled by the optimization algorithm
 
 end
 

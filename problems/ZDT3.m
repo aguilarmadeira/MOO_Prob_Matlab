@@ -24,23 +24,23 @@ function f = ZDT3(x)
 %   Output: f is a 2-dimensional vector with the function values
 %          handled by the optimization algorithm)
 
-% Parâmetros
+% Parameters
 m = 30;
 pi = 4*atan(1);
 
-% Função objetivo 1
+% Objective function 1
 f1 = x(1);
 
-% Cálculo de g(x)
+% Calculate g(x)
 gx = 1 + 9/(m-1) * sum(x(2:m));
 
-% Cálculo de h - Note que é diferente do ZDT1 e ZDT2: inclui termo senoidal
+% Calculate h - Note that it differs from ZDT1 and ZDT2: it has a sine term
 h = 1 - sqrt(f1/gx) - (f1/gx)*sin(10*pi*f1);
 
-% Função objetivo 2
+% Objective function 2
 f2 = gx * h;
 
-% Vetor de funções objetivo
+% Vector of objective functions
 f = [f1; f2];
 
 

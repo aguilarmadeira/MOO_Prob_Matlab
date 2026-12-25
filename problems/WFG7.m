@@ -3,7 +3,7 @@ function f = WFG7(z)
 %
 %   As described by Huband et al. in "A review of multiobjective test problems
 %   and a scalable test problem toolkit", IEEE Transactions on Evolutionary 
-%   Computing 10(5): 477-506, 2006.
+%   Computation 10(5): 477-506, 2006.
 %
 %   Example WFG7.
 %
@@ -23,28 +23,26 @@ function f = WFG7(z)
 %   Bounds: x1 in [0,2], x2 in [0,4], x3 in [0,6], x4 in [0,8], x5 in [0,10], x6 in [0,12], x7 in [0,14], x8 in [0,16]
 %
 %   Output: f is a M-dimensional vector (M=3) with the function values
-%   Output: c is a vector of constraints (empty for this problem - bounds are
-%          handled by the optimization algorithm)
 
-% Parâmetros
-M = 3;      % número de objetivos
-k = 4;      % número de variáveis relacionadas à posição
-l = 4;      % número de variáveis relacionadas à distância
-n = k + l;  % número total de variáveis
+% Parameters
+M = 3;      % number of objectives
+k = 4;      % number of position-related variables
+l = 4;      % number of distance-related variables
+n = k + l;  % total number of variables
 
 pi = 4*atan(1);
 pi2 = 2*atan(1);
 
-% Parâmetros S
+% Parameters S
 S = zeros(M, 1);
 for m = 1:M
     S(m) = 2*m;
 end
 
-% Parâmetros A
+% Parameters A
 A = ones(M-1, 1);  % neq WFG3
 
-% Parâmetros zmax
+% Parameters zmax
 zmax = zeros(n, 1);
 for i = 1:n
     zmax(i) = 2*i;
@@ -56,14 +54,14 @@ for i = 1:n
     y(i) = z(i)/zmax(i);
 end
 
-% First level mapping - Diferente dos anteriores, função de inclinação dependente
+% First level mapping - Different from the previous problems, dependent bias function
 w = ones(n, 1);  % default weight
 AA = 0.98/49.98;
 BB = 0.02;
 CC = 50;
 r_sum = zeros(k, 1);
 
-% Cálculo de r_sum (soma ponderada das posições das variáveis restantes)
+% Calculate r_sum (weighted sum of the positions of the remaining variables)
 for i = 1:k
     sum_numerator = 0;
     sum_denominator = 0;
@@ -74,7 +72,7 @@ for i = 1:k
     r_sum(i) = sum_numerator / sum_denominator;
 end
 
-% Cálculo de t1
+% Calculate t1
 t1 = zeros(n, 1);
 for i = 1:n
     if i <= k
@@ -84,7 +82,7 @@ for i = 1:n
     end
 end
 
-% Second level mapping - Similar ao WFG1/WFG2/WFG3, mas aplicado em t1
+% Second level mapping - Similar to WFG1/WFG2/WFG3, but applied to t1
 t2 = zeros(n, 1);
 for i = 1:n
     if i <= k
@@ -94,7 +92,7 @@ for i = 1:n
     end
 end
 
-% Third level mapping - Redução de dimensionalidade, como nos anteriores
+% Third level mapping - Dimensionality reduction, as in the previous problems
 t3 = zeros(M, 1);
 
 for i = 1:M
@@ -117,7 +115,7 @@ for i = 1:M
     end
 end
 
-% Define objective function variables - Idêntico ao WFG4/WFG5/WFG6
+% Define objective function variables - Identical to WFG4/WFG5/WFG6
 x = zeros(M, 1);
 for i = 1:M
     if i <= M-1
@@ -127,7 +125,7 @@ for i = 1:M
     end
 end
 
-% Define objective function function h - Idêntico ao WFG4/WFG5/WFG6
+% Define objective function function h - Identical to WFG4/WFG5/WFG6
 h = zeros(M, 1);
 
 % Compute h[1]
@@ -154,6 +152,6 @@ for m = 1:M
     f(m) = x(M) + S(m)*h(m);
 end
 
-% Não há restrições de desigualdade para este problema
+% This problem has no inequality constraints
 
 end

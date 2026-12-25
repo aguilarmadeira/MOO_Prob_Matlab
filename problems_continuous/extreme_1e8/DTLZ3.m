@@ -137,7 +137,7 @@ function f = DTLZ3_orig(x)
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
-%   A. L. CustÃ³dio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
+%   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
 %   Direct Multisearch for Multiobjective Optimization, 2010.
 %
 %   Written by the authors in June 1, 2010.
