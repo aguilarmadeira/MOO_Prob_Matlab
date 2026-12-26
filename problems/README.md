@@ -17,9 +17,9 @@ for provenance and traceability: every scaled instance under
 by applying a scaling strategy (and, for the mixed suite, a type conversion)
 to the corresponding base problem here. In particular, the `baseline_1/`
 folders reproduce these base problems at contrast kappa = 1 (original bounds,
-no scale heterogeneity), except in the 33 problems of `CENTRE_SHIFT.csv`, where
+no scale heterogeneity), except in the 38 problems of `CENTRE_SHIFT.csv`, where
 the scaled suites also move the optimum away from the centre of the box. The base
-problems are not shifted: in 32 of these 33 the centre is Pareto optimal here.
+problems are not shifted: in 32 of these 38 the centre is Pareto optimal here.
 
 ## Interface
 

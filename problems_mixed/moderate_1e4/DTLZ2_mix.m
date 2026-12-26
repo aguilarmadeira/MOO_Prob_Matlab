@@ -19,7 +19,7 @@ function varargout = DTLZ2_mix(varargin)
 %   x11  D sorted nonuniform grid [0,...,1], 56 values
 %   x12  K labels {k12_1,...,k12_56}, 56 levels, permuted embedding in [0,1]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -33,7 +33,7 @@ function varargout = DTLZ2_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [NaN;NaN;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64;26/64;16/64];   % see centre_shift
+centre_knots = [NaN;NaN;0.727043;0.301325;0.522159;0.704093;0.787119;0.718020;0.425659;0.257286;0.526900;0.589292];   % see centre_shift
 lb_orig = [ ...
     0; 0; 0; 0; 0; 0; 0; 0; ...
     0; 0; 0; 0; ...

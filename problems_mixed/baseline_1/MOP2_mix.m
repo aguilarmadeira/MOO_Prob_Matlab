@@ -11,7 +11,7 @@ function varargout = MOP2_mix(varargin)
 %   x3   D sorted nonuniform grid [-4,...,4], 21 values
 %   x4   C [-4,4] -> orig [-4,4]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -25,7 +25,7 @@ function varargout = MOP2_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [21/64;50/64;39/64;17/64];   % see centre_shift
+centre_knots = [0.764385;0.540994;0.591128;0.493976];   % see centre_shift
 lb_orig = [-4; -4; -4; -4];
 ub_orig = [4; 4; 4; 4];
 lb_C_work = [-4; -4; -4; -4];

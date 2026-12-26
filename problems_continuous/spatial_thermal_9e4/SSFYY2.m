@@ -15,10 +15,10 @@ function varargout = SSFYY2(varargin)
 %   Pareto set: x in [0,1.214352) U [3.688749,4]
 %   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 21/64
+%   unchanged. tk = 0.702123
 %
 % USAGE:
 %   F = SSFYY2(x)            % Evaluate objectives at point x (nD vector)
@@ -38,7 +38,7 @@ lb_work = -30000;
 ub_work = 30000;
 scale_factors = 300;
 contrast_ratio = 1;
-centre_knots = [21/64];   % see centre_shift
+centre_knots = [0.702123];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

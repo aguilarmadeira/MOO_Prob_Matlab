@@ -12,10 +12,10 @@ function varargout = VFM1(varargin)
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 43/64 22/64
+%   unchanged. tk = 0.792374 0.351649
 %
 % USAGE:
 %   F = VFM1(x)            % Evaluate objectives at point x (nD vector)
@@ -35,7 +35,7 @@ lb_work = [-1081219.607000505;-1000157.84411956];
 ub_work = [1081219.607000505;1000157.84411956];
 scale_factors = [540609.8035002525;500078.9220597798];
 contrast_ratio = 1.08104896977767;
-centre_knots = [43/64;22/64];   % see centre_shift
+centre_knots = [0.792374;0.351649];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

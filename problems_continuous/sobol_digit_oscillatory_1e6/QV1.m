@@ -20,10 +20,10 @@ function varargout = QV1(varargin)
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 21/64 50/64 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64
+%   unchanged. tk = 0.555949 0.493660 0.562150 0.257139 0.715057 0.771827 0.467418 0.230569 0.372307 0.673000
 %
 % USAGE:
 %   F = QV1(x)            % Evaluate objectives at point x (nD vector)
@@ -43,7 +43,7 @@ lb_work = [-2941.974126920424;-1111743.764247247;-5023361.729874496;-1897473.975
 ub_work = [2941.974126920424;1111743.764247247;5023361.729874496;1897473.975996159;3269268.536875975;140.0845985256502;4051.887849263263;2224602.612560095;2735.524542452869;908.5527116876864];
 scale_factors = [574.6043216641453;217137.4539545405;981125.3378661125;370600.3859367497;638529.0111085889;27.36027314954105;791.3843455592311;434492.6977656436;534.282137197826;177.4517015015012];
 contrast_ratio = 35859.4862157862;
-centre_knots = [21/64;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [0.555949;0.493660;0.562150;0.257139;0.715057;0.771827;0.467418;0.230569;0.372307;0.673000];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

@@ -24,10 +24,10 @@ function varargout = ZDT4(varargin)
 %   Pareto set: x1 in [0,1], x_i = 0 for i = 2..n
 %   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = - 50/64 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64
+%   unchanged. tk = - 0.568325 0.361437 0.557674 0.257571 0.316033 0.385522 0.536961 0.709134 0.484999
 %
 % USAGE:
 %   F = ZDT4(x)            % Evaluate objectives at point x (nD vector)
@@ -47,7 +47,7 @@ lb_work = [0;-4511042.867142761;-990.4200287914023;-3705672.049682664;-1638912.0
 ub_work = [414095.8442152329;4511042.867142761;990.4200287914023;3705672.049682664;1638912.039612776;4309.045741554094;178760.3101976933;2654.691179442443;2431.267524051668;4755.069297439307];
 scale_factors = [414095.8442152329;902208.5734285521;198.0840057582805;741134.4099365327;327782.4079225552;861.8091483108188;35752.06203953866;530.9382358884886;486.2535048103337;951.0138594878614];
 contrast_ratio = 4554.676537233938;
-centre_knots = [NaN;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [NaN;0.568325;0.361437;0.557674;0.257571;0.316033;0.385522;0.536961;0.709134;0.484999];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

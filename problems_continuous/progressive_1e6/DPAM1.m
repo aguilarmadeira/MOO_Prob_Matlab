@@ -20,10 +20,10 @@ function varargout = DPAM1(varargin)
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 21/64 50/64 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64
+%   unchanged. tk = 0.351173 0.316999 0.623266 0.762372 0.768935 0.689660 0.427045 0.244882 0.436497 0.295857
 %
 % USAGE:
 %   F = DPAM1(x)            % Evaluate objectives at point x (nD vector)
@@ -43,7 +43,7 @@ lb_work = [-0.3;-3;-30;-300;-0.03;-0.003;-0.0005;-0.3;-3;-30];
 ub_work = [0.3;3;30;300;0.03;0.003;0.0005;0.3;3;30];
 scale_factors = [1;10;100;1000;0.1;0.01;0.001666666666666667;1;10;100];
 contrast_ratio = 599999.9999999999;
-centre_knots = [21/64;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [0.351173;0.316999;0.623266;0.762372;0.768935;0.689660;0.427045;0.244882;0.436497;0.295857];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

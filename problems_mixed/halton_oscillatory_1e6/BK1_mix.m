@@ -9,7 +9,7 @@ function varargout = BK1_mix(varargin)
 %   x1   C [-5,10] -> orig [-5,10]
 %   x2   K labels {k2_1,...,k2_118}, 118 levels, permuted embedding in [-5,10]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -23,7 +23,7 @@ function varargout = BK1_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [21/64;50/64];   % see centre_shift
+centre_knots = [0.450391;0.635666];   % see centre_shift
 lb_orig = [-5; -5];
 ub_orig = [10; 10];
 lb_C_work = [-5; -5];

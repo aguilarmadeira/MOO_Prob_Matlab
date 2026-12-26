@@ -17,7 +17,7 @@ function varargout = DPAM1_mix(varargin)
 %   x9   D sorted nonuniform grid [-0.3,...,0.3], 69 values
 %   x10  C [-269.56171875,269.56171875] -> orig [-0.3,0.3]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -31,7 +31,7 @@ function varargout = DPAM1_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [21/64;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [0.351173;0.316999;0.623266;0.762372;0.768935;0.689660;0.427045;0.244882;0.436497;0.295857];   % see centre_shift
 lb_orig = [ ...
     -0.3; -0.3; -0.3; -0.3; -0.3; -0.3; -0.3; -0.3; ...
     -0.3; -0.3; ...

@@ -13,10 +13,10 @@ function varargout = Kursawe(varargin)
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 21/64 50/64 39/64
+%   unchanged. tk = 0.372821 0.578328 0.630107
 %
 % USAGE:
 %   F = Kursawe(x)            % Evaluate objectives at point x (nD vector)
@@ -36,7 +36,7 @@ lb_work = [-515877.9125927173;-3578.190880623358;-1918425.039031002];
 ub_work = [515877.9125927173;3578.190880623358;1918425.039031002];
 scale_factors = [103175.5825185435;715.6381761246716;383685.0078062004];
 contrast_ratio = 536.1438511901836;
-centre_knots = [21/64;50/64;39/64];   % see centre_shift
+centre_knots = [0.372821;0.578328;0.630107];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

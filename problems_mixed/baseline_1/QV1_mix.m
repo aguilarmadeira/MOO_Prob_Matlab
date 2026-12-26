@@ -17,7 +17,7 @@ function varargout = QV1_mix(varargin)
 %   x9   D sorted nonuniform grid [-5.12,...,5.12], 20 values
 %   x10  C [-5.12,5.12] -> orig [-5.12,5.12]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -31,7 +31,7 @@ function varargout = QV1_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [21/64;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [0.555949;0.493660;0.562150;0.257139;0.715057;0.771827;0.467418;0.230569;0.372307;0.673000];   % see centre_shift
 lb_orig = [ ...
     -5.12; -5.12; -5.12; -5.12; -5.12; -5.12; -5.12; -5.12; ...
     -5.12; -5.12; ...

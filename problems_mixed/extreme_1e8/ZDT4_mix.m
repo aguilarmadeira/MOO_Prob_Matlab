@@ -17,7 +17,7 @@ function varargout = ZDT4_mix(varargin)
 %   x9   D sorted nonuniform grid [-5,...,5], 78 values
 %   x10  C [-500000000,500000000] -> orig [-5,5]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -31,7 +31,7 @@ function varargout = ZDT4_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [NaN;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [NaN;0.568325;0.361437;0.557674;0.257571;0.316033;0.385522;0.536961;0.709134;0.484999];   % see centre_shift
 lb_orig = [ ...
     0; -5; -5; -5; -5; -5; -5; -5; ...
     -5; -5; ...

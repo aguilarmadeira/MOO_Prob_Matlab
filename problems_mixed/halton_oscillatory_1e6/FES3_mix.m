@@ -17,7 +17,7 @@ function varargout = FES3_mix(varargin)
 %   x9   D sorted nonuniform grid [0,...,1], 32 values
 %   x10  C [0,125.875] -> orig [0,1]
 %
-% Centre shift (since 1.1.0): the centre is not Pareto optimal. C and D values are mapped to the original
+% Centre shift (since 1.1.0, positions of 1.2.0): the centre is not Pareto optimal. C and D values are mapped to the original
 % coordinates by an increasing piecewise-affine bijection (see centre_shift); K embeddings are unchanged and
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
@@ -31,7 +31,7 @@ function varargout = FES3_mix(varargin)
 
 persistent PB_cached
 if isempty(PB_cached)
-centre_knots = [13/64;41/64;19/64;48/64;26/64;15/64;44/64;22/64;50/64;40/64];   % see centre_shift
+centre_knots = [0.571257;0.625663;0.659086;0.407651;0.239318;0.613187;0.779239;0.641039;0.636318;0.299571];   % see centre_shift
 lb_orig = [ ...
     0; 0; 0; 0; 0; 0; 0; 0; ...
     0; 0; ...

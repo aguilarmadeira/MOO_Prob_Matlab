@@ -34,7 +34,7 @@ call `add_strategy` again. After `add_all_strategies` only the last folder
 
 `info.ps_expression` is given in the **original** coordinates `x_orig`.
 `info.mapping` gives the map from working coordinates `x` to `x_orig`. In the
-33 problems of `CENTRE_SHIFT.csv` it includes the centre shift
+38 problems of `CENTRE_SHIFT.csv` it includes the centre shift
 (`info.centre_knots`), also in `baseline_1/`.
 
 DTLZ5 and DTLZ6 follow the numbering of the CEC 2002 paper. They are DTLZ6 and

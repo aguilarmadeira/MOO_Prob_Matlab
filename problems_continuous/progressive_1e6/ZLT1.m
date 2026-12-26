@@ -20,10 +20,10 @@ function varargout = ZLT1(varargin)
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 21/64 50/64 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64
+%   unchanged. tk = 0.739078 0.418991 0.494193 0.353465 0.442216 0.680920 0.459537 0.743588 0.582966 0.715285
 %
 % USAGE:
 %   F = ZLT1(x)            % Evaluate objectives at point x (nD vector)
@@ -43,7 +43,7 @@ lb_work = [-1000;-10000;-100000;-1000000;-100;-10;-1;-1000;-10000;-100000];
 ub_work = [1000;10000;100000;1000000;100;10;1;1000;10000;100000];
 scale_factors = [1;10;100;1000;0.1;0.01;0.001;1;10;100];
 contrast_ratio = 1000000;
-centre_knots = [21/64;50/64;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64];   % see centre_shift
+centre_knots = [0.739078;0.418991;0.494193;0.353465;0.442216;0.680920;0.459537;0.743588;0.582966;0.715285];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

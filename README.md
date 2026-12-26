@@ -49,6 +49,7 @@ MOO_Prob_Matlab/
 ├── CITATION.cff
 ├── CHANGELOG.md
 ├── CENTRE_SHIFT.csv                # problems whose optimum was moved off the centre
+├── KNOT_DISTANCES.csv              # distances of the new positions to the usual grids
 ├── problems/                        # 108 base problems (original DMS, MATLAB)
 │   ├── README.md
 │   └── INDEX.txt
@@ -181,10 +182,41 @@ of a pair have different discrete or categorical values.
 ## Centre of the box
 
 Since 1.1.0 the centre of the box is not Pareto optimal in any instance of the
-scaled suites, so an algorithm that starts from it has no advantage. See
-`CENTRE_SHIFT.csv` and the CHANGELOG. The base problems in `problems/` keep their
-original position, so use the scaled suites (also for kappa = 1, in `baseline_1/`)
-to compare algorithms.
+scaled suites, so an algorithm that starts from it has no advantage. The base
+problems in `problems/` keep their original position, so use the scaled suites
+(also for kappa = 1, in `baseline_1/`) to compare algorithms.
+
+## Position of the optimum
+
+Up to 1.1.1 the shifted optima were at multiples of 1/64 of the box, which could
+favour solvers that sample dyadic grids. Since 1.2.0 the 157 positions of the 38
+shifted problems follow a fixed deterministic rule that uses no information about
+any solver. They were checked to satisfy the following:
+
+- all are in [0.2, 0.8] of the box, and none is closer than 0.005 to the centre or
+  to a fraction with denominator up to 6;
+- none is a point of the grids below, and the mean distance to the nearest grid
+  point is close to that of uniform random points (0.250 cells).
+
+| Grid | 1/64 | 1/128 | 1/256 | 1/1024 | 1/100 | 1/81 | 1/243 |
+|---|---|---|---|---|---|---|---|
+| Mean distance (cells) | 0.248 | 0.243 | 0.246 | 0.257 | 0.249 | 0.236 | 0.263 |
+
+See `CENTRE_SHIFT.csv` (positions) and `KNOT_DISTANCES.csv` (distance of each one).
+Other positions of the same problems are kept as a reserved test set, not published.
+
+**Optima at a limit of the box.** In these problems some variables have their
+optimum always at a limit, and a shift that keeps the box cannot move it. Solvers
+that sample the limits reach it directly, so report these problems separately:
+
+- ZDT1, ZDT2, ZDT3, ZDT6, DTLZ5, DTLZ5n2, DTLZ6, DTLZ6n2, Deb513, MOP6, Deb521a,
+  Deb521b, IM1, Jin2, Jin3, Jin4, lovison2, VU2 (x2), ex005 (x2), CL1 (x3);
+- in part of the variables only: L2ZDT1, L2ZDT2, L2ZDT3, L2ZDT6, L3ZDT1, L3ZDT2,
+  L3ZDT3, L3ZDT6.
+
+**Optima at a fixed decimal fraction,** kept as in the literature: 0.35 (WFG1 to
+WFG7, WFG9 in x8, I1, I4), 0.2 (Deb512a, Deb512b, Deb512c, Deb53), 0.6 (CAM1,
+Deb213) and 0.9 (TKLY1).
 
 ## Citation
 
@@ -196,7 +228,7 @@ If you use these benchmark suites, please cite:
   title     = {{MOO\_Prob\_Matlab}: Continuous and mixed-variable {MATLAB}
                benchmark suites for multiobjective optimization},
   year      = {2026},
-  version   = {1.1.1},
+  version   = {1.2.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20783713},
   url       = {https://doi.org/10.5281/zenodo.20783713}

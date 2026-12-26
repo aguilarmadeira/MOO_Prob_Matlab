@@ -18,10 +18,10 @@ function varargout = MOP2(varargin)
 %   Pareto set: x_i equal, in [-1/sqrt(n), 1/sqrt(n)]
 %   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 21/64 50/64 39/64 17/64
+%   unchanged. tk = 0.764385 0.540994 0.591128 0.493976
 %
 % USAGE:
 %   F = MOP2(x)            % Evaluate objectives at point x (nD vector)
@@ -41,7 +41,7 @@ lb_work = [-195.8522539192999;-2968921.530113976;-1188690.942164178;-3912.133849
 ub_work = [195.8522539192999;2968921.530113976;1188690.942164178;3912.133849617828];
 scale_factors = [48.96306347982498;742230.3825284941;297172.7355410444;978.0334624044569];
 contrast_ratio = 15158.98576963688;
-centre_knots = [21/64;50/64;39/64;17/64];   % see centre_shift
+centre_knots = [0.764385;0.540994;0.591128;0.493976];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

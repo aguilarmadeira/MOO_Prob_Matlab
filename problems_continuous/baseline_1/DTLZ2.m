@@ -26,10 +26,10 @@ function varargout = DTLZ2(varargin)
 %   Pareto set: x_i = 0.5 for i = m..n (distance variables)
 %   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = - - 39/64 17/64 46/64 24/64 13/64 41/64 20/64 48/64 26/64 16/64
+%   unchanged. tk = - - 0.727043 0.301325 0.522159 0.704093 0.787119 0.718020 0.425659 0.257286 0.526900 0.589292
 %
 % USAGE:
 %   F = DTLZ2(x)            % Evaluate objectives at point x (nD vector)
@@ -49,7 +49,7 @@ lb_work = [0;0;0;0;0;0;0;0;0;0;0;0];
 ub_work = [1;1;1;1;1;1;1;1;1;1;1;1];
 scale_factors = [1;1;1;1;1;1;1;1;1;1;1;1];
 contrast_ratio = 1;
-centre_knots = [NaN;NaN;39/64;17/64;46/64;24/64;13/64;41/64;20/64;48/64;26/64;16/64];   % see centre_shift
+centre_knots = [NaN;NaN;0.727043;0.301325;0.522159;0.704093;0.787119;0.718020;0.425659;0.257286;0.526900;0.589292];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

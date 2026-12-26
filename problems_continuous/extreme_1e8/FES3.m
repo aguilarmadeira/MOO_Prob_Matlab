@@ -20,10 +20,10 @@ function varargout = FES3(varargin)
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
 %   - No analytical Pareto front is documented for this problem.
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 13/64 41/64 19/64 48/64 26/64 15/64 44/64 22/64 50/64 40/64
+%   unchanged. tk = 0.571257 0.625663 0.659086 0.407651 0.239318 0.613187 0.779239 0.641039 0.636318 0.299571
 %
 % USAGE:
 %   F = FES3(x)            % Evaluate objectives at point x (nD vector)
@@ -43,7 +43,7 @@ lb_work = [0;0;0;0;0;0;0;0;0;0];
 ub_work = [1;1;1;1;1;100000000;100000000;100000000;100000000;100000000];
 scale_factors = [1;1;1;1;1;100000000;100000000;100000000;100000000;100000000];
 contrast_ratio = 100000000;
-centre_knots = [13/64;41/64;19/64;48/64;26/64;15/64;44/64;22/64;50/64;40/64];   % see centre_shift
+centre_knots = [0.571257;0.625663;0.659086;0.407651;0.239318;0.613187;0.779239;0.641039;0.636318;0.299571];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

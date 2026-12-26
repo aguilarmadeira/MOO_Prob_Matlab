@@ -16,10 +16,10 @@ function varargout = Fonseca(varargin)
 %   Pareto set: x2 = -x1, x1 in [-1,1]
 %   (Pareto set given in the original coordinates x_orig; see info.mapping)
 %
-% Centre shift (since 1.1.0):
+% Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
 %   piecewise-affine bijection that sends the fraction tk_i of the range to its midpoint; the Pareto front is
-%   unchanged. tk = 24/64 13/64
+%   unchanged. tk = 0.226648 0.466329
 %
 % USAGE:
 %   F = Fonseca(x)            % Evaluate objectives at point x (nD vector)
@@ -39,7 +39,7 @@ lb_work = [-4;-40];
 ub_work = [4;40];
 scale_factors = [1;10];
 contrast_ratio = 10;
-centre_knots = [24/64;13/64];   % see centre_shift
+centre_knots = [0.226648;0.466329];   % see centre_shift
 
 if nargin == 0
     info.name = mfilename;

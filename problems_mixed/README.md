@@ -41,7 +41,7 @@ mixed instance for these 16 problems.
 
 ## Centre shift
 
-In the 33 problems of `CENTRE_SHIFT.csv`, `PB.Dj_vals` are the values shown to
+In the 38 problems of `CENTRE_SHIFT.csv`, `PB.Dj_vals` are the values shown to
 the algorithm and `PB.Dj_orig` the original ones. `PB.x_anchor` is the centre: the
 midpoint for C, the nearest grid value for D, and for K the level whose hidden
 position is nearest to the midpoint. It is not Pareto optimal in any problem.

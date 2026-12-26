@@ -4,6 +4,28 @@ All notable changes to this benchmark repository are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] — 2026-12-26
+
+Function values change in the 38 problems of `CENTRE_SHIFT.csv`. Results computed
+with 1.1.x on them are not comparable. The other 70 problems do not change.
+
+### Changed
+- **Position of the optimum.** In 1.1.x all the positions of `CENTRE_SHIFT.csv` were
+  multiples of 1/64, so a solver that samples dyadic points could hit the optimum
+  exactly. They now follow a fixed deterministic rule in [0.2, 0.8] of the
+  box, which uses no information about any solver. None is closer than 0.005
+  to the centre or to a fraction with denominator up to 6. The Pareto fronts do
+  not change.
+- **OKA2, SK2, VU2, lovison3, lovison4** are now shifted too: at one end of the
+  front, a variable was at the middle or at another multiple of 1/64 of its interval.
+
+### Added
+- `KNOT_DISTANCES.csv`: distance of each position to the centre, to the limits, to
+  simple fractions and to the grids of 1/64, 1/128, 1/256, 1/1024, 1/100, 1/81 and
+  1/243.
+- README: section "Position of the optimum", with the problems whose optimum is at a
+  limit of the box.
+
 ## [1.1.1] — 2026-12-25
 
 Only WFG1 changes: the base problem and its eight continuous and eight mixed
