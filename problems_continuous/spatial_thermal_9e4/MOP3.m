@@ -10,7 +10,7 @@ function varargout = MOP3(varargin)
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   - The Pareto front of this problem is not given here.
 %
 % USAGE:
 %   F = MOP3(x)            % Evaluate objectives at point x (nD vector)
@@ -19,8 +19,8 @@ function varargout = MOP3(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -52,9 +52,11 @@ if nargin == 0
     info.ideal_point = [];
     info.nadir_point = [];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'MOP3: No simple analytical PF. Ref: Huband et al. (2006).';
+    info.reference_point_default = [];  % No default reference point given.
+    info.pareto_note = 'MOP3: PF not given here. Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -76,6 +78,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -102,7 +107,7 @@ function f = MOP3_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

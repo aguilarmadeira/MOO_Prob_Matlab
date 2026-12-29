@@ -8,11 +8,16 @@ function varargout = DG01_mix(varargin)
 %
 %   x1   C [-10,13] -> orig [-10,13]
 %
+% Pareto front of this mixed problem: KNOWN (convex). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = DG01_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = DG01_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = DG01_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -42,13 +47,19 @@ PB.lb_orig = lb_orig; PB.ub_orig = ub_orig;
 PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
 PB.x_anchor = x_anchor;
 PB.anchors_set = anchors_set;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'convex';
+PB.pf_expression = 'f2 = f1*cos(0.7) - sin(0.7)*sqrt(1-f1^2), f1 in [-1,-cos(0.7)]';
+PB.ps_expression = 'x in [-pi/2-0.7+2*k*pi,-pi/2+2*k*pi], k = -1, 0, 1, 2';
+PB.ideal_point = [-1;-1];
+PB.nadir_point = [-0.7648421872844885;-0.7648421872844885];
+PB.reference_point_default = [-0.741326406012937;-0.741326406012937];
+PB.continuous_front = 'whole';
+PB.pareto_note = 'DG01_mix: The front of the continuous problem is wholly in this one, so it is also its front. 1D problem; the four intervals give the same front. Ref: Huband et al. (2006).';
 PB.core = @(xh) DG01_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -90,9 +101,17 @@ tmp = check_C(xr{1}, PB.lb_C_work(1), PB.ub_C_work(1), 'x1');
 xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.ub_orig(1));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 1, error('DG01_mix: the point must have 1 numbers.'); end
+xr = cell(1, 1);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DG01_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DG01_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('DG01_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -111,8 +130,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DG01_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DG01_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -150,7 +169,7 @@ function f = DG01_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

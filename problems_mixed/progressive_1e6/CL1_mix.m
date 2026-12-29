@@ -11,11 +11,15 @@ function varargout = CL1_mix(varargin)
 %   x3   D sorted nonuniform grid [1.41421356237,...,3], 63 values
 %   x4   C [10,30] -> orig [1,3]
 %
+% Pareto front of this mixed problem: KNOWN (mixed). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: partly in this problem.
+%
 % Usage:
 %   PB = CL1_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = CL1_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = CL1_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -72,13 +76,19 @@ PB.x_anchor = x_anchor;
 PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
 PB.D3_vals = D3_vals;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'mixed';
+PB.pf_expression = 'f1 = 200*(2*x1 + sqrt(2)*x2 + sqrt(x3) + x4), f2 = 0.01*(2/x1 + 2*sqrt(2)/x2 - 2*sqrt(2)/x3 + 2/x4), on the Pareto set (35 rows of MIXED_FRONTS.csv)';
+PB.ps_expression = 'x2 and x3 given, f1 between from and to, for the 35 rows of MIXED_FRONTS.csv; with T = f1/200 - sqrt(2)*x2 - sqrt(x3): x1 = min(max([T/(2+sqrt(2)), 1, (T-3)/2]), min(3,(T-1)/2)), x4 = T - 2*x1';
+PB.ideal_point = [1237.841423000544;0.002761423749153965];
+PB.nadir_point = [2886.369560424401;0.03999999999999999];
+PB.reference_point_default = [3051.222374166787;0.0437238576250846];
+PB.continuous_front = 'part';
+PB.pareto_note = 'CL1_mix: For each f1 and x2 the best x1 and x4 are explicit, and the smallest f2 decreases with f1 in the whole interval; the changes of x2 were computed numerically. In MIXED_FRONTS.csv, from_included and to_included say which ends of the arcs belong to the set.';
 PB.core = @(xh) CL1_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -124,9 +134,26 @@ tmp = check_C(xr{4}, PB.lb_C_work(4), PB.ub_C_work(4), 'x4');
 xh(4) = map_C_to_orig(tmp, PB.lb_C_work(4), PB.ub_C_work(4), PB.lb_orig(4), PB.ub_orig(4));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 4, error('CL1_mix: the point must have 4 numbers.'); end
+xr = cell(1, 4);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = (xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('CL1_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('CL1_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('CL1_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('CL1_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -145,8 +172,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('CL1_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('CL1_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -184,7 +211,7 @@ function f = CL1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

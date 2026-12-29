@@ -1,10 +1,9 @@
-# INDEX: base problems (original DMS formulations)
+# INDEX: base problems
 # Columns: problem_name   n   m
 BK1          2   2
 CAM1         2   2
 CAM2         2   2
 CL1          4   2
-Deb213       2   2
 Deb41        2   2
 Deb512a      2   2
 Deb512b      2   2
@@ -14,7 +13,6 @@ Deb521a      2   2
 Deb521b      2   2
 Deb53        2   2
 DG01         1   2
-DG02         1   2
 DPAM1       10   2
 DTLZ1        7   3
 DTLZ1_4      7   4

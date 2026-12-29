@@ -1,9 +1,9 @@
 # continuous benchmark suite
 
 Heterogeneous-scale **continuous** multiobjective optimization problems:
-108 problems, each instantiated under 8 scaling strategies.
+106 problems, each instantiated under 8 scaling strategies.
 
-Each strategy subfolder contains 108 self-contained `<problem>.m` files.
+Each strategy subfolder contains 106 self-contained `<problem>.m` files.
 
 ## Strategies
 
@@ -18,10 +18,10 @@ Each strategy subfolder contains 108 self-contained `<problem>.m` files.
 | `sobol_digit_oscillatory_1e6/`  | 1e6              |
 | `halton_oscillatory_1e6/`       | 1e6              |
 
-In `spatial_thermal` the scale factors are 1 and 300, so the ratio between them
-(`info.contrast_ratio`) is 300 and kappa = 300^2 = 9e4. In the other strategies
-kappa bounds the ratio itself; the ratio of an instance can be smaller, mostly
-when it has few variables.
+In `spatial_thermal` the scale factors are 1 and 300 and kappa = 300^2 = 9e4. The ratio
+between them (`info.contrast_ratio`) is 300 when there are two or more variables. In the other strategies
+kappa is only an upper bound of the ratio; the table of the repository README gives
+the ratios reached. With a single variable (7 problems) the ratio is always 1.
 
 ## Usage
 
@@ -34,7 +34,7 @@ call `add_strategy` again. After `add_all_strategies` only the last folder
 
 `info.ps_expression` is given in the **original** coordinates `x_orig`.
 `info.mapping` gives the map from working coordinates `x` to `x_orig`. In the
-38 problems of `CENTRE_SHIFT.csv` it includes the centre shift
+37 problems of `CENTRE_SHIFT.csv` it includes the centre shift
 (`info.centre_knots`), also in `baseline_1/`.
 
 DTLZ5 and DTLZ6 follow the numbering of the CEC 2002 paper. They are DTLZ6 and

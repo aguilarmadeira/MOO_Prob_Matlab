@@ -37,11 +37,15 @@ function varargout = ZDT3_mix(varargin)
 %   x29  D sorted nonuniform grid [0,...,1], 28 values
 %   x30  K labels {k30_1,...,k30_71}, 71 levels, permuted embedding in [0,1]
 %
+% Pareto front of this mixed problem: KNOWN (disconnected). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+%
 % Usage:
 %   PB = ZDT3_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = ZDT3_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = ZDT3_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -463,10 +467,16 @@ PB.K30_labels = K30_labels; PB.K30_embed = K30_embed;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
 PB.pf_type = 'disconnected';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pf_expression = 'f2 = 1 - sqrt(f1) - f1*sin(10*pi*f1), f1 in [0,0.0830015349269116] U (0.1822287280294,0.25776236338783] U (0.409313674808657,0.45388210408883] U (0.618396794439266,0.652511703804663] U (0.823331798326633,0.851832865436414] (5 segments)';
+PB.ps_expression = 'x1 in [0,0.0830015349269116] U (0.1822287280294,0.25776236338783] U (0.409313674808657,0.45388210408883] U (0.618396794439266,0.652511703804663] U (0.823331798326633,0.851832865436414], x_i = 0 for i = 2..n';
+PB.ideal_point = [0;-0.7733690123266405];
+PB.nadir_point = [0.8518328654364139;1];
+PB.reference_point_default = [0.9370161519800549;1.177336901232664];
+PB.continuous_front = 'whole';
+PB.pareto_note = 'ZDT3_mix: The front of the continuous problem is wholly in this one, so it is also its front. Disconnected PF (5 segments); segment limits, ideal and nadir points computed numerically. Ref: Zitzler et al. (2000).';
 PB.core = @(xh) ZDT3_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -546,9 +556,60 @@ xh(29) = check_D(xr{29}, PB.D29_vals, 'x29');
 xh(30) = check_K(xr{30}, PB.K30_labels, PB.K30_embed, 'x30');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 30, error('ZDT3_mix: the point must have 30 numbers.'); end
+xr = cell(1, 30);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = (xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+xr{5} = PB.D5_vals(level_of(xo(5), PB.D5_vals, 'x5'));
+xr{6} = PB.K6_labels{level_of(xo(6), PB.K6_embed, 'x6')};
+t = (xo(7) - PB.lb_orig(7))/(PB.ub_orig(7) - PB.lb_orig(7)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{7} = PB.lb_C_work(7) + t*(PB.ub_C_work(7) - PB.lb_C_work(7)); if t == 1, xr{7} = PB.ub_C_work(7); end
+xr{8} = PB.K8_labels{level_of(xo(8), PB.K8_embed, 'x8')};
+xr{9} = PB.D9_vals(level_of(xo(9), PB.D9_vals, 'x9'));
+t = (xo(10) - PB.lb_orig(10))/(PB.ub_orig(10) - PB.lb_orig(10)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{10} = PB.lb_C_work(10) + t*(PB.ub_C_work(10) - PB.lb_C_work(10)); if t == 1, xr{10} = PB.ub_C_work(10); end
+xr{11} = PB.D11_vals(level_of(xo(11), PB.D11_vals, 'x11'));
+xr{12} = PB.K12_labels{level_of(xo(12), PB.K12_embed, 'x12')};
+t = (xo(13) - PB.lb_orig(13))/(PB.ub_orig(13) - PB.lb_orig(13)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{13} = PB.lb_C_work(13) + t*(PB.ub_C_work(13) - PB.lb_C_work(13)); if t == 1, xr{13} = PB.ub_C_work(13); end
+xr{14} = PB.K14_labels{level_of(xo(14), PB.K14_embed, 'x14')};
+xr{15} = PB.D15_vals(level_of(xo(15), PB.D15_vals, 'x15'));
+t = (xo(16) - PB.lb_orig(16))/(PB.ub_orig(16) - PB.lb_orig(16)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{16} = PB.lb_C_work(16) + t*(PB.ub_C_work(16) - PB.lb_C_work(16)); if t == 1, xr{16} = PB.ub_C_work(16); end
+xr{17} = PB.D17_vals(level_of(xo(17), PB.D17_vals, 'x17'));
+xr{18} = PB.K18_labels{level_of(xo(18), PB.K18_embed, 'x18')};
+t = (xo(19) - PB.lb_orig(19))/(PB.ub_orig(19) - PB.lb_orig(19)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{19} = PB.lb_C_work(19) + t*(PB.ub_C_work(19) - PB.lb_C_work(19)); if t == 1, xr{19} = PB.ub_C_work(19); end
+xr{20} = PB.K20_labels{level_of(xo(20), PB.K20_embed, 'x20')};
+xr{21} = PB.D21_vals(level_of(xo(21), PB.D21_vals, 'x21'));
+t = (xo(22) - PB.lb_orig(22))/(PB.ub_orig(22) - PB.lb_orig(22)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{22} = PB.lb_C_work(22) + t*(PB.ub_C_work(22) - PB.lb_C_work(22)); if t == 1, xr{22} = PB.ub_C_work(22); end
+xr{23} = PB.D23_vals(level_of(xo(23), PB.D23_vals, 'x23'));
+xr{24} = PB.K24_labels{level_of(xo(24), PB.K24_embed, 'x24')};
+t = (xo(25) - PB.lb_orig(25))/(PB.ub_orig(25) - PB.lb_orig(25)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{25} = PB.lb_C_work(25) + t*(PB.ub_C_work(25) - PB.lb_C_work(25)); if t == 1, xr{25} = PB.ub_C_work(25); end
+xr{26} = PB.K26_labels{level_of(xo(26), PB.K26_embed, 'x26')};
+xr{27} = PB.D27_vals(level_of(xo(27), PB.D27_vals, 'x27'));
+t = (xo(28) - PB.lb_orig(28))/(PB.ub_orig(28) - PB.lb_orig(28)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{28} = PB.lb_C_work(28) + t*(PB.ub_C_work(28) - PB.lb_C_work(28)); if t == 1, xr{28} = PB.ub_C_work(28); end
+xr{29} = PB.D29_vals(level_of(xo(29), PB.D29_vals, 'x29'));
+xr{30} = PB.K30_labels{level_of(xo(30), PB.K30_embed, 'x30')};
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('ZDT3_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('ZDT3_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('ZDT3_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('ZDT3_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -567,8 +628,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('ZDT3_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('ZDT3_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -606,7 +667,7 @@ function f = ZDT3_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

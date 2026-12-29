@@ -10,7 +10,7 @@ function f = DTLZ1(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %
@@ -62,7 +62,7 @@ end
 gx = 100 * (k + sum_term);
 
 % Alternative vectorized implementation:
-% gx = 100 * (k + sum((x(M:n) - 0.5).^2));
+% gx = 100 * (k + sum((x(M:n) - 0.5).^2 - cos(20*pi*(x(M:n) - 0.5))));
 
 % Calculate objectives
 % f1

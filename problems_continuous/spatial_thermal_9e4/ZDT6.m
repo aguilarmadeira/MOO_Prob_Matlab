@@ -19,9 +19,10 @@ function varargout = ZDT6(varargin)
 % Pareto information:
 %   Pareto front: KNOWN (concave)
 %   PF expression: f2 = 1 - f1^2, f1 in [f1_min, 1]
+%   Ideal point: [0.280775 0]
 %   Nadir point: [1 0.921165]
 %   Pareto set: x1 in [0,1], x_i = 0 for i = 2..n
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = ZDT6(x)            % Evaluate objectives at point x (nD vector)
@@ -30,8 +31,8 @@ function varargout = ZDT6(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 10;
 mloc = 2;
@@ -60,13 +61,15 @@ if nargin == 0
     info.pf_expression = 'f2 = 1 - f1^2, f1 in [f1_min, 1]';
     info.pareto_set_known = true;
     info.ps_expression = 'x1 in [0,1], x_i = 0 for i = 2..n';
-    info.ideal_point = [];
+    info.ideal_point = [0.2807753188153697;0];
     info.nadir_point = [1;0.9211652203441275];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'ZDT6: Concave PF, non-uniform density. f1_min ~= 0.2808 (numerically computed), not stored as ideal_point. Ref: Zitzler et al. (2000).';
-    info.f1_min_approx = 0.2807753191;  % approximate, not stored as ideal_point
+    info.pareto_note = 'ZDT6: Concave PF, non-uniform density. The smallest f1, f1_min, was computed numerically; it is also in info.f1_min_approx. Ref: Zitzler et al. (2000).';
+    info.f1_min_approx = 0.2807753188153697;  % computed numerically, rounded
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -88,6 +91,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 10 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -114,7 +120,7 @@ function f = ZDT6_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

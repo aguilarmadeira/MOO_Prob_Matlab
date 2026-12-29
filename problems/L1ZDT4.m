@@ -44,7 +44,7 @@ A = [
     0.0000000   0.1627110   0.2944540  -0.5633450  -0.1149930   0.5495890  -0.7751410   0.6777260   0.6107150   0.0850755
 ];
 
-% If no input, return only problem info
+% If no input, return []
 if nargin == 0
     f = [];
     return;

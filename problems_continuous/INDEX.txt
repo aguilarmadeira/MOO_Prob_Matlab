@@ -1,16 +1,16 @@
 Self-contained MOO benchmark wrappers
-Wrapper/scaling formulation: J. F. A. Madeira (2026)
+MOO_Prob_Matlab: J. F. A. Madeira (2026), doi:10.5281/zenodo.20783713
 
 Directory structure: <strategy>_<kappaTag>/<problem>.m
 
-baseline_1/ex005.m    (n=2, m=2, kappa=1)
-moderate_1e4/ex005.m    (n=2, m=2, kappa=10000)
-progressive_1e6/ex005.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/ex005.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/ex005.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/ex005.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/ex005.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/ex005.m    (n=2, m=2, kappa=1000000)
+baseline_1/ex005.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/ex005.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/ex005.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/ex005.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/ex005.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/ex005.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/ex005.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/ex005.m    (n=2, m=2, kappa=1000000) [PF known]
 baseline_1/Deb41.m    (n=2, m=2, kappa=1) [PF known]
 moderate_1e4/Deb41.m    (n=2, m=2, kappa=10000) [PF known]
 progressive_1e6/Deb41.m    (n=2, m=2, kappa=1000000) [PF known]
@@ -19,14 +19,6 @@ sobol_oscillatory_1e6/Deb41.m    (n=2, m=2, kappa=1000000) [PF known]
 sobol_digit_oscillatory_1e6/Deb41.m    (n=2, m=2, kappa=1000000) [PF known]
 spatial_thermal_9e4/Deb41.m    (n=2, m=2, kappa=90000) [PF known]
 halton_oscillatory_1e6/Deb41.m    (n=2, m=2, kappa=1000000) [PF known]
-baseline_1/Deb213.m    (n=2, m=2, kappa=1) [PF known]
-moderate_1e4/Deb213.m    (n=2, m=2, kappa=10000) [PF known]
-progressive_1e6/Deb213.m    (n=2, m=2, kappa=1000000) [PF known]
-extreme_1e8/Deb213.m    (n=2, m=2, kappa=100000000) [PF known]
-sobol_oscillatory_1e6/Deb213.m    (n=2, m=2, kappa=1000000) [PF known]
-sobol_digit_oscillatory_1e6/Deb213.m    (n=2, m=2, kappa=1000000) [PF known]
-spatial_thermal_9e4/Deb213.m    (n=2, m=2, kappa=90000) [PF known]
-halton_oscillatory_1e6/Deb213.m    (n=2, m=2, kappa=1000000) [PF known]
 baseline_1/Deb512a.m    (n=2, m=2, kappa=1) [PF known]
 moderate_1e4/Deb512a.m    (n=2, m=2, kappa=10000) [PF known]
 progressive_1e6/Deb512a.m    (n=2, m=2, kappa=1000000) [PF known]
@@ -275,14 +267,14 @@ sobol_oscillatory_1e6/L2ZDT4.m    (n=30, m=2, kappa=1000000)
 sobol_digit_oscillatory_1e6/L2ZDT4.m    (n=30, m=2, kappa=1000000)
 spatial_thermal_9e4/L2ZDT4.m    (n=30, m=2, kappa=90000)
 halton_oscillatory_1e6/L2ZDT4.m    (n=30, m=2, kappa=1000000)
-baseline_1/L2ZDT6.m    (n=10, m=2, kappa=1)
-moderate_1e4/L2ZDT6.m    (n=10, m=2, kappa=10000)
-progressive_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000)
-extreme_1e8/L2ZDT6.m    (n=10, m=2, kappa=100000000)
-sobol_oscillatory_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000)
-spatial_thermal_9e4/L2ZDT6.m    (n=10, m=2, kappa=90000)
-halton_oscillatory_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000)
+baseline_1/L2ZDT6.m    (n=10, m=2, kappa=1) [PF known]
+moderate_1e4/L2ZDT6.m    (n=10, m=2, kappa=10000) [PF known]
+progressive_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+extreme_1e8/L2ZDT6.m    (n=10, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/L2ZDT6.m    (n=10, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/L2ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
 baseline_1/L3ZDT1.m    (n=30, m=2, kappa=1)
 moderate_1e4/L3ZDT1.m    (n=30, m=2, kappa=10000)
 progressive_1e6/L3ZDT1.m    (n=30, m=2, kappa=1000000)
@@ -315,126 +307,126 @@ sobol_oscillatory_1e6/L3ZDT4.m    (n=30, m=2, kappa=1000000)
 sobol_digit_oscillatory_1e6/L3ZDT4.m    (n=30, m=2, kappa=1000000)
 spatial_thermal_9e4/L3ZDT4.m    (n=30, m=2, kappa=90000)
 halton_oscillatory_1e6/L3ZDT4.m    (n=30, m=2, kappa=1000000)
-baseline_1/L3ZDT6.m    (n=10, m=2, kappa=1)
-moderate_1e4/L3ZDT6.m    (n=10, m=2, kappa=10000)
-progressive_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000)
-extreme_1e8/L3ZDT6.m    (n=10, m=2, kappa=100000000)
-sobol_oscillatory_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000)
-spatial_thermal_9e4/L3ZDT6.m    (n=10, m=2, kappa=90000)
-halton_oscillatory_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000)
-baseline_1/WFG1.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG1.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG1.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG1.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG1.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG1.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG1.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG1.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG2.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG2.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG2.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG2.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG2.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG2.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG2.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG2.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG3.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG3.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG3.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG3.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG3.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG3.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG3.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG3.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG4.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG4.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG4.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG4.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG4.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG4.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG4.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG4.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG5.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG5.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG5.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG5.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG5.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG5.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG5.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG5.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG6.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG6.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG6.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG6.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG6.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG6.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG6.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG6.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG7.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG7.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG7.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG7.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG7.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG7.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG7.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG7.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG8.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG8.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG8.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG8.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG8.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG8.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG8.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG8.m    (n=8, m=3, kappa=1000000)
-baseline_1/WFG9.m    (n=8, m=3, kappa=1)
-moderate_1e4/WFG9.m    (n=8, m=3, kappa=10000)
-progressive_1e6/WFG9.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/WFG9.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/WFG9.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/WFG9.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/WFG9.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/WFG9.m    (n=8, m=3, kappa=1000000)
-baseline_1/I1.m    (n=8, m=3, kappa=1)
-moderate_1e4/I1.m    (n=8, m=3, kappa=10000)
-progressive_1e6/I1.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/I1.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/I1.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/I1.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/I1.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/I1.m    (n=8, m=3, kappa=1000000)
-baseline_1/I2.m    (n=8, m=3, kappa=1)
-moderate_1e4/I2.m    (n=8, m=3, kappa=10000)
-progressive_1e6/I2.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/I2.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/I2.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/I2.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/I2.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/I2.m    (n=8, m=3, kappa=1000000)
-baseline_1/I3.m    (n=8, m=3, kappa=1)
-moderate_1e4/I3.m    (n=8, m=3, kappa=10000)
-progressive_1e6/I3.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/I3.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/I3.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/I3.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/I3.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/I3.m    (n=8, m=3, kappa=1000000)
-baseline_1/I4.m    (n=8, m=3, kappa=1)
-moderate_1e4/I4.m    (n=8, m=3, kappa=10000)
-progressive_1e6/I4.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/I4.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/I4.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/I4.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/I4.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/I4.m    (n=8, m=3, kappa=1000000)
-baseline_1/I5.m    (n=8, m=3, kappa=1)
-moderate_1e4/I5.m    (n=8, m=3, kappa=10000)
-progressive_1e6/I5.m    (n=8, m=3, kappa=1000000)
-extreme_1e8/I5.m    (n=8, m=3, kappa=100000000)
-sobol_oscillatory_1e6/I5.m    (n=8, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/I5.m    (n=8, m=3, kappa=1000000)
-spatial_thermal_9e4/I5.m    (n=8, m=3, kappa=90000)
-halton_oscillatory_1e6/I5.m    (n=8, m=3, kappa=1000000)
+baseline_1/L3ZDT6.m    (n=10, m=2, kappa=1) [PF known]
+moderate_1e4/L3ZDT6.m    (n=10, m=2, kappa=10000) [PF known]
+progressive_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+extreme_1e8/L3ZDT6.m    (n=10, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/L3ZDT6.m    (n=10, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/L3ZDT6.m    (n=10, m=2, kappa=1000000) [PF known]
+baseline_1/WFG1.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG1.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG1.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG1.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG1.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG1.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG1.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG1.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG2.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG2.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG2.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG2.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG2.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG2.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG2.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG2.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG3.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG3.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG3.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG3.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG3.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG3.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG3.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG3.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG4.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG4.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG4.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG4.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG4.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG4.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG4.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG4.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG5.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG5.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG5.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG5.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG5.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG5.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG5.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG5.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG6.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG6.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG6.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG6.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG6.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG6.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG6.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG6.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG7.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG7.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG7.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG7.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG7.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG7.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG7.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG7.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG8.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG8.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG8.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG8.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG8.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG8.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG8.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG8.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/WFG9.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/WFG9.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/WFG9.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/WFG9.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/WFG9.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/WFG9.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/WFG9.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/WFG9.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/I1.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/I1.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/I1.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/I1.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/I1.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/I1.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/I1.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/I1.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/I2.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/I2.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/I2.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/I2.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/I2.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/I2.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/I2.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/I2.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/I3.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/I3.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/I3.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/I3.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/I3.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/I3.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/I3.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/I3.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/I4.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/I4.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/I4.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/I4.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/I4.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/I4.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/I4.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/I4.m    (n=8, m=3, kappa=1000000) [PF known]
+baseline_1/I5.m    (n=8, m=3, kappa=1) [PF known]
+moderate_1e4/I5.m    (n=8, m=3, kappa=10000) [PF known]
+progressive_1e6/I5.m    (n=8, m=3, kappa=1000000) [PF known]
+extreme_1e8/I5.m    (n=8, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/I5.m    (n=8, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/I5.m    (n=8, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/I5.m    (n=8, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/I5.m    (n=8, m=3, kappa=1000000) [PF known]
 baseline_1/MOP1.m    (n=1, m=2, kappa=1) [PF known]
 moderate_1e4/MOP1.m    (n=1, m=2, kappa=10000) [PF known]
 progressive_1e6/MOP1.m    (n=1, m=2, kappa=1000000) [PF known]
@@ -483,46 +475,38 @@ sobol_oscillatory_1e6/MOP6.m    (n=2, m=2, kappa=1000000) [PF known]
 sobol_digit_oscillatory_1e6/MOP6.m    (n=2, m=2, kappa=1000000) [PF known]
 spatial_thermal_9e4/MOP6.m    (n=2, m=2, kappa=90000) [PF known]
 halton_oscillatory_1e6/MOP6.m    (n=2, m=2, kappa=1000000) [PF known]
-baseline_1/MOP7.m    (n=2, m=3, kappa=1)
-moderate_1e4/MOP7.m    (n=2, m=3, kappa=10000)
-progressive_1e6/MOP7.m    (n=2, m=3, kappa=1000000)
-extreme_1e8/MOP7.m    (n=2, m=3, kappa=100000000)
-sobol_oscillatory_1e6/MOP7.m    (n=2, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/MOP7.m    (n=2, m=3, kappa=1000000)
-spatial_thermal_9e4/MOP7.m    (n=2, m=3, kappa=90000)
-halton_oscillatory_1e6/MOP7.m    (n=2, m=3, kappa=1000000)
-baseline_1/BK1.m    (n=2, m=2, kappa=1)
-moderate_1e4/BK1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/BK1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/BK1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/BK1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/BK1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/BK1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/BK1.m    (n=2, m=2, kappa=1000000)
-baseline_1/DPAM1.m    (n=10, m=2, kappa=1)
-moderate_1e4/DPAM1.m    (n=10, m=2, kappa=10000)
-progressive_1e6/DPAM1.m    (n=10, m=2, kappa=1000000)
-extreme_1e8/DPAM1.m    (n=10, m=2, kappa=100000000)
-sobol_oscillatory_1e6/DPAM1.m    (n=10, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/DPAM1.m    (n=10, m=2, kappa=1000000)
-spatial_thermal_9e4/DPAM1.m    (n=10, m=2, kappa=90000)
-halton_oscillatory_1e6/DPAM1.m    (n=10, m=2, kappa=1000000)
-baseline_1/DG01.m    (n=1, m=2, kappa=1)
-moderate_1e4/DG01.m    (n=1, m=2, kappa=10000)
-progressive_1e6/DG01.m    (n=1, m=2, kappa=1000000)
-extreme_1e8/DG01.m    (n=1, m=2, kappa=100000000)
-sobol_oscillatory_1e6/DG01.m    (n=1, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/DG01.m    (n=1, m=2, kappa=1000000)
-spatial_thermal_9e4/DG01.m    (n=1, m=2, kappa=90000)
-halton_oscillatory_1e6/DG01.m    (n=1, m=2, kappa=1000000)
-baseline_1/DG02.m    (n=1, m=2, kappa=1)
-moderate_1e4/DG02.m    (n=1, m=2, kappa=10000)
-progressive_1e6/DG02.m    (n=1, m=2, kappa=1000000)
-extreme_1e8/DG02.m    (n=1, m=2, kappa=100000000)
-sobol_oscillatory_1e6/DG02.m    (n=1, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/DG02.m    (n=1, m=2, kappa=1000000)
-spatial_thermal_9e4/DG02.m    (n=1, m=2, kappa=90000)
-halton_oscillatory_1e6/DG02.m    (n=1, m=2, kappa=1000000)
+baseline_1/MOP7.m    (n=2, m=3, kappa=1) [PF known]
+moderate_1e4/MOP7.m    (n=2, m=3, kappa=10000) [PF known]
+progressive_1e6/MOP7.m    (n=2, m=3, kappa=1000000) [PF known]
+extreme_1e8/MOP7.m    (n=2, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/MOP7.m    (n=2, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/MOP7.m    (n=2, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/MOP7.m    (n=2, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/MOP7.m    (n=2, m=3, kappa=1000000) [PF known]
+baseline_1/BK1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/BK1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/BK1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/BK1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/BK1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/BK1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/BK1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/BK1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/DPAM1.m    (n=10, m=2, kappa=1) [PF known]
+moderate_1e4/DPAM1.m    (n=10, m=2, kappa=10000) [PF known]
+progressive_1e6/DPAM1.m    (n=10, m=2, kappa=1000000) [PF known]
+extreme_1e8/DPAM1.m    (n=10, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/DPAM1.m    (n=10, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/DPAM1.m    (n=10, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/DPAM1.m    (n=10, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/DPAM1.m    (n=10, m=2, kappa=1000000) [PF known]
+baseline_1/DG01.m    (n=1, m=2, kappa=1) [PF known]
+moderate_1e4/DG01.m    (n=1, m=2, kappa=10000) [PF known]
+progressive_1e6/DG01.m    (n=1, m=2, kappa=1000000) [PF known]
+extreme_1e8/DG01.m    (n=1, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/DG01.m    (n=1, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/DG01.m    (n=1, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/DG01.m    (n=1, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/DG01.m    (n=1, m=2, kappa=1000000) [PF known]
 baseline_1/Far1.m    (n=2, m=2, kappa=1)
 moderate_1e4/Far1.m    (n=2, m=2, kappa=10000)
 progressive_1e6/Far1.m    (n=2, m=2, kappa=1000000)
@@ -555,110 +539,110 @@ sobol_oscillatory_1e6/FES3.m    (n=10, m=4, kappa=1000000)
 sobol_digit_oscillatory_1e6/FES3.m    (n=10, m=4, kappa=1000000)
 spatial_thermal_9e4/FES3.m    (n=10, m=4, kappa=90000)
 halton_oscillatory_1e6/FES3.m    (n=10, m=4, kappa=1000000)
-baseline_1/IKK1.m    (n=2, m=3, kappa=1)
-moderate_1e4/IKK1.m    (n=2, m=3, kappa=10000)
-progressive_1e6/IKK1.m    (n=2, m=3, kappa=1000000)
-extreme_1e8/IKK1.m    (n=2, m=3, kappa=100000000)
-sobol_oscillatory_1e6/IKK1.m    (n=2, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/IKK1.m    (n=2, m=3, kappa=1000000)
-spatial_thermal_9e4/IKK1.m    (n=2, m=3, kappa=90000)
-halton_oscillatory_1e6/IKK1.m    (n=2, m=3, kappa=1000000)
-baseline_1/Jin1.m    (n=2, m=2, kappa=1)
-moderate_1e4/Jin1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/Jin1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/Jin1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/Jin1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/Jin1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/Jin1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/Jin1.m    (n=2, m=2, kappa=1000000)
-baseline_1/Jin2.m    (n=2, m=2, kappa=1)
-moderate_1e4/Jin2.m    (n=2, m=2, kappa=10000)
-progressive_1e6/Jin2.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/Jin2.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/Jin2.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/Jin2.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/Jin2.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/Jin2.m    (n=2, m=2, kappa=1000000)
-baseline_1/Jin3.m    (n=2, m=2, kappa=1)
-moderate_1e4/Jin3.m    (n=2, m=2, kappa=10000)
-progressive_1e6/Jin3.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/Jin3.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/Jin3.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/Jin3.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/Jin3.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/Jin3.m    (n=2, m=2, kappa=1000000)
-baseline_1/Jin4.m    (n=2, m=2, kappa=1)
-moderate_1e4/Jin4.m    (n=2, m=2, kappa=10000)
-progressive_1e6/Jin4.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/Jin4.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/Jin4.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/Jin4.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/Jin4.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/Jin4.m    (n=2, m=2, kappa=1000000)
-baseline_1/OKA1.m    (n=2, m=2, kappa=1)
-moderate_1e4/OKA1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/OKA1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/OKA1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/OKA1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/OKA1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/OKA1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/OKA1.m    (n=2, m=2, kappa=1000000)
-baseline_1/OKA2.m    (n=3, m=2, kappa=1)
-moderate_1e4/OKA2.m    (n=3, m=2, kappa=10000)
-progressive_1e6/OKA2.m    (n=3, m=2, kappa=1000000)
-extreme_1e8/OKA2.m    (n=3, m=2, kappa=100000000)
-sobol_oscillatory_1e6/OKA2.m    (n=3, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/OKA2.m    (n=3, m=2, kappa=1000000)
-spatial_thermal_9e4/OKA2.m    (n=3, m=2, kappa=90000)
-halton_oscillatory_1e6/OKA2.m    (n=3, m=2, kappa=1000000)
-baseline_1/LRS1.m    (n=2, m=2, kappa=1)
-moderate_1e4/LRS1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/LRS1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/LRS1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/LRS1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/LRS1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/LRS1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/LRS1.m    (n=2, m=2, kappa=1000000)
-baseline_1/IM1.m    (n=2, m=2, kappa=1)
-moderate_1e4/IM1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/IM1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/IM1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/IM1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/IM1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/IM1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/IM1.m    (n=2, m=2, kappa=1000000)
-baseline_1/LE1.m    (n=2, m=2, kappa=1)
-moderate_1e4/LE1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/LE1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/LE1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/LE1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/LE1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/LE1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/LE1.m    (n=2, m=2, kappa=1000000)
-baseline_1/MHHM1.m    (n=1, m=3, kappa=1)
-moderate_1e4/MHHM1.m    (n=1, m=3, kappa=10000)
-progressive_1e6/MHHM1.m    (n=1, m=3, kappa=1000000)
-extreme_1e8/MHHM1.m    (n=1, m=3, kappa=100000000)
-sobol_oscillatory_1e6/MHHM1.m    (n=1, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/MHHM1.m    (n=1, m=3, kappa=1000000)
-spatial_thermal_9e4/MHHM1.m    (n=1, m=3, kappa=90000)
-halton_oscillatory_1e6/MHHM1.m    (n=1, m=3, kappa=1000000)
-baseline_1/MHHM2.m    (n=2, m=3, kappa=1)
-moderate_1e4/MHHM2.m    (n=2, m=3, kappa=10000)
-progressive_1e6/MHHM2.m    (n=2, m=3, kappa=1000000)
-extreme_1e8/MHHM2.m    (n=2, m=3, kappa=100000000)
-sobol_oscillatory_1e6/MHHM2.m    (n=2, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/MHHM2.m    (n=2, m=3, kappa=1000000)
-spatial_thermal_9e4/MHHM2.m    (n=2, m=3, kappa=90000)
-halton_oscillatory_1e6/MHHM2.m    (n=2, m=3, kappa=1000000)
-baseline_1/MLF1.m    (n=1, m=2, kappa=1)
-moderate_1e4/MLF1.m    (n=1, m=2, kappa=10000)
-progressive_1e6/MLF1.m    (n=1, m=2, kappa=1000000)
-extreme_1e8/MLF1.m    (n=1, m=2, kappa=100000000)
-sobol_oscillatory_1e6/MLF1.m    (n=1, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/MLF1.m    (n=1, m=2, kappa=1000000)
-spatial_thermal_9e4/MLF1.m    (n=1, m=2, kappa=90000)
-halton_oscillatory_1e6/MLF1.m    (n=1, m=2, kappa=1000000)
+baseline_1/IKK1.m    (n=2, m=3, kappa=1) [PF known]
+moderate_1e4/IKK1.m    (n=2, m=3, kappa=10000) [PF known]
+progressive_1e6/IKK1.m    (n=2, m=3, kappa=1000000) [PF known]
+extreme_1e8/IKK1.m    (n=2, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/IKK1.m    (n=2, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/IKK1.m    (n=2, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/IKK1.m    (n=2, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/IKK1.m    (n=2, m=3, kappa=1000000) [PF known]
+baseline_1/Jin1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/Jin1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/Jin1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/Jin1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/Jin1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/Jin1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/Jin1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/Jin1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/Jin2.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/Jin2.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/Jin2.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/Jin2.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/Jin2.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/Jin2.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/Jin2.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/Jin2.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/Jin3.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/Jin3.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/Jin3.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/Jin3.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/Jin3.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/Jin3.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/Jin3.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/Jin3.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/Jin4.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/Jin4.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/Jin4.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/Jin4.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/Jin4.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/Jin4.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/Jin4.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/Jin4.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/OKA1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/OKA1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/OKA1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/OKA1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/OKA1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/OKA1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/OKA1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/OKA1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/OKA2.m    (n=3, m=2, kappa=1) [PF known]
+moderate_1e4/OKA2.m    (n=3, m=2, kappa=10000) [PF known]
+progressive_1e6/OKA2.m    (n=3, m=2, kappa=1000000) [PF known]
+extreme_1e8/OKA2.m    (n=3, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/OKA2.m    (n=3, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/OKA2.m    (n=3, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/OKA2.m    (n=3, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/OKA2.m    (n=3, m=2, kappa=1000000) [PF known]
+baseline_1/LRS1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/LRS1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/LRS1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/LRS1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/LRS1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/LRS1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/LRS1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/LRS1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/IM1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/IM1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/IM1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/IM1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/IM1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/IM1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/IM1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/IM1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/LE1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/LE1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/LE1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/LE1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/LE1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/LE1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/LE1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/LE1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/MHHM1.m    (n=1, m=3, kappa=1) [PF known]
+moderate_1e4/MHHM1.m    (n=1, m=3, kappa=10000) [PF known]
+progressive_1e6/MHHM1.m    (n=1, m=3, kappa=1000000) [PF known]
+extreme_1e8/MHHM1.m    (n=1, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/MHHM1.m    (n=1, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/MHHM1.m    (n=1, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/MHHM1.m    (n=1, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/MHHM1.m    (n=1, m=3, kappa=1000000) [PF known]
+baseline_1/MHHM2.m    (n=2, m=3, kappa=1) [PF known]
+moderate_1e4/MHHM2.m    (n=2, m=3, kappa=10000) [PF known]
+progressive_1e6/MHHM2.m    (n=2, m=3, kappa=1000000) [PF known]
+extreme_1e8/MHHM2.m    (n=2, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/MHHM2.m    (n=2, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/MHHM2.m    (n=2, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/MHHM2.m    (n=2, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/MHHM2.m    (n=2, m=3, kappa=1000000) [PF known]
+baseline_1/MLF1.m    (n=1, m=2, kappa=1) [PF known]
+moderate_1e4/MLF1.m    (n=1, m=2, kappa=10000) [PF known]
+progressive_1e6/MLF1.m    (n=1, m=2, kappa=1000000) [PF known]
+extreme_1e8/MLF1.m    (n=1, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/MLF1.m    (n=1, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/MLF1.m    (n=1, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/MLF1.m    (n=1, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/MLF1.m    (n=1, m=2, kappa=1000000) [PF known]
 baseline_1/MLF2.m    (n=2, m=2, kappa=1)
 moderate_1e4/MLF2.m    (n=2, m=2, kappa=10000)
 progressive_1e6/MLF2.m    (n=2, m=2, kappa=1000000)
@@ -683,22 +667,22 @@ sobol_oscillatory_1e6/Sch1.m    (n=1, m=2, kappa=1000000) [PF known]
 sobol_digit_oscillatory_1e6/Sch1.m    (n=1, m=2, kappa=1000000) [PF known]
 spatial_thermal_9e4/Sch1.m    (n=1, m=2, kappa=90000) [PF known]
 halton_oscillatory_1e6/Sch1.m    (n=1, m=2, kappa=1000000) [PF known]
-baseline_1/SP1.m    (n=2, m=2, kappa=1)
-moderate_1e4/SP1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/SP1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/SP1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/SP1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/SP1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/SP1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/SP1.m    (n=2, m=2, kappa=1000000)
-baseline_1/SSFYY1.m    (n=2, m=2, kappa=1)
-moderate_1e4/SSFYY1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/SSFYY1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/SSFYY1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000)
+baseline_1/SP1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/SP1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/SP1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/SP1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/SP1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/SP1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/SP1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/SP1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/SSFYY1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/SSFYY1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/SSFYY1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/SSFYY1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/SSFYY1.m    (n=2, m=2, kappa=1000000) [PF known]
 baseline_1/SSFYY2.m    (n=1, m=2, kappa=1) [PF known]
 moderate_1e4/SSFYY2.m    (n=1, m=2, kappa=10000) [PF known]
 progressive_1e6/SSFYY2.m    (n=1, m=2, kappa=1000000) [PF known]
@@ -707,14 +691,14 @@ sobol_oscillatory_1e6/SSFYY2.m    (n=1, m=2, kappa=1000000) [PF known]
 sobol_digit_oscillatory_1e6/SSFYY2.m    (n=1, m=2, kappa=1000000) [PF known]
 spatial_thermal_9e4/SSFYY2.m    (n=1, m=2, kappa=90000) [PF known]
 halton_oscillatory_1e6/SSFYY2.m    (n=1, m=2, kappa=1000000) [PF known]
-baseline_1/SK1.m    (n=1, m=2, kappa=1)
-moderate_1e4/SK1.m    (n=1, m=2, kappa=10000)
-progressive_1e6/SK1.m    (n=1, m=2, kappa=1000000)
-extreme_1e8/SK1.m    (n=1, m=2, kappa=100000000)
-sobol_oscillatory_1e6/SK1.m    (n=1, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/SK1.m    (n=1, m=2, kappa=1000000)
-spatial_thermal_9e4/SK1.m    (n=1, m=2, kappa=90000)
-halton_oscillatory_1e6/SK1.m    (n=1, m=2, kappa=1000000)
+baseline_1/SK1.m    (n=1, m=2, kappa=1) [PF known]
+moderate_1e4/SK1.m    (n=1, m=2, kappa=10000) [PF known]
+progressive_1e6/SK1.m    (n=1, m=2, kappa=1000000) [PF known]
+extreme_1e8/SK1.m    (n=1, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/SK1.m    (n=1, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/SK1.m    (n=1, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/SK1.m    (n=1, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/SK1.m    (n=1, m=2, kappa=1000000) [PF known]
 baseline_1/SK2.m    (n=4, m=2, kappa=1)
 moderate_1e4/SK2.m    (n=4, m=2, kappa=10000)
 progressive_1e6/SK2.m    (n=4, m=2, kappa=1000000)
@@ -723,54 +707,54 @@ sobol_oscillatory_1e6/SK2.m    (n=4, m=2, kappa=1000000)
 sobol_digit_oscillatory_1e6/SK2.m    (n=4, m=2, kappa=1000000)
 spatial_thermal_9e4/SK2.m    (n=4, m=2, kappa=90000)
 halton_oscillatory_1e6/SK2.m    (n=4, m=2, kappa=1000000)
-baseline_1/TKLY1.m    (n=4, m=2, kappa=1)
-moderate_1e4/TKLY1.m    (n=4, m=2, kappa=10000)
-progressive_1e6/TKLY1.m    (n=4, m=2, kappa=1000000)
-extreme_1e8/TKLY1.m    (n=4, m=2, kappa=100000000)
-sobol_oscillatory_1e6/TKLY1.m    (n=4, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/TKLY1.m    (n=4, m=2, kappa=1000000)
-spatial_thermal_9e4/TKLY1.m    (n=4, m=2, kappa=90000)
-halton_oscillatory_1e6/TKLY1.m    (n=4, m=2, kappa=1000000)
-baseline_1/VU1.m    (n=2, m=2, kappa=1)
-moderate_1e4/VU1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/VU1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/VU1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/VU1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/VU1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/VU1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/VU1.m    (n=2, m=2, kappa=1000000)
-baseline_1/VU2.m    (n=2, m=2, kappa=1)
-moderate_1e4/VU2.m    (n=2, m=2, kappa=10000)
-progressive_1e6/VU2.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/VU2.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/VU2.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/VU2.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/VU2.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/VU2.m    (n=2, m=2, kappa=1000000)
-baseline_1/VFM1.m    (n=2, m=3, kappa=1)
-moderate_1e4/VFM1.m    (n=2, m=3, kappa=10000)
-progressive_1e6/VFM1.m    (n=2, m=3, kappa=1000000)
-extreme_1e8/VFM1.m    (n=2, m=3, kappa=100000000)
-sobol_oscillatory_1e6/VFM1.m    (n=2, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/VFM1.m    (n=2, m=3, kappa=1000000)
-spatial_thermal_9e4/VFM1.m    (n=2, m=3, kappa=90000)
-halton_oscillatory_1e6/VFM1.m    (n=2, m=3, kappa=1000000)
-baseline_1/ZLT1.m    (n=10, m=3, kappa=1)
-moderate_1e4/ZLT1.m    (n=10, m=3, kappa=10000)
-progressive_1e6/ZLT1.m    (n=10, m=3, kappa=1000000)
-extreme_1e8/ZLT1.m    (n=10, m=3, kappa=100000000)
-sobol_oscillatory_1e6/ZLT1.m    (n=10, m=3, kappa=1000000)
-sobol_digit_oscillatory_1e6/ZLT1.m    (n=10, m=3, kappa=1000000)
-spatial_thermal_9e4/ZLT1.m    (n=10, m=3, kappa=90000)
-halton_oscillatory_1e6/ZLT1.m    (n=10, m=3, kappa=1000000)
-baseline_1/CL1.m    (n=4, m=2, kappa=1)
-moderate_1e4/CL1.m    (n=4, m=2, kappa=10000)
-progressive_1e6/CL1.m    (n=4, m=2, kappa=1000000)
-extreme_1e8/CL1.m    (n=4, m=2, kappa=100000000)
-sobol_oscillatory_1e6/CL1.m    (n=4, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/CL1.m    (n=4, m=2, kappa=1000000)
-spatial_thermal_9e4/CL1.m    (n=4, m=2, kappa=90000)
-halton_oscillatory_1e6/CL1.m    (n=4, m=2, kappa=1000000)
+baseline_1/TKLY1.m    (n=4, m=2, kappa=1) [PF known]
+moderate_1e4/TKLY1.m    (n=4, m=2, kappa=10000) [PF known]
+progressive_1e6/TKLY1.m    (n=4, m=2, kappa=1000000) [PF known]
+extreme_1e8/TKLY1.m    (n=4, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/TKLY1.m    (n=4, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/TKLY1.m    (n=4, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/TKLY1.m    (n=4, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/TKLY1.m    (n=4, m=2, kappa=1000000) [PF known]
+baseline_1/VU1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/VU1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/VU1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/VU1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/VU1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/VU1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/VU1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/VU1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/VU2.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/VU2.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/VU2.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/VU2.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/VU2.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/VU2.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/VU2.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/VU2.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/VFM1.m    (n=2, m=3, kappa=1) [PF known]
+moderate_1e4/VFM1.m    (n=2, m=3, kappa=10000) [PF known]
+progressive_1e6/VFM1.m    (n=2, m=3, kappa=1000000) [PF known]
+extreme_1e8/VFM1.m    (n=2, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/VFM1.m    (n=2, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/VFM1.m    (n=2, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/VFM1.m    (n=2, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/VFM1.m    (n=2, m=3, kappa=1000000) [PF known]
+baseline_1/ZLT1.m    (n=10, m=3, kappa=1) [PF known]
+moderate_1e4/ZLT1.m    (n=10, m=3, kappa=10000) [PF known]
+progressive_1e6/ZLT1.m    (n=10, m=3, kappa=1000000) [PF known]
+extreme_1e8/ZLT1.m    (n=10, m=3, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/ZLT1.m    (n=10, m=3, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/ZLT1.m    (n=10, m=3, kappa=1000000) [PF known]
+spatial_thermal_9e4/ZLT1.m    (n=10, m=3, kappa=90000) [PF known]
+halton_oscillatory_1e6/ZLT1.m    (n=10, m=3, kappa=1000000) [PF known]
+baseline_1/CL1.m    (n=4, m=2, kappa=1) [PF known]
+moderate_1e4/CL1.m    (n=4, m=2, kappa=10000) [PF known]
+progressive_1e6/CL1.m    (n=4, m=2, kappa=1000000) [PF known]
+extreme_1e8/CL1.m    (n=4, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/CL1.m    (n=4, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/CL1.m    (n=4, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/CL1.m    (n=4, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/CL1.m    (n=4, m=2, kappa=1000000) [PF known]
 baseline_1/CAM1.m    (n=2, m=2, kappa=1) [PF known]
 moderate_1e4/CAM1.m    (n=2, m=2, kappa=10000) [PF known]
 progressive_1e6/CAM1.m    (n=2, m=2, kappa=1000000) [PF known]
@@ -779,38 +763,38 @@ sobol_oscillatory_1e6/CAM1.m    (n=2, m=2, kappa=1000000) [PF known]
 sobol_digit_oscillatory_1e6/CAM1.m    (n=2, m=2, kappa=1000000) [PF known]
 spatial_thermal_9e4/CAM1.m    (n=2, m=2, kappa=90000) [PF known]
 halton_oscillatory_1e6/CAM1.m    (n=2, m=2, kappa=1000000) [PF known]
-baseline_1/CAM2.m    (n=2, m=2, kappa=1)
-moderate_1e4/CAM2.m    (n=2, m=2, kappa=10000)
-progressive_1e6/CAM2.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/CAM2.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/CAM2.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/CAM2.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/CAM2.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/CAM2.m    (n=2, m=2, kappa=1000000)
-baseline_1/lovison1.m    (n=2, m=2, kappa=1)
-moderate_1e4/lovison1.m    (n=2, m=2, kappa=10000)
-progressive_1e6/lovison1.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/lovison1.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/lovison1.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/lovison1.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/lovison1.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/lovison1.m    (n=2, m=2, kappa=1000000)
-baseline_1/lovison2.m    (n=2, m=2, kappa=1)
-moderate_1e4/lovison2.m    (n=2, m=2, kappa=10000)
-progressive_1e6/lovison2.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/lovison2.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/lovison2.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/lovison2.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/lovison2.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/lovison2.m    (n=2, m=2, kappa=1000000)
-baseline_1/lovison3.m    (n=2, m=2, kappa=1)
-moderate_1e4/lovison3.m    (n=2, m=2, kappa=10000)
-progressive_1e6/lovison3.m    (n=2, m=2, kappa=1000000)
-extreme_1e8/lovison3.m    (n=2, m=2, kappa=100000000)
-sobol_oscillatory_1e6/lovison3.m    (n=2, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/lovison3.m    (n=2, m=2, kappa=1000000)
-spatial_thermal_9e4/lovison3.m    (n=2, m=2, kappa=90000)
-halton_oscillatory_1e6/lovison3.m    (n=2, m=2, kappa=1000000)
+baseline_1/CAM2.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/CAM2.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/CAM2.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/CAM2.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/CAM2.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/CAM2.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/CAM2.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/CAM2.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/lovison1.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/lovison1.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/lovison1.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/lovison1.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/lovison1.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/lovison1.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/lovison1.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/lovison1.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/lovison2.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/lovison2.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/lovison2.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/lovison2.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/lovison2.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/lovison2.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/lovison2.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/lovison2.m    (n=2, m=2, kappa=1000000) [PF known]
+baseline_1/lovison3.m    (n=2, m=2, kappa=1) [PF known]
+moderate_1e4/lovison3.m    (n=2, m=2, kappa=10000) [PF known]
+progressive_1e6/lovison3.m    (n=2, m=2, kappa=1000000) [PF known]
+extreme_1e8/lovison3.m    (n=2, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/lovison3.m    (n=2, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/lovison3.m    (n=2, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/lovison3.m    (n=2, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/lovison3.m    (n=2, m=2, kappa=1000000) [PF known]
 baseline_1/lovison4.m    (n=2, m=2, kappa=1)
 moderate_1e4/lovison4.m    (n=2, m=2, kappa=10000)
 progressive_1e6/lovison4.m    (n=2, m=2, kappa=1000000)
@@ -835,14 +819,14 @@ sobol_oscillatory_1e6/lovison6.m    (n=3, m=3, kappa=1000000)
 sobol_digit_oscillatory_1e6/lovison6.m    (n=3, m=3, kappa=1000000)
 spatial_thermal_9e4/lovison6.m    (n=3, m=3, kappa=90000)
 halton_oscillatory_1e6/lovison6.m    (n=3, m=3, kappa=1000000)
-baseline_1/L1ZDT4.m    (n=10, m=2, kappa=1)
-moderate_1e4/L1ZDT4.m    (n=10, m=2, kappa=10000)
-progressive_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000)
-extreme_1e8/L1ZDT4.m    (n=10, m=2, kappa=100000000)
-sobol_oscillatory_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000)
-sobol_digit_oscillatory_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000)
-spatial_thermal_9e4/L1ZDT4.m    (n=10, m=2, kappa=90000)
-halton_oscillatory_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000)
+baseline_1/L1ZDT4.m    (n=10, m=2, kappa=1) [PF known]
+moderate_1e4/L1ZDT4.m    (n=10, m=2, kappa=10000) [PF known]
+progressive_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000) [PF known]
+extreme_1e8/L1ZDT4.m    (n=10, m=2, kappa=100000000) [PF known]
+sobol_oscillatory_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000) [PF known]
+sobol_digit_oscillatory_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000) [PF known]
+spatial_thermal_9e4/L1ZDT4.m    (n=10, m=2, kappa=90000) [PF known]
+halton_oscillatory_1e6/L1ZDT4.m    (n=10, m=2, kappa=1000000) [PF known]
 baseline_1/L2ZDT1.m    (n=30, m=2, kappa=1)
 moderate_1e4/L2ZDT1.m    (n=30, m=2, kappa=10000)
 progressive_1e6/L2ZDT1.m    (n=30, m=2, kappa=1000000)

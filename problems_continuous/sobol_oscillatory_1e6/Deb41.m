@@ -10,11 +10,11 @@ function varargout = Deb41(varargin)
 %
 % Pareto information:
 %   Pareto front: KNOWN (convex)
-%   PF expression: f2 = 0.705688/f1, f1 in [0.1,1]
+%   PF expression: f2 = 0.7056877853122911/f1, f1 in [0.1,1]
 %   Ideal point: [0.1 0.705688]
 %   Nadir point: [1 7.05688]
-%   Pareto set: x1 in [0.1,1], x2 ~= 0.200012
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   Pareto set: x1 in [0.1,1], x2 = 0.200011772590554 (approximately)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = Deb41(x)            % Evaluate objectives at point x (nD vector)
@@ -23,8 +23,8 @@ function varargout = Deb41(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -50,15 +50,17 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'convex';
-    info.pf_expression = 'f2 = 0.705688/f1, f1 in [0.1,1]';
+    info.pf_expression = 'f2 = 0.7056877853122911/f1, f1 in [0.1,1]';
     info.pareto_set_known = true;
-    info.ps_expression = 'x1 in [0.1,1], x2 ~= 0.200012';
+    info.ps_expression = 'x1 in [0.1,1], x2 = 0.200011772590554 (approximately)';
     info.ideal_point = [0.1;0.7056877853122911];
     info.nadir_point = [1;7.056877853122911];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;7.762565638435202];
-    info.pareto_note = 'Deb41: Convex PF, f2 = g(x2)/x1 with global minimum g ~= 0.705688 at x2 ~= 0.200012 (local minimum g = 1.2 at x2 = 0.6). Ref: Deb (1999).';
+    info.pareto_note = 'Deb41: Convex PF, f2 = g(x2)/x1 with global minimum g = 0.7056878 at x2 = 0.2000118, both rounded (local minimum g = 1.2 near x2 = 0.6). Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -80,6 +82,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -106,7 +111,7 @@ function f = Deb41_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

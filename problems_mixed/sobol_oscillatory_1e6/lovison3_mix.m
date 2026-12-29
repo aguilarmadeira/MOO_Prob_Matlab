@@ -14,11 +14,16 @@ function varargout = lovison3_mix(varargin)
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
 %
+% Pareto front of this mixed problem: KNOWN (disconnected). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: partly in this problem.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = lovison3_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = lovison3_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = lovison3_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -73,13 +78,19 @@ PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
 PB.x_anchor = x_anchor; PB.centre_knots = centre_knots;
 PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'disconnected';
+PB.pf_expression = 'f1 = x1^2 + x2^2, f2 = (x1-6)^2 - (x2+0.3)^2, with x1 and x2 in the Pareto set (20 arcs, one for each row of MIXED_FRONTS.csv)';
+PB.ps_expression = 'x2 = v, x1 between from and to, for the 20 rows of MIXED_FRONTS.csv (original coordinates)';
+PB.ideal_point = [0;-18.49];
+PB.nadir_point = [52;35.91];
+PB.reference_point_default = [57.2;41.35];
+PB.continuous_front = 'part';
+PB.pareto_note = 'lovison3_mix: x2 takes only the values of the file; for each one the points that no other point of the mixed problem dominates form intervals of x1 whose ends are roots of equations of degree 2. In MIXED_FRONTS.csv, from_included and to_included say which ends of the arcs belong to the set.';
 PB.core = @(xh) lovison3_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -164,9 +175,36 @@ xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.u
 xh(2) = check_K(xr{2}, PB.K2_labels, PB.K2_embed, 'x2');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 2, error('lovison3_mix: the point must have 2 numbers.'); end
+xr = cell(1, 2);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('lovison3_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('lovison3_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('lovison3_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('lovison3_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -186,8 +224,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('lovison3_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('lovison3_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -217,7 +255,9 @@ function f = lovison3_orig(x)
 % LOVISON3 function
 %
 %   As described by A. Lovison in "A synthetic approach to multiobjective
-%   optimization", arxiv Item: http://arxiv.org/abs/1002.0093.
+%   optimization", http://arxiv.org/abs/1002.0093v1. Published as "Singular
+%   Continuation: Generating Piecewise Linear Approximations to Pareto Sets via
+%   Global Analysis", SIAM J. Optim. 21(2): 463-490, 2011.
 %
 %   Example 3.
 %
@@ -227,7 +267,7 @@ function f = lovison3_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

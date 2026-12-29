@@ -17,8 +17,12 @@ function varargout = L2ZDT6(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 1000000
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (point)
+%   PF expression: f1 = 0, f2 = 1
+%   Ideal point: [0 1]
+%   Nadir point: [0 1]
+%   Pareto set: x_i = 0 for i = 1..n
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = L2ZDT6(x)            % Evaluate objectives at point x (nD vector)
@@ -27,8 +31,8 @@ function varargout = L2ZDT6(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 10;
 mloc = 2;
@@ -52,17 +56,19 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'point';
+    info.pf_expression = 'f1 = 0, f2 = 1';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x_i = 0 for i = 1..n';
+    info.ideal_point = [0;1];
+    info.nadir_point = [0;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'L2ZDT6: ZDT6 functions of the linked variables y = M*x, f1 = y1^2. PF not documented; it is not that of ZDT6, whose only point reached inside the box is (0,1). Ref: Deb et al. (2006).';
+    info.reference_point_default = [];  % No default reference point given.
+    info.pareto_note = 'L2ZDT6: ZDT6 functions of the linked variables y = M*x, f1 = y1^2. PF: the single point (0,1), reached only at x = 0, so the objectives do not conflict. The ideal and nadir points are equal: do not divide by their difference. No reference point is given. Ref: Deb et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -85,6 +91,9 @@ x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 10 components.');
 end
+if any(isnan(x))
+    error('Input x contains NaN.');
+end
 range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
@@ -102,7 +111,7 @@ function f = L2ZDT6_orig(x)
 % L2ZDT6 function
 %
 %   As described by K. Deb and A. Sinha and S. Kukkonen in "Multi-objective
-%   test problems, linkages, and evolutionary methodologies", GECCO'06}: 
+%   test problems, linkages, and evolutionary methodologies", GECCO'06: 
 %   Proceedings of the 8th Annual Conference on Genetic and Evolutionary 
 %   Computation, 1141-1148, 2006.
 %
@@ -114,7 +123,7 @@ function f = L2ZDT6_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

@@ -2,7 +2,7 @@ function f = L2ZDT6(x)
 % L2ZDT6 function
 %
 %   As described by K. Deb and A. Sinha and S. Kukkonen in "Multi-objective
-%   test problems, linkages, and evolutionary methodologies", GECCO'06}: 
+%   test problems, linkages, and evolutionary methodologies", GECCO'06: 
 %   Proceedings of the 8th Annual Conference on Genetic and Evolutionary 
 %   Computation, 1141-1148, 2006.
 %
@@ -14,7 +14,7 @@ function f = L2ZDT6(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

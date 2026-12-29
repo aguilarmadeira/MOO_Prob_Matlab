@@ -5,7 +5,7 @@ This repository is dual-licensed.
 | Component     | License        | Applies to  |
 | ------------- | -------------- | ----------- |
 | Source code   | MIT            | `.m` files  |
-| Documentation | CC-BY 4.0      | `.md` files |
+| Documentation and data | CC-BY 4.0 | `.md`, `.csv`, `.txt` and `.cff` files |
 
 ---
 
@@ -33,9 +33,9 @@ SOFTWARE.
 
 ---
 
-## Creative Commons Attribution 4.0 International (documentation, `.md` files)
+## Creative Commons Attribution 4.0 International (documentation and data: `.md`, `.csv`, `.txt` and `.cff` files)
 
-The documentation in this repository is licensed under the Creative Commons
+The documentation and the data files in this repository are licensed under the Creative Commons
 Attribution 4.0 International License (CC-BY 4.0).
 
 You are free to share and adapt the material for any purpose, even

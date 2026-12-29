@@ -15,11 +15,16 @@ function varargout = OKA2_mix(varargin)
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
 %
+% Pareto front of this mixed problem: KNOWN (disconnected). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: partly in this problem.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = OKA2_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = OKA2_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = OKA2_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -92,13 +97,19 @@ PB.x_anchor = x_anchor; PB.centre_knots = centre_knots;
 PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
 PB.D3_vals = D3_vals; PB.D3_orig = D3_orig;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'disconnected';
+PB.pf_expression = 'f1 = x1, f2 = 1 - (f1+pi)^2/(4*pi^2) + abs(x2 - 5*cos(x1))^(1/3) + abs(x3 - 5*sin(x1))^(1/3), on the Pareto set (20 rows of MIXED_FRONTS.csv)';
+PB.ps_expression = 'x2 and x3 given, x1 between from and to, for the 20 rows of MIXED_FRONTS.csv (original coordinates)';
+PB.ideal_point = [-3.141592653589793;0];
+PB.nadir_point = [3.141592653589793;1];
+PB.reference_point_default = [3.769911184307753;1.1];
+PB.continuous_front = 'part';
+PB.pareto_note = 'OKA2_mix: For each f1, f2 is smallest at one of the values of the discrete variables, which gives an explicit function of f1; the front is where that function is smaller than at every smaller f1. The ends of the arcs were computed numerically. Next to the points where a cube-root term vanishes f2 is very sensitive to x1 (1e-15 in x1 gives 1e-5 in f2). The limits of the box are rounded, which also leaves about 1e-5 in f2 at x1 = -pi and x1 = pi; the ideal, nadir and reference points and the hypervolume are those of the exact formula. Rows with from = to are single points. In MIXED_FRONTS.csv, from_included and to_included say which ends of the arcs belong to the set.';
 PB.core = @(xh) OKA2_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -189,9 +200,37 @@ xh(2) = check_K(xr{2}, PB.K2_labels, PB.K2_embed, 'x2');
 xh(3) = from_grid(xr{3}, PB.D3_vals, PB.D3_orig, 'x3');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 3, error('OKA2_mix: the point must have 3 numbers.'); end
+xr = cell(1, 3);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_orig, 'x3'));
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('OKA2_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('OKA2_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('OKA2_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('OKA2_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -211,8 +250,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('OKA2_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('OKA2_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -251,7 +290,7 @@ function f = OKA2_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

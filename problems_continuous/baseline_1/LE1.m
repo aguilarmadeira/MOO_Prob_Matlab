@@ -9,8 +9,12 @@ function varargout = LE1(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 1
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (concave)
+%   PF expression: f1^4 + f2^2 = sqrt(1/2), f1 in [0,2^(-1/8)]
+%   Ideal point: [0 0]
+%   Nadir point: [0.917004 0.840896]
+%   Pareto set: x1 = x2 = t, t in [0,0.5]
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = LE1(x)            % Evaluate objectives at point x (nD vector)
@@ -19,8 +23,8 @@ function varargout = LE1(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -44,17 +48,19 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'concave';
+    info.pf_expression = 'f1^4 + f2^2 = sqrt(1/2), f1 in [0,2^(-1/8)]';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x1 = x2 = t, t in [0,0.5]';
+    info.ideal_point = [0;0];
+    info.nadir_point = [0.9170040432046712;0.8408964152537146];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'LE1: No analytical PF documented. Ref: Huband et al. (2006).';
+    info.reference_point_default = [1.008704447525138;0.924986056779086];
+    info.pareto_note = 'LE1: f1 and f2 are increasing functions of the distances to (0,0) and to (0.5,0.5). Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -76,6 +82,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -102,7 +111,7 @@ function f = LE1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

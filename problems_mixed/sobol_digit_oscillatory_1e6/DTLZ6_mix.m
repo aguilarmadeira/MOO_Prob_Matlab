@@ -29,11 +29,15 @@ function varargout = DTLZ6_mix(varargin)
 %   x21  D sorted nonuniform grid [0,...,1], 69 values
 %   x22  C [0,456578.007133] -> orig [0,1]
 %
+% Pareto front of this mixed problem: KNOWN (disconnected). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: partly in this problem.
+%
 % Usage:
 %   PB = DTLZ6_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = DTLZ6_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = DTLZ6_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -350,10 +354,16 @@ PB.D21_vals = D21_vals;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
 PB.pf_type = 'disconnected';
-PB.ideal_point = [0;0;2.614008731003155];
-PB.nadir_point = [0.8594008566919814;0.8594008566919814;6];
+PB.pf_expression = 'f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 in [0,0.251411836088917] U (0.631626530700061,0.859400856644724], f2 any of the 62 values of x2 at which t*(1 + sin(3*pi*t)) is larger than at all the smaller values of x2';
+PB.ps_expression = 'x1 in [0,0.251411836088917] U (0.631626530700061,0.859400856644724], x2 as f2 in pf_expression (the values are in MIXED_FRONTS.csv), x_i = 0 for i = m..n';
+PB.ideal_point = [0;0;2.618805887958243];
+PB.nadir_point = [0.859400856644724;0.8704308412096201;6];
+PB.reference_point_default = [0.94534094236118;0.94534094236118;6.6];
+PB.continuous_front = 'part';
+PB.pareto_note = 'DTLZ6_mix: A few of the values of x2 are not in the continuous Pareto set, because the values that dominate them there are not available here. In MIXED_FRONTS.csv, from_included and to_included say which ends of the arcs belong to the set.';
 PB.core = @(xh) DTLZ6_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -423,9 +433,50 @@ tmp = check_C(xr{22}, PB.lb_C_work(22), PB.ub_C_work(22), 'x22');
 xh(22) = map_C_to_orig(tmp, PB.lb_C_work(22), PB.ub_C_work(22), PB.lb_orig(22), PB.ub_orig(22));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 22, error('DTLZ6_mix: the point must have 22 numbers.'); end
+xr = cell(1, 22);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = (xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+xr{5} = PB.D5_vals(level_of(xo(5), PB.D5_vals, 'x5'));
+xr{6} = PB.K6_labels{level_of(xo(6), PB.K6_embed, 'x6')};
+t = (xo(7) - PB.lb_orig(7))/(PB.ub_orig(7) - PB.lb_orig(7)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{7} = PB.lb_C_work(7) + t*(PB.ub_C_work(7) - PB.lb_C_work(7)); if t == 1, xr{7} = PB.ub_C_work(7); end
+xr{8} = PB.K8_labels{level_of(xo(8), PB.K8_embed, 'x8')};
+xr{9} = PB.D9_vals(level_of(xo(9), PB.D9_vals, 'x9'));
+t = (xo(10) - PB.lb_orig(10))/(PB.ub_orig(10) - PB.lb_orig(10)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{10} = PB.lb_C_work(10) + t*(PB.ub_C_work(10) - PB.lb_C_work(10)); if t == 1, xr{10} = PB.ub_C_work(10); end
+xr{11} = PB.D11_vals(level_of(xo(11), PB.D11_vals, 'x11'));
+xr{12} = PB.K12_labels{level_of(xo(12), PB.K12_embed, 'x12')};
+t = (xo(13) - PB.lb_orig(13))/(PB.ub_orig(13) - PB.lb_orig(13)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{13} = PB.lb_C_work(13) + t*(PB.ub_C_work(13) - PB.lb_C_work(13)); if t == 1, xr{13} = PB.ub_C_work(13); end
+xr{14} = PB.K14_labels{level_of(xo(14), PB.K14_embed, 'x14')};
+xr{15} = PB.D15_vals(level_of(xo(15), PB.D15_vals, 'x15'));
+t = (xo(16) - PB.lb_orig(16))/(PB.ub_orig(16) - PB.lb_orig(16)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{16} = PB.lb_C_work(16) + t*(PB.ub_C_work(16) - PB.lb_C_work(16)); if t == 1, xr{16} = PB.ub_C_work(16); end
+xr{17} = PB.D17_vals(level_of(xo(17), PB.D17_vals, 'x17'));
+xr{18} = PB.K18_labels{level_of(xo(18), PB.K18_embed, 'x18')};
+t = (xo(19) - PB.lb_orig(19))/(PB.ub_orig(19) - PB.lb_orig(19)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{19} = PB.lb_C_work(19) + t*(PB.ub_C_work(19) - PB.lb_C_work(19)); if t == 1, xr{19} = PB.ub_C_work(19); end
+xr{20} = PB.K20_labels{level_of(xo(20), PB.K20_embed, 'x20')};
+xr{21} = PB.D21_vals(level_of(xo(21), PB.D21_vals, 'x21'));
+t = (xo(22) - PB.lb_orig(22))/(PB.ub_orig(22) - PB.lb_orig(22)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{22} = PB.lb_C_work(22) + t*(PB.ub_C_work(22) - PB.lb_C_work(22)); if t == 1, xr{22} = PB.ub_C_work(22); end
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('DTLZ6_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DTLZ6_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DTLZ6_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('DTLZ6_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -444,8 +495,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DTLZ6_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DTLZ6_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -483,7 +534,7 @@ function f = DTLZ6_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

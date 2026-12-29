@@ -9,8 +9,12 @@ function varargout = CAM2(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 4.641588833612778
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (convex)
+%   PF expression: f2 = 0.3441713053163959/f1, f1 in [0.1,1]
+%   Ideal point: [0.1 0.344171]
+%   Nadir point: [1 3.44171]
+%   Pareto set: x1 in [0.1,1], x2 = 0.8999971510767141
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = CAM2(x)            % Evaluate objectives at point x (nD vector)
@@ -19,8 +23,8 @@ function varargout = CAM2(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -44,17 +48,19 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'convex';
+    info.pf_expression = 'f2 = 0.3441713053163959/f1, f1 in [0.1,1]';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x1 in [0.1,1], x2 = 0.8999971510767141';
+    info.ideal_point = [0.1;0.3441713053163959];
+    info.nadir_point = [1;3.441713053163959];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'CAM2: No analytical PF documented. Ref: Deb (1999).';
+    info.reference_point_default = [1.09;3.751467227948716];
+    info.pareto_note = 'CAM2: f2 = g(x2)/x1, with the global minimum of the numerator; both numbers are rounded. Ref: Custodio & Madeira (2018), adapted from Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -77,6 +83,9 @@ x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
 end
+if any(isnan(x))
+    error('Input x contains NaN.');
+end
 range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
@@ -93,7 +102,10 @@ end  % main wrapper function
 function f = CAM2_orig(x)
 %###############################################################################
 %
-%   As described by K. Deb in "Multi-objective Genetic Algorithms: Problem
+%   As described by A. L. Custódio and J. F. A. Madeira in "MultiGLODS: Global
+%   and Local Multiobjective Optimization using Direct Search", Journal of
+%   Global Optimization 72(2): 323-345, 2018, Section 4.1. Adapted from
+%   Section 4.1 of K. Deb, "Multi-objective Genetic Algorithms: Problem
 %   Difficulties and Construction of Test Problems", Evolutionary Computation 
 %   7(3): 205-230, 1999.
 %
@@ -102,7 +114,7 @@ function f = CAM2_orig(x)
 %   J. F. A. Madeira
 %   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in February 24, 2021.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 7, 2025

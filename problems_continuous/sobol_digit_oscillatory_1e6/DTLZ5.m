@@ -24,7 +24,7 @@ function varargout = DTLZ5(varargin)
 %   Ideal point: [0 0 0]
 %   Nadir point: [0.707107 0.707107 1]
 %   Pareto set: x_i = 0 for i = m..n, x_1 in [0,1], x_2 arbitrary (theta_2 = pi/4 when g = 0)
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = DTLZ5(x)            % Evaluate objectives at point x (nD vector)
@@ -33,8 +33,8 @@ function varargout = DTLZ5(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 12;
 mloc = 3;
@@ -69,6 +69,8 @@ if nargin == 0
     info.reference_point_default = [1.1;1.1;1.1];
     info.pareto_note = 'DTLZ5 (m=3): Degenerate PF (curve on sphere). g = sum(x_i^0.1), so the optimum is at x_i = 0, not 0.5. Numbering of the CEC 2002 paper; this is DTLZ6 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -90,6 +92,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 12 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -116,7 +121,7 @@ function f = DTLZ5_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

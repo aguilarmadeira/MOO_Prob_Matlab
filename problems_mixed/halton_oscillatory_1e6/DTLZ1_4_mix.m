@@ -19,11 +19,15 @@ function varargout = DTLZ1_4_mix(varargin)
 % x_anchor was moved with them. The reachable original points, hence the Pareto front, are unchanged.
 % The ranges listed above for D are those of the original grid.
 %
+% Pareto front of this mixed problem: KNOWN (simplex). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: partly in this problem.
+%
 % Usage:
 %   PB = DTLZ1_4_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = DTLZ1_4_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = DTLZ1_4_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -147,10 +151,16 @@ PB.K6_labels = K6_labels; PB.K6_embed = K6_embed;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
 PB.pf_type = 'simplex';
+PB.pf_expression = 'sum(f_i) = 0.5, f_i >= 0, only the points that the values of x2 and x3 give';
+PB.ps_expression = 'x1 in [0,1], x2 and x3 any of the values of the file, x_i = 0.5 for i = m..n';
 PB.ideal_point = [0;0;0;0];
 PB.nadir_point = [0.5;0.5;0.5;0.5];
+PB.reference_point_default = [0.6;0.6;0.6;0.6];
+PB.continuous_front = 'part';
+PB.pareto_note = 'DTLZ1_4_mix: The front is a union of slices of the continuous one, one for each value of x2 and x3. The ideal and nadir points are the same.';
 PB.core = @(xh) DTLZ1_4_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -247,9 +257,43 @@ tmp = check_C(xr{7}, PB.lb_C_work(7), PB.ub_C_work(7), 'x7');
 xh(7) = map_C_to_orig(tmp, PB.lb_C_work(7), PB.ub_C_work(7), PB.lb_orig(7), PB.ub_orig(7), PB.centre_knots(7));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 7, error('DTLZ1_4_mix: the point must have 7 numbers.'); end
+xr = cell(1, 7);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = centre_shift_inverse((xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)), PB.centre_knots(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+xr{5} = PB.D5_vals(level_of(xo(5), PB.D5_orig, 'x5'));
+xr{6} = PB.K6_labels{level_of(xo(6), PB.K6_embed, 'x6')};
+t = centre_shift_inverse((xo(7) - PB.lb_orig(7))/(PB.ub_orig(7) - PB.lb_orig(7)), PB.centre_knots(7)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{7} = PB.lb_C_work(7) + t*(PB.ub_C_work(7) - PB.lb_C_work(7)); if t == 1, xr{7} = PB.ub_C_work(7); end
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('DTLZ1_4_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DTLZ1_4_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DTLZ1_4_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('DTLZ1_4_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -269,8 +313,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DTLZ1_4_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DTLZ1_4_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -307,10 +351,10 @@ function f = DTLZ1_4_orig(x)
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
-%   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   J. F. A. Madeira
+%   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in June 1, 2010.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 16, 2025
@@ -322,7 +366,7 @@ function f = DTLZ1_4_orig(x)
 %###############################################################################
 %
 % Problem characteristics:
-% - Number of variables: n >= 4 (recommended n = 13, i.e., k = 10)
+% - Number of variables: n >= 4 (n = 7 in this collection, i.e., k = 4)
 % - Number of objectives: M = 4 (fixed)
 %   Bounds: x1 in [0,1], x2 in [0,1], x3 in [0,1], x4 in [0,1], x5 in [0,1], x6 in [0,1], x7 in [0,1]
 %
@@ -352,7 +396,7 @@ for i = M:n
 end
 gx = 100 * (k + sum_term);
 % Alternative vectorized implementation:
-% gx = 100 * (k + sum((x(M:n) - 0.5).^2));
+% gx = 100 * (k + sum((x(M:n) - 0.5).^2 - cos(20*pi*(x(M:n) - 0.5))));
 % Calculate objectives
 % f1
 prod_term = 1;

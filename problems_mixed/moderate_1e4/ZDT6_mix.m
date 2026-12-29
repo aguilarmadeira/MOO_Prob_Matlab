@@ -17,11 +17,15 @@ function varargout = ZDT6_mix(varargin)
 %   x9   D sorted nonuniform grid [0,...,1], 93 values
 %   x10  C [0,100] -> orig [0,1]
 %
+% Pareto front of this mixed problem: KNOWN (concave). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+%
 % Usage:
 %   PB = ZDT6_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = ZDT6_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = ZDT6_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -193,10 +197,17 @@ PB.D9_vals = D9_vals;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
 PB.pf_type = 'concave';
-PB.ideal_point = [];
+PB.pf_expression = 'f2 = 1 - f1^2, f1 in [f1_min, 1]';
+PB.ps_expression = 'x1 in [0,1], x_i = 0 for i = 2..n';
+PB.ideal_point = [0.2807753188153697;0];
 PB.nadir_point = [1;0.9211652203441275];
+PB.reference_point_default = [1.1;1.1];
+PB.f1_min_approx = 0.2807753188153698;
+PB.continuous_front = 'whole';
+PB.pareto_note = 'ZDT6_mix: The front of the continuous problem is wholly in this one, so it is also its front. Concave PF, non-uniform density. The smallest f1, f1_min, was computed numerically; it is also in PB.f1_min_approx. Ref: Zitzler et al. (2000).';
 PB.core = @(xh) ZDT6_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -250,9 +261,34 @@ tmp = check_C(xr{10}, PB.lb_C_work(10), PB.ub_C_work(10), 'x10');
 xh(10) = map_C_to_orig(tmp, PB.lb_C_work(10), PB.ub_C_work(10), PB.lb_orig(10), PB.ub_orig(10));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 10, error('ZDT6_mix: the point must have 10 numbers.'); end
+xr = cell(1, 10);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = (xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+xr{5} = PB.D5_vals(level_of(xo(5), PB.D5_vals, 'x5'));
+xr{6} = PB.K6_labels{level_of(xo(6), PB.K6_embed, 'x6')};
+t = (xo(7) - PB.lb_orig(7))/(PB.ub_orig(7) - PB.lb_orig(7)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{7} = PB.lb_C_work(7) + t*(PB.ub_C_work(7) - PB.lb_C_work(7)); if t == 1, xr{7} = PB.ub_C_work(7); end
+xr{8} = PB.K8_labels{level_of(xo(8), PB.K8_embed, 'x8')};
+xr{9} = PB.D9_vals(level_of(xo(9), PB.D9_vals, 'x9'));
+t = (xo(10) - PB.lb_orig(10))/(PB.ub_orig(10) - PB.lb_orig(10)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{10} = PB.lb_C_work(10) + t*(PB.ub_C_work(10) - PB.lb_C_work(10)); if t == 1, xr{10} = PB.ub_C_work(10); end
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('ZDT6_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('ZDT6_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('ZDT6_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('ZDT6_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -271,8 +307,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('ZDT6_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('ZDT6_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -310,7 +346,7 @@ function f = ZDT6_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

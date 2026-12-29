@@ -9,11 +9,16 @@ function varargout = Jin2_mix(varargin)
 %   x1   C [0,1] -> orig [0,1]
 %   x2   K labels {k2_1,...,k2_80}, 80 levels, permuted embedding in [0,1]
 %
+% Pareto front of this mixed problem: KNOWN (convex). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = Jin2_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = Jin2_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = Jin2_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -66,13 +71,19 @@ PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
 PB.x_anchor = x_anchor;
 PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'convex';
+PB.pf_expression = 'f2 = 1 - sqrt(f1), f1 in [0,1]';
+PB.ps_expression = 'x1 in [0,1], x2 = 0';
+PB.ideal_point = [0;0];
+PB.nadir_point = [1;1];
+PB.reference_point_default = [1.1;1.1];
+PB.continuous_front = 'whole';
+PB.pareto_note = 'Jin2_mix: The front of the continuous problem is wholly in this one, so it is also its front. The front is at x2 = 0, where g = 1. Ref: Jin et al. (2001).';
 PB.core = @(xh) Jin2_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -115,9 +126,23 @@ xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.u
 xh(2) = check_K(xr{2}, PB.K2_labels, PB.K2_embed, 'x2');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 2, error('Jin2_mix: the point must have 2 numbers.'); end
+xr = cell(1, 2);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('Jin2_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('Jin2_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('Jin2_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('Jin2_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -136,8 +161,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('Jin2_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('Jin2_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -176,7 +201,7 @@ function f = Jin2_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

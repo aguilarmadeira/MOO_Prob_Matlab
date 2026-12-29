@@ -1,7 +1,10 @@
 function f = CAM2(x)
 %###############################################################################
 %
-%   As described by K. Deb in "Multi-objective Genetic Algorithms: Problem
+%   As described by A. L. Custódio and J. F. A. Madeira in "MultiGLODS: Global
+%   and Local Multiobjective Optimization using Direct Search", Journal of
+%   Global Optimization 72(2): 323-345, 2018, Section 4.1. Adapted from
+%   Section 4.1 of K. Deb, "Multi-objective Genetic Algorithms: Problem
 %   Difficulties and Construction of Test Problems", Evolutionary Computation 
 %   7(3): 205-230, 1999.
 %
@@ -10,7 +13,7 @@ function f = CAM2(x)
 %   J. F. A. Madeira
 %   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in February 24, 2021.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 7, 2025

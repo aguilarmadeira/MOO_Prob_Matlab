@@ -14,7 +14,7 @@ function varargout = CAM1(varargin)
 %   Ideal point: [0.1 0.1]
 %   Nadir point: [1 1]
 %   Pareto set: x1 in [0.1,1], x2 = 0.6
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = CAM1(x)            % Evaluate objectives at point x (nD vector)
@@ -23,8 +23,8 @@ function varargout = CAM1(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -57,8 +57,10 @@ if nargin == 0
     info.nadir_point = [1;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [1.1;1.1];
-    info.pareto_note = 'CAM1: Same function and box as Deb213. Convex PF, f2 = g(x2)/x1 with global minimum g = 0.1 at x2 = 0.6. Ref: Deb (1999).';
+    info.pareto_note = 'CAM1: Convex PF, f2 = g(x2)/x1 with global minimum g = 0.1 at x2 = 0.6. Ref: Custodio & Madeira (2018), adapted from Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -81,6 +83,9 @@ x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
 end
+if any(isnan(x))
+    error('Input x contains NaN.');
+end
 range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
@@ -97,7 +102,10 @@ end  % main wrapper function
 function f = CAM1_orig(x)
 %###############################################################################
 %
-%   As described by K. Deb in "Multi-objective Genetic Algorithms: Problem
+%   As described by A. L. Custódio and J. F. A. Madeira in "MultiGLODS: Global
+%   and Local Multiobjective Optimization using Direct Search", Journal of
+%   Global Optimization 72(2): 323-345, 2018, Section 4.1. Adapted from
+%   Section 4.1 of K. Deb, "Multi-objective Genetic Algorithms: Problem
 %   Difficulties and Construction of Test Problems", Evolutionary Computation 
 %   7(3): 205-230, 1999.
 %
@@ -106,7 +114,7 @@ function f = CAM1_orig(x)
 %   J. F. A. Madeira
 %   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in February 24, 2021.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 7, 2025

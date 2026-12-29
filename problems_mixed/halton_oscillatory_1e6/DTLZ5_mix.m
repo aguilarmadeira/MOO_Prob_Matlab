@@ -19,11 +19,15 @@ function varargout = DTLZ5_mix(varargin)
 %   x11  D sorted nonuniform grid [0,...,1], 111 values
 %   x12  K labels {k12_1,...,k12_48}, 48 levels, permuted embedding in [0,1]
 %
+% Pareto front of this mixed problem: KNOWN (degenerate). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+%
 % Usage:
 %   PB = DTLZ5_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = DTLZ5_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = DTLZ5_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -214,10 +218,16 @@ PB.K12_labels = K12_labels; PB.K12_embed = K12_embed;
 PB.pareto_front_known = true;
 PB.pareto_set_known = true;
 PB.pf_type = 'degenerate';
+PB.pf_expression = 'f1 = f2, 2*f1^2 + f3^2 = 1, f_i >= 0 (degenerate curve on the unit sphere)';
+PB.ps_expression = 'x_i = 0 for i = m..n, x_1 in [0,1], x_2 arbitrary (theta_2 = pi/4 when g = 0)';
 PB.ideal_point = [0;0;0];
 PB.nadir_point = [0.7071067811865476;0.7071067811865476;1];
+PB.reference_point_default = [1.1;1.1;1.1];
+PB.continuous_front = 'whole';
+PB.pareto_note = 'DTLZ5_mix: The front of the continuous problem is wholly in this one, so it is also its front. Degenerate PF (curve on sphere). g = sum(x_i^0.1), so the optimum is at x_i = 0, not 0.5. Numbering of the CEC 2002 paper; this is DTLZ6 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
 PB.core = @(xh) DTLZ5_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -273,9 +283,36 @@ xh(11) = check_D(xr{11}, PB.D11_vals, 'x11');
 xh(12) = check_K(xr{12}, PB.K12_labels, PB.K12_embed, 'x12');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 12, error('DTLZ5_mix: the point must have 12 numbers.'); end
+xr = cell(1, 12);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = (xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+xr{5} = PB.D5_vals(level_of(xo(5), PB.D5_vals, 'x5'));
+xr{6} = PB.K6_labels{level_of(xo(6), PB.K6_embed, 'x6')};
+t = (xo(7) - PB.lb_orig(7))/(PB.ub_orig(7) - PB.lb_orig(7)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{7} = PB.lb_C_work(7) + t*(PB.ub_C_work(7) - PB.lb_C_work(7)); if t == 1, xr{7} = PB.ub_C_work(7); end
+xr{8} = PB.K8_labels{level_of(xo(8), PB.K8_embed, 'x8')};
+xr{9} = PB.D9_vals(level_of(xo(9), PB.D9_vals, 'x9'));
+t = (xo(10) - PB.lb_orig(10))/(PB.ub_orig(10) - PB.lb_orig(10)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{10} = PB.lb_C_work(10) + t*(PB.ub_C_work(10) - PB.lb_C_work(10)); if t == 1, xr{10} = PB.ub_C_work(10); end
+xr{11} = PB.D11_vals(level_of(xo(11), PB.D11_vals, 'x11'));
+xr{12} = PB.K12_labels{level_of(xo(12), PB.K12_embed, 'x12')};
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('DTLZ5_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DTLZ5_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DTLZ5_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('DTLZ5_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -294,8 +331,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('DTLZ5_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('DTLZ5_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -333,7 +370,7 @@ function f = DTLZ5_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

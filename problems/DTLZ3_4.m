@@ -9,10 +9,10 @@ function f = DTLZ3_4(x)
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
-%   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   J. F. A. Madeira
+%   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in June 1, 2010.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 7, 2025
@@ -20,7 +20,7 @@ function f = DTLZ3_4(x)
 %###############################################################################
 %
 % Problem characteristics:
-% - Number of variables: n >= 4 (recommended n = 13, i.e., k = 10)
+% - Number of variables: n >= 4 (n = 12 in this collection, i.e., k = 9)
 % - Number of objectives: M = 4 (fixed)
 %   Bounds: x1 in [0,1], x2 in [0,1], x3 in [0,1], x4 in [0,1], x5 in [0,1], x6 in [0,1], x7 in [0,1], x8 in [0,1], x9 in [0,1], x10 in [0,1], x11 in [0,1], x12 in [0,1]
 %

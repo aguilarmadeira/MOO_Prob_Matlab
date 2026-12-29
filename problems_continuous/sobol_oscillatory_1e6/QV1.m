@@ -18,7 +18,7 @@ function varargout = QV1(varargin)
 %
 % Pareto information:
 %   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   - The Pareto front of this problem is not given here.
 %
 % Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
@@ -32,8 +32,8 @@ function varargout = QV1(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 10;
 mloc = 2;
@@ -66,10 +66,12 @@ if nargin == 0
     info.ideal_point = [];
     info.nadir_point = [];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'QV1: Quagliarella-Vicini. No closed-form PF. Ref: Huband et al. (2006).';
+    info.reference_point_default = [];  % No default reference point given.
+    info.pareto_note = 'QV1: Quagliarella-Vicini. PF not given here. Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
+    info.to_original = @(x) lb_orig(:) + centre_shift(max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))), centre_knots).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + centre_shift_inverse((x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)), centre_knots).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -91,6 +93,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 10 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -117,6 +122,19 @@ for i = 1:numel(t)
 end
 end
 
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to QV1_orig)
 % -------------------------------------------------------------------------
@@ -135,7 +153,7 @@ function f = QV1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

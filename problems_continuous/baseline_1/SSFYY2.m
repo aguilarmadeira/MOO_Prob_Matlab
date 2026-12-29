@@ -12,8 +12,8 @@ function varargout = SSFYY2(varargin)
 %   PF expression: f1 = 10 + x^2 - 10*cos(pi*x/2), f2 = (x-4)^2; PF parametric via the Pareto set (2 segments)
 %   Ideal point: [0 0]
 %   Nadir point: [16 16]
-%   Pareto set: x in [0,1.214352) U [3.688749,4]
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   Pareto set: x in [0,1.214352052530358) U [3.688748641979341,4]
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
@@ -27,8 +27,8 @@ function varargout = SSFYY2(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 1;
 mloc = 2;
@@ -57,14 +57,16 @@ if nargin == 0
     info.pf_type = 'disconnected';
     info.pf_expression = 'f1 = 10 + x^2 - 10*cos(pi*x/2), f2 = (x-4)^2; PF parametric via the Pareto set (2 segments)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x in [0,1.214352) U [3.688749,4]';
+    info.ps_expression = 'x in [0,1.214352052530358) U [3.688748641979341,4]';
     info.ideal_point = [0;0];
     info.nadir_point = [16;16];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % Not set; let driver define.
+    info.reference_point_default = [17.6;17.6];
     info.pareto_note = 'SSFYY2: Disconnected PF (2 segments); segment limits computed numerically. Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
+    info.to_original = @(x) lb_orig(:) + centre_shift(max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))), centre_knots).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + centre_shift_inverse((x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)), centre_knots).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -86,6 +88,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 1 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -112,6 +117,19 @@ for i = 1:numel(t)
 end
 end
 
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to SSFYY2_orig)
 % -------------------------------------------------------------------------
@@ -127,7 +145,7 @@ function f = SSFYY2_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

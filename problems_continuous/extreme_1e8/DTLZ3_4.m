@@ -20,11 +20,11 @@ function varargout = DTLZ3_4(varargin)
 %
 % Pareto information:
 %   Pareto front: KNOWN (sphere)
-%   PF expression: sum(f_i^2) = 1, f_i >= 0 (4D unit sphere)
+%   PF expression: sum(f_i^2) = 1, f_i >= 0 (unit sphere in R^4)
 %   Ideal point: [0 0 0 0]
 %   Nadir point: [1 1 1 1]
 %   Pareto set: x_i = 0.5 for i = m..n
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
@@ -38,8 +38,8 @@ function varargout = DTLZ3_4(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 12;
 mloc = 4;
@@ -66,7 +66,7 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'sphere';
-    info.pf_expression = 'sum(f_i^2) = 1, f_i >= 0 (4D unit sphere)';
+    info.pf_expression = 'sum(f_i^2) = 1, f_i >= 0 (unit sphere in R^4)';
     info.pareto_set_known = true;
     info.ps_expression = 'x_i = 0.5 for i = m..n';
     info.ideal_point = [0;0;0;0];
@@ -76,6 +76,8 @@ if nargin == 0
     info.pareto_note = 'DTLZ3_4 (m=4): Spherical PF, multimodal. Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
+    info.to_original = @(x) lb_orig(:) + centre_shift(max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))), centre_knots).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + centre_shift_inverse((x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)), centre_knots).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -97,6 +99,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 12 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -123,6 +128,19 @@ for i = 1:numel(t)
 end
 end
 
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to DTLZ3_4_orig)
 % -------------------------------------------------------------------------
@@ -137,10 +155,10 @@ function f = DTLZ3_4_orig(x)
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
-%   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   J. F. A. Madeira
+%   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in June 1, 2010.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 7, 2025
@@ -148,7 +166,7 @@ function f = DTLZ3_4_orig(x)
 %###############################################################################
 %
 % Problem characteristics:
-% - Number of variables: n >= 4 (recommended n = 13, i.e., k = 10)
+% - Number of variables: n >= 4 (n = 12 in this collection, i.e., k = 9)
 % - Number of objectives: M = 4 (fixed)
 %   Bounds: x1 in [0,1], x2 in [0,1], x3 in [0,1], x4 in [0,1], x5 in [0,1], x6 in [0,1], x7 in [0,1], x8 in [0,1], x9 in [0,1], x10 in [0,1], x11 in [0,1], x12 in [0,1]
 %

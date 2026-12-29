@@ -2,7 +2,9 @@ function f = lovison6(x)
 % LOVISON6 function
 %
 %   As described by A. Lovison in "A synthetic approach to multiobjective
-%   optimization", arxiv Item: http://arxiv.org/abs/1002.0093.
+%   optimization", http://arxiv.org/abs/1002.0093v1. Published as "Singular
+%   Continuation: Generating Piecewise Linear Approximations to Pareto Sets via
+%   Global Analysis", SIAM J. Optim. 21(2): 463-490, 2011.
 %
 %   Example 6.
 %
@@ -12,7 +14,7 @@ function f = lovison6(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

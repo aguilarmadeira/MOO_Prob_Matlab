@@ -9,11 +9,16 @@ function varargout = CAM2_mix(varargin)
 %   x1   C [0.1,1] -> orig [0.1,1]
 %   x2   K labels {k2_1,...,k2_128}, 128 levels, permuted embedding in [0,1]
 %
+% Pareto front of this mixed problem: KNOWN (convex). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: not in this problem: none of its points can be reached.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = CAM2_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = CAM2_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = CAM2_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -77,13 +82,19 @@ PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
 PB.x_anchor = x_anchor;
 PB.anchors_set = anchors_set;
 PB.K2_labels = K2_labels; PB.K2_embed = K2_embed;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'convex';
+PB.pf_expression = 'f2 = 0.7143065633394462/f1, f1 in [0.1,1]';
+PB.ps_expression = 'x1 in [0.1,1], x2 = 0.2003840387797395';
+PB.ideal_point = [0.1;0.7143065633394462];
+PB.nadir_point = [1;7.143065633394462];
+PB.reference_point_default = [1.09;7.785941540399964];
+PB.continuous_front = 'none';
+PB.pareto_note = 'CAM2_mix: No value of x2 is at the global minimum of g, so no point of the continuous front is reached; the front uses the value of x2 with the smallest g (rounded).';
 PB.core = @(xh) CAM2_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -126,9 +137,23 @@ xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.u
 xh(2) = check_K(xr{2}, PB.K2_labels, PB.K2_embed, 'x2');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 2, error('CAM2_mix: the point must have 2 numbers.'); end
+xr = cell(1, 2);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('CAM2_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('CAM2_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('CAM2_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('CAM2_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -147,8 +172,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('CAM2_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('CAM2_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -177,7 +202,10 @@ end
 function f = CAM2_orig(x)
 %###############################################################################
 %
-%   As described by K. Deb in "Multi-objective Genetic Algorithms: Problem
+%   As described by A. L. Custódio and J. F. A. Madeira in "MultiGLODS: Global
+%   and Local Multiobjective Optimization using Direct Search", Journal of
+%   Global Optimization 72(2): 323-345, 2018, Section 4.1. Adapted from
+%   Section 4.1 of K. Deb, "Multi-objective Genetic Algorithms: Problem
 %   Difficulties and Construction of Test Problems", Evolutionary Computation 
 %   7(3): 205-230, 1999.
 %
@@ -186,7 +214,7 @@ function f = CAM2_orig(x)
 %   J. F. A. Madeira
 %   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in February 24, 2021.
+%   Written by the author in February 24, 2021.
 %
 %   MATLAB version by J. F. A. Madeira
 %   November 7, 2025

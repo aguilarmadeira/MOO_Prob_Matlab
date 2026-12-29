@@ -30,11 +30,11 @@ function varargout = DTLZ6(varargin)
 %
 % Pareto information:
 %   Pareto front: KNOWN (disconnected)
-%   PF expression: f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 and f2 each in [0,0.2514] U [0.6316,0.8594] (4 regions)
+%   PF expression: f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 and f2 each in [0,0.251411836088917] U (0.631626530700061,0.859400856644724] (4 regions)
 %   Ideal point: [0 0 2.61401]
 %   Nadir point: [0.859401 0.859401 6]
-%   Pareto set: x_i = 0 for i = m..n; x_1 and x_2 each in [0,0.2514] U [0.6316,0.8594]
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   Pareto set: x_i = 0 for i = m..n; x_1 and x_2 each in [0,0.251411836088917] U (0.631626530700061,0.859400856644724]
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = DTLZ6(x)            % Evaluate objectives at point x (nD vector)
@@ -43,8 +43,8 @@ function varargout = DTLZ6(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 22;
 mloc = 3;
@@ -70,15 +70,17 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'disconnected';
-    info.pf_expression = 'f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 and f2 each in [0,0.2514] U [0.6316,0.8594] (4 regions)';
+    info.pf_expression = 'f3 = 6 - sum_{i=1,2} f_i*(1 + sin(3*pi*f_i)), f1 and f2 each in [0,0.251411836088917] U (0.631626530700061,0.859400856644724] (4 regions)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x_i = 0 for i = m..n; x_1 and x_2 each in [0,0.2514] U [0.6316,0.8594]';
+    info.ps_expression = 'x_i = 0 for i = m..n; x_1 and x_2 each in [0,0.251411836088917] U (0.631626530700061,0.859400856644724]';
     info.ideal_point = [0;0;2.614008731003155];
-    info.nadir_point = [0.8594008566919814;0.8594008566919814;6];
+    info.nadir_point = [0.859400856644724;0.859400856644724;6];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
     info.reference_point_default = [0.9453409423611796;0.9453409423611796;6.6];
-    info.pareto_note = 'DTLZ6 (m=3): Disconnected PF (4 regions). Numbering of the CEC 2002 paper; this is DTLZ7 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
+    info.pareto_note = 'DTLZ6 (m=3): Disconnected PF (4 regions); limits computed numerically. Numbering of the CEC 2002 paper; this is DTLZ7 in Deb et al. (2001, 2005). Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -100,6 +102,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 22 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -126,7 +131,7 @@ function f = DTLZ6_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

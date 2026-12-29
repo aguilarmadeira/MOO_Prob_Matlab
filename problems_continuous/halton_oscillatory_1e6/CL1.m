@@ -11,8 +11,12 @@ function varargout = CL1(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 5960.278053624627
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (convex)
+%   PF expression: f1 = 200*(2*x1 + sqrt(2)*x2 + sqrt(x3) + x4), f2 = 0.01*(2/x1 + 2*sqrt(2)/x2 - 2*sqrt(2)/x3 + 2/x4), on the Pareto set
+%   Ideal point: [1237.84 0.00276142]
+%   Nadir point: [2886.37 0.04]
+%   Pareto set: x1 = max(1,s), x2 = min(3,max(sqrt(2),sqrt(2)*s)), x3 = sqrt(2), x4 = min(3,max(1,sqrt(2)*s)), s in [1/sqrt(2),3]
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = CL1(x)            % Evaluate objectives at point x (nD vector)
@@ -21,8 +25,8 @@ function varargout = CL1(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 4;
 mloc = 2;
@@ -46,17 +50,19 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'convex';
+    info.pf_expression = 'f1 = 200*(2*x1 + sqrt(2)*x2 + sqrt(x3) + x4), f2 = 0.01*(2/x1 + 2*sqrt(2)/x2 - 2*sqrt(2)/x3 + 2/x4), on the Pareto set';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x1 = max(1,s), x2 = min(3,max(sqrt(2),sqrt(2)*s)), x3 = sqrt(2), x4 = min(3,max(1,sqrt(2)*s)), s in [1/sqrt(2),3]';
+    info.ideal_point = [1237.841423000544;0.002761423749153967];
+    info.nadir_point = [2886.369560424401;0.04];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'CL1: Four-bar truss, bound constraints only, no analytical PF. Ref: Cheng & Li (1999).';
+    info.reference_point_default = [3051.222374166787;0.0437238576250846];
+    info.pareto_note = 'CL1: Four-bar truss, bound constraints only. x3 is at its lower limit. Ref: Cheng & Li (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -78,6 +84,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 4 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -104,7 +113,7 @@ function f = CL1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

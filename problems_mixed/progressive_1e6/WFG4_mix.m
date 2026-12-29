@@ -15,11 +15,15 @@ function varargout = WFG4_mix(varargin)
 %   x7   C [0,1400] -> orig [0,14]
 %   x8   K labels {k8_1,...,k8_35}, 35 levels, permuted embedding in [0,16]
 %
+% Pareto front of this mixed problem: KNOWN (concave). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: not in this problem: none of its points can be reached.
+%
 % Usage:
 %   PB = WFG4_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = WFG4_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = WFG4_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -141,13 +145,19 @@ PB.D3_vals = D3_vals;
 PB.D5_vals = D5_vals;
 PB.K6_labels = K6_labels; PB.K6_embed = K6_embed;
 PB.K8_labels = K8_labels; PB.K8_embed = K8_embed;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'concave';
+PB.pf_expression = 'f1 = d + 2*sin(a*pi/2)*sin(b*pi/2), f2 = d + 4*sin(a*pi/2)*cos(b*pi/2), f3 = d + 6*cos(a*pi/2), a in [0.01526630775793763,1], b in [0.006983203456617901,1], d = 0.006541523844699533';
+PB.ps_expression = 'x5 = 4.348638264667875, x6 = 4.447566469328251, x7 = 4.8999999999999995, x8 = 6.262062360354469; x1 to x4 any of their values';
+PB.ideal_point = [0.007067550951640753;0.006541523844699539;0.006541523844699533];
+PB.nadir_point = [2.0065415238447;4.00630087998425;6.004816447883998];
+PB.reference_point_default = [2.2;4.4;6.6];
+PB.continuous_front = 'none';
+PB.pareto_note = 'WFG4_mix: The distance variables cannot reach the optimum of the continuous problem with the values of x5, x6 and x8, and the smallest distance is d (rounded), whatever the position variables. The values of x2 and x3 do not give all the positions, so the front is a part of the continuous one moved by (d,d,d). The hypervolume is not given.';
 PB.core = @(xh) WFG4_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -198,9 +208,31 @@ xh(7) = map_C_to_orig(tmp, PB.lb_C_work(7), PB.ub_C_work(7), PB.lb_orig(7), PB.u
 xh(8) = check_K(xr{8}, PB.K8_labels, PB.K8_embed, 'x8');
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 8, error('WFG4_mix: the point must have 8 numbers.'); end
+xr = cell(1, 8);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+xr{2} = PB.K2_labels{level_of(xo(2), PB.K2_embed, 'x2')};
+xr{3} = PB.D3_vals(level_of(xo(3), PB.D3_vals, 'x3'));
+t = (xo(4) - PB.lb_orig(4))/(PB.ub_orig(4) - PB.lb_orig(4)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{4} = PB.lb_C_work(4) + t*(PB.ub_C_work(4) - PB.lb_C_work(4)); if t == 1, xr{4} = PB.ub_C_work(4); end
+xr{5} = PB.D5_vals(level_of(xo(5), PB.D5_vals, 'x5'));
+xr{6} = PB.K6_labels{level_of(xo(6), PB.K6_embed, 'x6')};
+t = (xo(7) - PB.lb_orig(7))/(PB.ub_orig(7) - PB.lb_orig(7)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{7} = PB.lb_C_work(7) + t*(PB.ub_C_work(7) - PB.lb_C_work(7)); if t == 1, xr{7} = PB.ub_C_work(7); end
+xr{8} = PB.K8_labels{level_of(xo(8), PB.K8_embed, 'x8')};
+end
+
+function k = level_of(v, grid, name)
+[d, k] = min(abs(grid(:) - v));
+if ~(d <= 1e-10*max(1, max(abs(grid(:))))), error('WFG4_mix: %s=%.16g is not one of its original values.', name, v); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('WFG4_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('WFG4_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('WFG4_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -219,8 +251,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('WFG4_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('WFG4_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -258,7 +290,7 @@ function f = WFG4_orig(z)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.
@@ -335,7 +367,7 @@ for i = 1:M
         x(i) = t2(M);
     end
 end
-% Define objective function function h - Different from WFG3, same form as WFG1
+% Define objective function function h - Concave: products of sines and cosines
 h = zeros(M, 1);
 % Compute h[1]
 h(1) = 1.0;

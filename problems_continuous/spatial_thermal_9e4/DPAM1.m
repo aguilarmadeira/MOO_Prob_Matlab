@@ -17,8 +17,12 @@ function varargout = DPAM1(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 300
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (mixed)
+%   PF expression: f2 = g*exp(-f1/g), f1 in [-0.3648948,0.309656881298696]; g = 1 if |f1| <= 0.309625395173143, else g = 11 + z^2 - 10*cos(4*pi*z) with z = 0.968912*c - 0.0742212 and c = (|f1| - 0.2906736)/0.247404
+%   Ideal point: [-0.364895 0.73371]
+%   Nadir point: [0.309657 20.5395]
+%   Pareto set: x_i = 0 for i not in {1,3}; (x1,x3) = f1*(0.968912,0.247404)/0.99999920296 if |f1| <= 0.309625395173143, else x1 = 0.3*sign(f1), x3 = c*sign(f1)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
@@ -32,8 +36,8 @@ function varargout = DPAM1(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 10;
 mloc = 2;
@@ -58,18 +62,20 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'mixed';
+    info.pf_expression = 'f2 = g*exp(-f1/g), f1 in [-0.3648948,0.309656881298696]; g = 1 if |f1| <= 0.309625395173143, else g = 11 + z^2 - 10*cos(4*pi*z) with z = 0.968912*c - 0.0742212 and c = (|f1| - 0.2906736)/0.247404';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x_i = 0 for i not in {1,3}; (x1,x3) = f1*(0.968912,0.247404)/0.99999920296 if |f1| <= 0.309625395173143, else x1 = 0.3*sign(f1), x3 = c*sign(f1)';
+    info.ideal_point = [-0.3648948;0.733710209475105];
+    info.nadir_point = [0.309656881298696;20.5395367359787];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'DPAM1: No analytical PF known. Ref: Huband et al. (2006).';
+    info.reference_point_default = [0.3771120494285656;22.52011938862906];
+    info.pareto_note = 'DPAM1: The two end branches exist because of the bounds; the numbers with 15 digits are rounded. Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
+    info.to_original = @(x) lb_orig(:) + centre_shift(max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))), centre_knots).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + centre_shift_inverse((x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)), centre_knots).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -91,6 +97,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 10 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -117,6 +126,19 @@ for i = 1:numel(t)
 end
 end
 
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to DPAM1_orig)
 % -------------------------------------------------------------------------
@@ -135,7 +157,7 @@ function f = DPAM1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

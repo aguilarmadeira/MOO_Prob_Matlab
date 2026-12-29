@@ -15,8 +15,12 @@ function varargout = WFG2(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 100000000
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (disconnected)
+%   PF expression: the nondominated points of f1 = 2*(1-cos(a*pi/2))*(1-cos(b*pi/2)), f2 = 4*(1-cos(a*pi/2))*(1-sin(b*pi/2)), f3 = 6*(1-a*cos(5*pi*a)^2), a, b in [0,1]
+%   Ideal point: [0 0 0]
+%   Nadir point: [2 4 6]
+%   Pareto set: x_i = 0.35*2*i for i = 5..8; x1 to x4 arbitrary, without the points that are dominated (see pf_expression)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = WFG2(x)            % Evaluate objectives at point x (nD vector)
@@ -25,8 +29,8 @@ function varargout = WFG2(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 8;
 mloc = 3;
@@ -50,17 +54,19 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'disconnected';
+    info.pf_expression = 'the nondominated points of f1 = 2*(1-cos(a*pi/2))*(1-cos(b*pi/2)), f2 = 4*(1-cos(a*pi/2))*(1-sin(b*pi/2)), f3 = 6*(1-a*cos(5*pi*a)^2), a, b in [0,1]';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x_i = 0.35*2*i for i = 5..8; x1 to x4 arbitrary, without the points that are dominated (see pf_expression)';
+    info.ideal_point = [0;0;0];
+    info.nadir_point = [2;4;6];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'WFG2: PF shape defined by WFG toolkit shape functions; no simple closed-form. Ref: Huband et al. (2006).';
+    info.reference_point_default = [2.2;4.4;6.6];
+    info.pareto_note = 'WFG2: Disconnected front of the WFG toolkit. Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -82,6 +88,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 8 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -108,7 +117,7 @@ function f = WFG2_orig(z)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

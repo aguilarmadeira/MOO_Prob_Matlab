@@ -9,8 +9,12 @@ function varargout = IKK1(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 2.223860190480367
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (degenerate)
+%   PF expression: sqrt(f1) + sqrt(f2) = 20, f3 = 0, f1 in [0,400]
+%   Ideal point: [0 0 0]
+%   Nadir point: [400 400 0]
+%   Pareto set: x1 in [0,20], x2 = 0
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
@@ -24,8 +28,8 @@ function varargout = IKK1(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 3;
@@ -50,18 +54,20 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'degenerate';
+    info.pf_expression = 'sqrt(f1) + sqrt(f2) = 20, f3 = 0, f1 in [0,400]';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x1 in [0,20], x2 = 0';
+    info.ideal_point = [0;0;0];
+    info.nadir_point = [400;400;0];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'IKK1: Tri-objective, no analytical PF. Ref: Huband et al. (2006).';
+    info.reference_point_default = [];  % No default reference point given.
+    info.pareto_note = 'IKK1: Tri-objective; the front is a curve. The ideal and nadir points have the same f3, so do not divide f3 by the difference. No reference point is given. Ref: Huband et al. (2006).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
+    info.to_original = @(x) lb_orig(:) + centre_shift(max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))), centre_knots).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + centre_shift_inverse((x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)), centre_knots).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -83,6 +89,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -109,6 +118,19 @@ for i = 1:numel(t)
 end
 end
 
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to IKK1_orig)
 % -------------------------------------------------------------------------
@@ -124,7 +146,7 @@ function f = IKK1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

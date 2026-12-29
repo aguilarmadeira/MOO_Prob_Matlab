@@ -9,8 +9,12 @@ function varargout = lovison2(varargin)
 % Effective contrast ratio (max scale factor / min scale factor): 10
 %
 % Pareto information:
-%   - This is a multiobjective problem. Optimality is defined by Pareto dominance.
-%   - No analytical Pareto front is documented for this problem.
+%   Pareto front: KNOWN (concave)
+%   PF expression: f2 = -f1 for f1 in [-1/2,-1/4]; f2 = -2*f1 - 1/4 for f1 in [-1/4,1/2]
+%   Ideal point: [-0.5 -1.25]
+%   Nadir point: [0.5 0.5]
+%   Pareto set: x1 = 0, x2 in [-1/2,-1/4]; and x1 = -1/2, x2 in [-1/4,1/2]
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = lovison2(x)            % Evaluate objectives at point x (nD vector)
@@ -19,8 +23,8 @@ function varargout = lovison2(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -44,17 +48,19 @@ if nargin == 0
     info.lb_work = lb_work; info.ub_work = ub_work;
     info.scale_factors = scale_factors;
     info.contrast_ratio = contrast_ratio;
-    info.pareto_front_known = false;
-    info.pf_type = 'unknown';
-    info.pf_expression = '';
-    info.pareto_set_known = false;
-    info.ps_expression = '';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.pareto_front_known = true;
+    info.pf_type = 'concave';
+    info.pf_expression = 'f2 = -f1 for f1 in [-1/2,-1/4]; f2 = -2*f1 - 1/4 for f1 in [-1/4,1/2]';
+    info.pareto_set_known = true;
+    info.ps_expression = 'x1 = 0, x2 in [-1/2,-1/4]; and x1 = -1/2, x2 in [-1/4,1/2]';
+    info.ideal_point = [-0.5;-1.25];
+    info.nadir_point = [0.5;0.5];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'lovison2: No analytical PF documented. Ref: Lovison (2010).';
+    info.reference_point_default = [0.6;0.675];
+    info.pareto_note = 'lovison2: f1 = x2, and for each x2 the smallest f2 is at x1 = -1/2 or x1 = 0. Ref: Lovison (2010).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -77,6 +83,9 @@ x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
 end
+if any(isnan(x))
+    error('Input x contains NaN.');
+end
 range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
@@ -94,7 +103,9 @@ function f = lovison2_orig(x)
 % LOVISON2 function
 %
 %   As described by A. Lovison in "A synthetic approach to multiobjective
-%   optimization", arxiv Item: http://arxiv.org/abs/1002.0093.
+%   optimization", http://arxiv.org/abs/1002.0093v1. Published as "Singular
+%   Continuation: Generating Piecewise Linear Approximations to Pareto Sets via
+%   Global Analysis", SIAM J. Optim. 21(2): 463-490, 2011.
 %
 %   Example 2.
 %
@@ -104,7 +115,7 @@ function f = lovison2_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

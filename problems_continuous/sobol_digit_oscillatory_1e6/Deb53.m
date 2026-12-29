@@ -10,11 +10,11 @@ function varargout = Deb53(varargin)
 %
 % Pareto information:
 %   Pareto front: KNOWN (concave)
-%   PF expression: f2 = 1 - f1^4, f1 in [0.324228,1], on g=1 (x2=0.2)
+%   PF expression: f2 = 1 - f1^4, f1 in [0.324228157931677,1], on g=1 (x2=0.2)
 %   Ideal point: [0.324228 0]
 %   Nadir point: [1 0.988949]
 %   Pareto set: x1 in [0,1], x2 = 0.2
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = Deb53(x)            % Evaluate objectives at point x (nD vector)
@@ -23,8 +23,8 @@ function varargout = Deb53(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -50,15 +50,17 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'concave';
-    info.pf_expression = 'f2 = 1 - f1^4, f1 in [0.324228,1], on g=1 (x2=0.2)';
+    info.pf_expression = 'f2 = 1 - f1^4, f1 in [0.324228157931677,1], on g=1 (x2=0.2)';
     info.pareto_set_known = true;
     info.ps_expression = 'x1 in [0,1], x2 = 0.2';
     info.ideal_point = [0.324228157931677;0];
     info.nadir_point = [1;0.9889489659860762];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % Not set; let driver define.
-    info.pareto_note = 'Deb53: Concave connected PF with non-uniform density; f1_min ~= 0.324228 (numerically computed). Ref: Deb (1999).';
+    info.reference_point_default = [1.067577184206832;1.087843862584684];
+    info.pareto_note = 'Deb53: Concave connected PF with non-uniform density; the smallest f1, 0.324228157931677, was computed numerically. Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -81,6 +83,9 @@ x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
 end
+if any(isnan(x))
+    error('Input x contains NaN.');
+end
 range = ub_work - lb_work;
 range(range == 0) = 1;
 t = (x - lb_work)./range;
@@ -101,16 +106,15 @@ function f = Deb53_orig(x)
 %   Difficulties and Construction of Test Problems", Evolutionary Computation 
 %   7(3): 205-230, 1999.
 %
-%   Example 5.1.3 (Non-uniformly Represented Pareto-optimal Front).
+%   Section 5.3 (Non-uniformly Represented Pareto-optimal Front).
 %
-%   In the above paper the variables bounds were not set.
 %   We considered 0.0 <= x[i] <= 1.0, i=1,2. The function f1 corresponds
 %   to equation (16) and gx to equation (10).
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %

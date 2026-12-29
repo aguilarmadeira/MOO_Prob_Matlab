@@ -10,9 +10,11 @@ function varargout = MOP6(varargin)
 %
 % Pareto information:
 %   Pareto front: KNOWN (disconnected)
-%   PF expression: Disconnected PF (multiple segments), on g=1 (x2=0)
-%   Pareto set: x2 = 0
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   PF expression: f2 = 1 - f1^2 - f1*sin(8*pi*f1), f1 in [0,0.0831219278378757] U (0.252428099653012,0.320559014873673] U (0.512186334126242,0.56844240580605] U (0.765933472845096,0.817600685768608] (4 segments), on g=1 (x2=0)
+%   Ideal point: [0 -0.479363]
+%   Nadir point: [0.817601 1]
+%   Pareto set: x1 in [0,0.0831219278378757] U (0.252428099653012,0.320559014873673] U (0.512186334126242,0.56844240580605] U (0.765933472845096,0.817600685768608], x2 = 0
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % USAGE:
 %   F = MOP6(x)            % Evaluate objectives at point x (nD vector)
@@ -21,8 +23,8 @@ function varargout = MOP6(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 2;
 mloc = 2;
@@ -48,15 +50,17 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'disconnected';
-    info.pf_expression = 'Disconnected PF (multiple segments), on g=1 (x2=0)';
+    info.pf_expression = 'f2 = 1 - f1^2 - f1*sin(8*pi*f1), f1 in [0,0.0831219278378757] U (0.252428099653012,0.320559014873673] U (0.512186334126242,0.56844240580605] U (0.765933472845096,0.817600685768608] (4 segments), on g=1 (x2=0)';
     info.pareto_set_known = true;
-    info.ps_expression = 'x2 = 0';
-    info.ideal_point = [];
-    info.nadir_point = [];
+    info.ps_expression = 'x1 in [0,0.0831219278378757] U (0.252428099653012,0.320559014873673] U (0.512186334126242,0.56844240580605] U (0.765933472845096,0.817600685768608], x2 = 0';
+    info.ideal_point = [0;-0.4793626369844668];
+    info.nadir_point = [0.8176006857686078;1];
     info.quality_indicators = {'HV','IGD','Purity','Spread'};
-    info.reference_point_default = [];  % No nadir known; let driver define.
-    info.pareto_note = 'MOP6: Same function and box as Deb513. Disconnected PF. Ideal/nadir not provided. Ref: Deb (1999).';
+    info.reference_point_default = [0.899360754345468;1.147936263698447];
+    info.pareto_note = 'MOP6: Same function and box as Deb513. Disconnected PF (4 segments); segment limits, ideal and nadir points computed numerically. Ref: Deb (1999).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
+    info.to_original = @(x) lb_orig(:) + max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + (x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -78,6 +82,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 2 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -104,7 +111,7 @@ function f = MOP6_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

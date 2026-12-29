@@ -15,11 +15,11 @@ function varargout = DTLZ1_5(varargin)
 %
 % Pareto information:
 %   Pareto front: KNOWN (simplex)
-%   PF expression: sum(f_i) = 0.5, f_i >= 0 (5D simplex)
+%   PF expression: sum(f_i) = 0.5, f_i >= 0 (simplex in R^5)
 %   Ideal point: [0 0 0 0 0]
 %   Nadir point: [0.5 0.5 0.5 0.5 0.5]
 %   Pareto set: x_i = 0.5 for i = m..n
-%   (Pareto set given in the original coordinates x_orig; see info.mapping)
+%   (Pareto set given in the original coordinates: x = info.to_working(x_orig) gives the point of this file)
 %
 % Centre shift (since 1.1.0, positions of 1.2.0):
 %   The centre of the box is not Pareto optimal. Working coordinates are mapped to x_orig by an increasing
@@ -33,8 +33,8 @@ function varargout = DTLZ1_5(varargin)
 %
 % Reference:
 %   J. F. A. Madeira,
-%   "Wrapper/scaling formulation for heterogeneous benchmarking in multiobjective optimization",
-%   2026.
+%   MOO_Prob_Matlab: Continuous and mixed-variable MATLAB benchmark suites for multiobjective optimization,
+%   2026. Zenodo, doi:10.5281/zenodo.20783713
 %
 nloc = 7;
 mloc = 5;
@@ -61,7 +61,7 @@ if nargin == 0
     info.contrast_ratio = contrast_ratio;
     info.pareto_front_known = true;
     info.pf_type = 'simplex';
-    info.pf_expression = 'sum(f_i) = 0.5, f_i >= 0 (5D simplex)';
+    info.pf_expression = 'sum(f_i) = 0.5, f_i >= 0 (simplex in R^5)';
     info.pareto_set_known = true;
     info.ps_expression = 'x_i = 0.5 for i = m..n';
     info.ideal_point = [0;0;0;0;0];
@@ -71,6 +71,8 @@ if nargin == 0
     info.pareto_note = 'DTLZ1_5 (m=5): Linear simplex PF. Ref: Deb et al. (2002).';
     info.mapping = 't=(x-lb_work)./(ub_work-lb_work); t=max(0,min(1,t)); t=centre_shift(t,centre_knots); x_orig=lb_orig+t.*(ub_orig-lb_orig)';
     info.centre_knots = centre_knots;
+    info.to_original = @(x) lb_orig(:) + centre_shift(max(0, min(1, (x(:) - lb_work(:))./(ub_work(:) - lb_work(:)))), centre_knots).*(ub_orig(:) - lb_orig(:));   % x_orig of a point x of this file
+    info.to_working = @(x_orig) lb_work(:) + centre_shift_inverse((x_orig(:) - lb_orig(:))./(ub_orig(:) - lb_orig(:)), centre_knots).*(ub_work(:) - lb_work(:));   % the inverse
     varargout{1} = info;
     return
 end
@@ -92,6 +94,9 @@ end
 x = arg1(:);
 if numel(x) ~= nloc
     error('Input x must have 7 components.');
+end
+if any(isnan(x))
+    error('Input x contains NaN.');
 end
 range = ub_work - lb_work;
 range(range == 0) = 1;
@@ -118,6 +123,19 @@ for i = 1:numel(t)
 end
 end
 
+function t = centre_shift_inverse(u, tk)
+% Inverse of centre_shift: fraction of the original interval -> fraction of the working interval.
+t = u;
+for i = 1:numel(u)
+    if isnan(tk(i)), continue; end
+    if u(i) <= 0.5
+        t(i) = 2*u(i)*tk(i);
+    else
+        t(i) = 1 - 2*(1 - u(i))*(1 - tk(i));
+    end
+end
+end
+
 % -------------------------------------------------------------------------
 % Embedded original problem function (verbatim; only renamed to DTLZ1_5_orig)
 % -------------------------------------------------------------------------
@@ -132,10 +150,10 @@ function f = DTLZ1_5_orig(x)
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
-%   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   J. F. A. Madeira
+%   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in June 1, 2010.
+%   Written by the author in February 24, 2021.
 %
 %    MATLAB version by J. F. A. Madeira
 %   November 16, 2025
@@ -147,7 +165,7 @@ function f = DTLZ1_5_orig(x)
 %###############################################################################
 %
 % Problem characteristics:
-% - Number of variables: n >= 5 (recommended n = 14, i.e., k = 10)
+% - Number of variables: n >= 5 (n = 7 in this collection, i.e., k = 3)
 % - Number of objectives: M = 5 (fixed)
 %   Bounds: x1 in [0,1], x2 in [0,1], x3 in [0,1], x4 in [0,1], x5 in [0,1], x6 in [0,1], x7 in [0,1]
 %
@@ -184,7 +202,7 @@ end
 gx = 100 * (k + sum_term);
 
 % Alternative vectorized implementation:
-% gx = 100 * (k + sum((x(M:n) - 0.5).^2));
+% gx = 100 * (k + sum((x(M:n) - 0.5).^2 - cos(20*pi*(x(M:n) - 0.5))));
 
 % Calculate objectives
 % f1

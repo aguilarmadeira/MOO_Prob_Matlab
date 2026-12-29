@@ -8,11 +8,16 @@ function varargout = MLF1_mix(varargin)
 %
 %   x1   C [0,20] -> orig [0,20]
 %
+% Pareto front of this mixed problem: KNOWN (convex). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = MLF1_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = MLF1_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = MLF1_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -42,13 +47,19 @@ PB.lb_orig = lb_orig; PB.ub_orig = ub_orig;
 PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
 PB.x_anchor = x_anchor;
 PB.anchors_set = anchors_set;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'convex';
+PB.pf_expression = 'f1 = (1+x/20)*sin(x), f2 = (1+x/20)*cos(x), with x in the Pareto set';
+PB.ps_expression = 'x in [15.7359390014477,17.3055588337863]';
+PB.ideal_point = [-1.86460816120196;-1.786097784804];
+PB.nadir_point = [-0.0499804352344468;0.0499820460942473];
+PB.reference_point_default = [0.1314823373623046;0.2335900291840722];
+PB.continuous_front = 'whole';
+PB.pareto_note = 'MLF1_mix: The front of the continuous problem is wholly in this one, so it is also its front. 1D problem; the ends are the roots of tan(x) = 1/(20+x) near 5*pi and of tan(x) = -(20+x) near 5.5*pi, computed numerically. Ref: Huband et al. (2006).';
 PB.core = @(xh) MLF1_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -90,9 +101,17 @@ tmp = check_C(xr{1}, PB.lb_C_work(1), PB.ub_C_work(1), 'x1');
 xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.ub_orig(1));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 1, error('MLF1_mix: the point must have 1 numbers.'); end
+xr = cell(1, 1);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('MLF1_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('MLF1_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('MLF1_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -111,8 +130,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('MLF1_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('MLF1_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -150,7 +169,7 @@ function f = MLF1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.

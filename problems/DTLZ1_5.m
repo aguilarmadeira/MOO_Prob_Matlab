@@ -9,10 +9,10 @@ function f = DTLZ1_5(x)
 %
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
-%   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   J. F. A. Madeira
+%   Discrete Direct Multisearch for Multiobjective Optimization, 2021.
 %
-%   Written by the authors in June 1, 2010.
+%   Written by the author in February 24, 2021.
 %
 %    MATLAB version by J. F. A. Madeira
 %   November 16, 2025
@@ -24,7 +24,7 @@ function f = DTLZ1_5(x)
 %###############################################################################
 %
 % Problem characteristics:
-% - Number of variables: n >= 5 (recommended n = 14, i.e., k = 10)
+% - Number of variables: n >= 5 (n = 7 in this collection, i.e., k = 3)
 % - Number of objectives: M = 5 (fixed)
 %   Bounds: x1 in [0,1], x2 in [0,1], x3 in [0,1], x4 in [0,1], x5 in [0,1], x6 in [0,1], x7 in [0,1]
 %
@@ -61,7 +61,7 @@ end
 gx = 100 * (k + sum_term);
 
 % Alternative vectorized implementation:
-% gx = 100 * (k + sum((x(M:n) - 0.5).^2));
+% gx = 100 * (k + sum((x(M:n) - 0.5).^2 - cos(20*pi*(x(M:n) - 0.5))));
 
 % Calculate objectives
 % f1

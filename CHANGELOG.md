@@ -4,9 +4,96 @@ All notable changes to this benchmark repository are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — 2026-12-29
+
+Two problems are removed. No objective function value changes in the other 106: objective
+values computed with 1.2.0 on them remain valid. The ideal or nadir point changes in ten mixed
+problems (see below), so indicators or normalised values computed with those points must be
+computed again.
+
+### Removed
+- **Deb213**: it was the same function on the same box as CAM1, and not the problem of
+  Section 4.1 of Deb (1999), which is Deb41. In the mixed suite its categorical values
+  were not those of CAM1.
+- **DG02**: its two objectives do not conflict; both are minimal at x = 0.
+
+Neither belongs to the 100 problems of the original Direct Multisearch study.
+
+### Fixed (descriptions)
+- README, optima at a fixed decimal fraction: TKLY1 is at approximately 0.1000012, and
+  has a second local minimum near 0.9. CAM2, Deb41 and I2 were missing. WFG3
+  also has Pareto optimal points where the distance variables are not at 0.35.
+- README, optima at a limit of the box: in ex005 it is x1 or x2, not always x2. The
+  front of L2ZDT6 and L3ZDT6 is a single point, at x = 0. L2ZDT1, L2ZDT3, L3ZDT1 and
+  L3ZDT3 have no variable that is always at a limit.
+- READMEs: the contrast reached is often far below kappa. There is now a table.
+- READMEs: the problems with n = 1 are not mixed, also in `problems_mixed/`.
+- `problems_mixed/README.md`: which mixed problems have the whole continuous front,
+  part of it or none. WFG3 was wrongly listed among those with none.
+- `problems_mixed/README.md` and headers: in 56 mixed problems the eight strategies are the
+  same problem.
+- `info.pareto_note` (continuous suite): in the problems whose front is not given the texts
+  said that no analytical front exists or is documented; they now only say that it is not
+  given.
+- README: the 100 problems of the original Direct Multisearch study and the six
+  additional ones are now told apart. All were said to be of that study. The header of
+  DTLZ1_4, DTLZ1_5, DTLZ3_4 and DTLZ3_5 gave the origin and date of the others, and the
+  header of CAM1 and CAM2 did not cite the article that describes them and said that
+  they had several authors.
+- README: section on the selection of problems for comparative studies (103 of the 106).
+- `info.ps_expression` and `info.pf_expression` of ZDT3, Deb513 and MOP6 gave the whole
+  curve, which has dominated parts. They now give the segments of the front, as does
+  the text of DTLZ6, DTLZ6n2 and SSFYY2, with more digits. The nadir point of DTLZ6 and DTLZ6n2
+  is corrected by 5e-11; their reference point does not change.
+- Comments: the alternative formula of g in DTLZ1, DTLZ1_4, DTLZ1_5 and DTLZ1n2 lacked
+  the cosine; the number of variables said to be recommended in DTLZ1_4, DTLZ1_5,
+  DTLZ3_4 and DTLZ3_5 is replaced by the one used here; the shape function of WFG4 is
+  not that of WFG1; the example number in Deb53 is removed; what L1ZDT4, L2ZDT1, L2ZDT2
+  and L2ZDT3 return without input.
+- References in the comments: Direct Multisearch is dated 2011; the Lovison problems
+  point to the version of the preprint with the title cited, and to the published
+  article; a stray brace is removed in L2ZDT6, L3ZDT1, L3ZDT2, L3ZDT3 and L3ZDT6; Deb53
+  no longer says that the paper does not set the bounds.
+- LICENSE: the `.csv`, `.txt` and `.cff` files had no licence. They are CC-BY 4.0,
+  also in `CITATION.cff`.
+
+### Added
+- Continuous suite: front, Pareto set, ideal, nadir and reference points in 48 more
+  problems, 84 in total, in the eight strategies: BK1, CAM2, CL1, DG01, DPAM1, ex005,
+  I1 to I5, IKK1, IM1, Jin1 to Jin4, L1ZDT4, L2ZDT6, L3ZDT6, LE1, lovison1 to lovison3, LRS1,
+  MHHM1, MHHM2, MLF1, MOP7, OKA1, OKA2, SK1, SP1, SSFYY1, TKLY1, VFM1, VU1, VU2,
+  WFG1 to WFG9 and ZLT1.
+- Continuous suite: `info.to_working` and `info.to_original`, to pass between the original
+  coordinates, in which the Pareto sets are written, and those of the file.
+- Mixed suite: the front and the Pareto set of the mixed problem itself, in 80 problems, with
+  the new fields `PB.pf_expression`, `PB.ps_expression`, `PB.reference_point_default`,
+  `PB.pareto_note` and `PB.continuous_front`, and `PB.encode`, the inverse of `PB.decode`.
+- Ideal and nadir points of ZDT3, Deb513 and MOP6, ideal point of ZDT6, and reference points
+  of these three, SSFYY2 and Deb53.
+- `HYPERVOLUME.csv` and `HYPERVOLUME_MIXED.csv`: hypervolume of the exact front of 73
+  continuous and 67 mixed problems.
+- `MIXED_FRONTS.csv`: Pareto sets of 20 mixed problems, arc by arc, saying which ends belong
+  to the set.
+- `INDEX.txt` of both suites: the mark `[PF known]` in the files whose front is given.
+- README: sections on the Pareto fronts and on how to report results.
+
+### Changed (descriptions)
+- Mixed suite: `PB.pareto_front_known`, `PB.pareto_set_known`, `PB.pf_type`,
+  `PB.ideal_point` and `PB.nadir_point` described the continuous parent problem. **They now
+  describe the mixed problem.** Code that read the continuous front from them must use the
+  continuous files.
+- Mixed suite: for that reason `PB.ideal_point` or `PB.nadir_point` changes, in the eight
+  strategies, in CAM1, Deb41, Deb512a, Deb512b, Deb512c, Deb53, DTLZ6, Fonseca and MOP2. In
+  DTLZ6n2 the nadir point changes by 5e-11, the correction above.
+- The reference in the headers of the continuous files is now this collection.
+
+### Changed (input check)
+- Both scaled suites: a NaN in a numeric variable now gives an error. Before, it was accepted
+  and a value was returned. The values at all other points are the same.
+
 ## [1.2.0] — 2026-12-26
 
-Function values change in the 38 problems of `CENTRE_SHIFT.csv`. Results computed
+Function values change in 38 problems, those of `CENTRE_SHIFT.csv` and DG02. Results computed
 with 1.1.x on them are not comparable. The other 70 problems do not change.
 
 ### Changed
@@ -52,7 +139,7 @@ comparable. All other problems return the same values as 1.0.0.
 
 ### Changed
 - **The centre of the box is no longer Pareto optimal in any problem.** In 33
-  problems (`CENTRE_SHIFT.csv`), continuous and mixed, under every strategy, the
+  problems (38 in 1.2.0), continuous and mixed, under every strategy, the
   working coordinates are now mapped to the original ones by an increasing
   piecewise-affine bijection per variable. The Pareto front is unchanged. In the
   mixed files the discrete values shown to the algorithm move with the map and

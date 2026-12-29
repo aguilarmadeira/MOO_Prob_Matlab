@@ -8,11 +8,16 @@ function varargout = SK1_mix(varargin)
 %
 %   x1   C [-10,10] -> orig [-10,10]
 %
+% Pareto front of this mixed problem: KNOWN (mixed). See PB.pf_expression, PB.ps_expression and PB.pareto_note.
+% Front of the continuous problem: wholly in this problem, so the two fronts are the same.
+% x1 is the only continuous variable, so there is nothing to scale: this problem is the same in the eight strategies.
+%
 % Usage:
 %   PB = SK1_mix()
 %   F  = PB.func_F(xcell)       % recommended inside benchmark loops
 %   F  = SK1_mix(xcell)              % also valid; PB is memoized persistently
 %   PD = SK1_mix('ProblemData')
+%   xo = PB.decode(xcell)       % original coordinates of a point; xcell = PB.encode(xo) is the inverse
 %
 
 persistent PB_cached
@@ -42,13 +47,19 @@ PB.lb_orig = lb_orig; PB.ub_orig = ub_orig;
 PB.lb_C_work = lb_C_work; PB.ub_C_work = ub_C_work;
 PB.x_anchor = x_anchor;
 PB.anchors_set = anchors_set;
-PB.pareto_front_known = false;
-PB.pareto_set_known = false;
-PB.pf_type = 'unknown';
-PB.ideal_point = [];
-PB.nadir_point = [];
+PB.pareto_front_known = true;
+PB.pareto_set_known = true;
+PB.pf_type = 'mixed';
+PB.pf_expression = 'f1 = x^4 + 3*x^3 - 10*x^2 - 10*x - 10, f2 = -x^4/2 - 2*x^3 - 10*x^2 + 10*x - 5, with x in the Pareto set';
+PB.ps_expression = 'x in [-8.25456132733008,-3.48026848037364] U [6.66909023052447,10]';
+PB.ideal_point = [-76.0747900996365;-7905];
+PB.nadir_point = [11890;-149.971004300932];
+PB.reference_point_default = [13086.60747900996;625.531895268976];
+PB.continuous_front = 'whole';
+PB.pareto_note = 'SK1_mix: The front of the continuous problem is wholly in this one, so it is also its front. 1D problem; the three inner ends are rounded, and those at -8.25 and 6.67 give the same objective values. Ref: Huband et al. (2006).';
 PB.core = @(xh) SK1_orig(xh);
 PB.decode = @(xr) decode(xr, PB);
+PB.encode = @(xo) encode(xo, PB);
 PB.func_F = @(xr) objective(xr, PB);
 PB_cached = PB;
 else
@@ -90,9 +101,17 @@ tmp = check_C(xr{1}, PB.lb_C_work(1), PB.ub_C_work(1), 'x1');
 xh(1) = map_C_to_orig(tmp, PB.lb_C_work(1), PB.ub_C_work(1), PB.lb_orig(1), PB.ub_orig(1));
 end
 
+function xr = encode(xo, PB)
+% Point in the original coordinates -> cell array for this file (inverse of decode)
+if ~isnumeric(xo) || numel(xo) ~= 1, error('SK1_mix: the point must have 1 numbers.'); end
+xr = cell(1, 1);
+t = (xo(1) - PB.lb_orig(1))/(PB.ub_orig(1) - PB.lb_orig(1)); if abs(t - 0.5) < 0.5 + 1e-12, t = max(0, min(1, t)); end
+xr{1} = PB.lb_C_work(1) + t*(PB.ub_C_work(1) - PB.lb_C_work(1)); if t == 1, xr{1} = PB.ub_C_work(1); end
+end
+
 function v = check_C(val, a, b, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('SK1_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('SK1_mix: %s must be a finite real scalar.', name);
 end
 if val < a || val > b
     error('SK1_mix: %s=%g outside [%g,%g].', name, val, a, b);
@@ -111,8 +130,8 @@ xorig = lbo + t * (ubo - lbo);
 end
 
 function v = check_D(val, grid, name)
-if ~isnumeric(val) || ~isscalar(val) || ~isreal(val)
-    error('SK1_mix: %s must be a real scalar.', name);
+if ~isnumeric(val) || ~isscalar(val) || ~isreal(val) || ~isfinite(val)
+    error('SK1_mix: %s must be a finite real scalar.', name);
 end
 grid = grid(:);
 [dmin, idx] = min(abs(grid - val));
@@ -155,7 +174,7 @@ function f = SK1_orig(x)
 %   This file is part of a collection of problems developed for
 %   derivative-free multiobjective optimization in
 %   A. L. Custódio, J. F. A. Madeira, A. I. F. Vaz, and L. N. Vicente,
-%   Direct Multisearch for Multiobjective Optimization, 2010.
+%   Direct Multisearch for Multiobjective Optimization, 2011.
 %
 %   Written by the authors in June 1, 2010.
 %   Adapted to MATLAB format in November 2025.
